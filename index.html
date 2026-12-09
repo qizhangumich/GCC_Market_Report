@@ -7,575 +7,710 @@
 <meta name="description" content="2026 Middle East Year-End Review & 2027 Strategic Outlook — 网页式全屏Slides（10页）">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme: light;
-  --navy:#0b1f3a; --navy-2:#13315c; --ink:#0b0b0b; --ink-2:#4a4a47; --ink-3:#7c7b76;
-  --gold:#b8892e; --gold-soft:#f4ecdb; --line:#e2e0da; --paper:#ffffff; --bg:#e9e7e2; --panel:#f7f6f3;
-  --series-1:#2a78d6; --series-2:#eb6834; --single:#13315c;
-  --neg:#c0392b; --pos:#1e7a4c;
-  --tag-pub:#1f5fa8; --tag-fc:#8a5a00; --tag-int:#6a3fb5; --tag-view:#0b1f3a; --tag-tbd:#b0412c;
+  --ink:#0e1b2e; --ink-2:#4b5565; --ink-3:#8a8f98;
+  --sand-50:#fbf8f3; --sand-100:#f5efe4; --sand-200:#ebe1cd; --line:#e9e2d4; --card:#ffffff;
+  --gold:#c39a45; --gold-2:#e6c77d; --gold-d:#9a7429;
+  --goldgrad:linear-gradient(120deg,#a87c30 0%,#e9cd85 45%,#b8893a 100%);
+  --teal:#00879b; --coral:#e0603e; --single:#14284a;
+  --pub:#2a6db0; --fc:#a06a00; --int:#6a4fb6; --view:#0e1b2e; --tbd:#c0503a;
+  --serif:"Noto Serif SC","Songti SC",serif;
+  --sans:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --shadow:0 1px 2px rgba(14,27,46,.04),0 10px 30px rgba(14,27,46,.07);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);overflow:hidden}
-body{font-family:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
-.num{font-family:"Inter","Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums}
+html,body{height:100%;overflow:hidden;background:#11203a}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+.num{font-family:"Inter",var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+b{font-weight:700}
 
-/* ---------- stage: fixed 1600x900 canvas scaled to fit ---------- */
-#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+/* ================= stage ================= */
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(1200px 700px at 20% 10%,#1b3157 0%,#0d192d 60%,#091223 100%)}
 #stage{width:1600px;height:900px;position:relative;transform-origin:center center;flex:none}
-.slide{position:absolute;inset:0;background:var(--paper);padding:64px 80px 70px;display:flex;flex-direction:column;
-  opacity:0;visibility:hidden;transition:opacity .45s ease, transform .45s ease;transform:translateX(24px);box-shadow:0 20px 60px rgba(11,31,58,.18)}
-.slide.active{opacity:1;visibility:visible;transform:none}
-.slide.prev{transform:translateX(-24px)}
+.slide{position:absolute;inset:0;overflow:hidden;background:var(--sand-50);padding:96px 72px 70px;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transform:translateX(40px) scale(.985);transition:opacity .6s var(--ease),transform .7s var(--ease),visibility 0s .6s,box-shadow .3s;border-radius:2px}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .6s var(--ease),transform .7s var(--ease),visibility 0s}
+.slide.prev{transform:translateX(-40px) scale(.985)}
+/* geometric watermark */
+.slide:not(.cover)::before{content:"";position:absolute;right:-120px;bottom:-160px;width:620px;height:620px;pointer-events:none;opacity:.55;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='none' stroke='%23c39a45' stroke-opacity='.22' stroke-width='1'%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image:radial-gradient(circle at 70% 70%,#000 0%,transparent 65%);mask-image:radial-gradient(circle at 70% 70%,#000 0%,transparent 65%)}
 
-/* ---------- common slide chrome ---------- */
-.kicker{display:flex;align-items:center;gap:14px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
-.kicker .pn{color:var(--navy);font-weight:800}
-.kicker .bar{width:36px;height:2px;background:var(--gold)}
-h2{font-size:44px;font-weight:900;color:var(--navy);margin-top:12px;letter-spacing:-.01em;line-height:1.15}
-h2 .en{display:block;font-size:20px;font-weight:500;color:var(--ink-3);letter-spacing:0;margin-top:6px}
-.thesis{margin-top:18px;padding:14px 22px;background:var(--navy);color:#fff;font-size:21px;font-weight:500;border-left:6px solid var(--gold);line-height:1.5}
-.thesis b{color:#f0d79a;font-weight:700}
-.body{flex:1;margin-top:26px;min-height:0;display:grid;gap:28px}
-.foot{position:absolute;left:80px;right:80px;bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;font-size:11.5px;color:var(--ink-3);line-height:1.45}
-.foot .src{max-width:1230px}
-.foot .src a{color:var(--ink-3)}
-.foot .brand{display:none}
-.slide:not(.cover)::after{content:"CPE · MIDDLE EAST";position:absolute;top:66px;right:80px;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--navy);opacity:.75}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px 22px;min-height:0}
-.card h3{font-size:19px;color:var(--navy);font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.card h3 small{font-size:13px;color:var(--ink-3);font-weight:500}
-.muted{color:var(--ink-2)}
-ul.pts{list-style:none;margin-top:10px}
-ul.pts li{position:relative;padding-left:16px;font-size:16px;line-height:1.55;color:var(--ink-2);margin:5px 0}
-ul.pts li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;background:var(--gold)}
+/* ---------- entrance animation ---------- */
+.slide [data-a]{opacity:0}
+.slide.active [data-a]{animation:rise .75s var(--ease) both;animation-delay:calc(var(--i,0) * 70ms + 120ms)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.slide.active .g{animation:grow 1s var(--ease) both;animation-delay:calc(var(--d,0) * 1ms + 350ms)}
+@keyframes grow{from{transform:scaleX(0)}}
+.slide.active .pop{animation:pop .6s var(--ease) both;animation-delay:calc(var(--d,0) * 1ms + 700ms)}
+@keyframes pop{from{opacity:0;transform:scale(.3)}}
+.slide.active .draw{animation:draw 1.4s var(--ease) both .4s}
+@keyframes draw{from{stroke-dashoffset:var(--len,600)}}
+
+/* ================= chrome (inside stage) ================= */
+#chapters{position:absolute;top:30px;left:72px;display:flex;gap:6px;z-index:5;transition:opacity .4s}
+#chapters button{border:1px solid var(--line);background:rgba(255,255,255,.7);backdrop-filter:blur(6px);color:var(--ink-2);font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:30px;display:flex;gap:8px;align-items:center;transition:all .25s}
+#chapters button i{font-style:normal;font-family:var(--serif);color:var(--gold);font-weight:900}
+#chapters button:hover{border-color:var(--gold);color:var(--ink)}
+#chapters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+#chapters button.on i{color:var(--gold-2)}
+#brand{position:absolute;top:36px;right:72px;z-index:5;display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800;letter-spacing:.22em;color:var(--ink);transition:opacity .4s}
+#brand svg{width:22px;height:22px}
+#stage.on-cover #chapters,#stage.on-cover #brand{opacity:0;pointer-events:none}
+
+#dock{position:absolute;right:28px;bottom:18px;z-index:6;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:40px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(14,27,46,.12);border:1px solid rgba(14,27,46,.06)}
+#dock .ib{width:34px;height:34px;border-radius:50%;border:none;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .2s}
+#dock .ib:hover{background:var(--sand-200)}
+#dock .ib svg{width:17px;height:17px}
+#dots{display:flex;align-items:center;gap:5px;padding:0 6px}
+#dots button{position:relative;border:none;width:8px;height:8px;border-radius:5px;background:#cfc6b4;transition:all .35s var(--ease);padding:0}
+#dots button.on{width:26px;background:var(--goldgrad)}
+#dots button:hover{background:var(--gold)}
+#dots .sep{width:1px;height:12px;background:#d9d0bf;margin:0 3px}
+#dots button::after{content:attr(data-t);position:absolute;bottom:20px;left:50%;transform:translateX(-50%) translateY(4px);white-space:nowrap;background:var(--ink);color:#fff;font-size:12px;padding:5px 9px;border-radius:6px;opacity:0;pointer-events:none;transition:all .2s}
+#dots button:hover::after{opacity:1;transform:translateX(-50%)}
+#dock .cnt{font-size:12.5px;font-weight:700;color:var(--ink-2);min-width:44px;text-align:center}
+#stage.on-cover #dock{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.12)}
+#stage.on-cover #dock .ib{color:#fff}
+#stage.on-cover #dock .ib:hover{background:rgba(255,255,255,.12)}
+#stage.on-cover #dock .cnt{color:#cfd6e2}
+#stage.on-cover #dots button{background:rgba(255,255,255,.3)}
+#stage.on-cover #dots button.on{background:var(--goldgrad)}
+
+#progress{position:absolute;left:0;top:0;height:3px;background:var(--goldgrad);transition:width .6s var(--ease);z-index:7}
+
+/* ---------- overview mode ---------- */
+#ovhead{position:absolute;left:0;right:0;top:150px;text-align:center;color:#fff;opacity:0;pointer-events:none;transition:opacity .4s;z-index:4}
+#ovhead h3{font-family:var(--serif);font-size:40px;font-weight:900}
+#ovhead p{font-size:15px;color:#aab6c8;margin-top:8px;letter-spacing:.06em}
+#stage.ov #ovhead{opacity:1}
+#stage.ov #chapters,#stage.ov #brand,#stage.ov #progress{opacity:0;pointer-events:none}
+#stage.ov .slide{opacity:1;visibility:visible;transform:var(--ov)!important;transform-origin:0 0;cursor:pointer;box-shadow:0 20px 60px rgba(0,0,0,.35);transition:transform .7s var(--ease),opacity .4s,box-shadow .3s,outline-color .2s;outline:14px solid transparent;border-radius:14px}
+#stage.ov .slide:hover{outline-color:var(--gold-2)}
+#stage.ov .slide.active{outline-color:rgba(230,199,125,.65)}
+#stage.ov .slide [data-a],#stage.ov .slide .g,#stage.ov .slide .pop,#stage.ov .slide .draw{animation:none;opacity:1}
+#stage.ov .slide *{pointer-events:none}
+#stage.ov .ovnum{opacity:1}
+.ovnum{position:absolute;left:0;top:-110px;font-size:64px;font-weight:800;color:#fff;opacity:0;font-family:"Inter"}
+
+/* ================= typography & blocks ================= */
+.hd{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:end}
+.hd .no{font-family:"Inter";font-size:92px;font-weight:800;line-height:.78;letter-spacing:-.04em;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hd .eb{font-size:12.5px;letter-spacing:.22em;font-weight:700;color:var(--gold-d);text-transform:uppercase}
+.hd h2{font-family:var(--serif);font-size:44px;font-weight:900;line-height:1.15;color:var(--ink);margin-top:6px}
+.hd .en{font-size:16px;color:var(--ink-3);font-style:italic;margin-top:4px}
+.thesis{margin-top:22px;display:flex;align-items:center;gap:16px;padding:14px 22px 14px 16px;border-radius:14px;background:var(--ink);color:#e8edf5;font-size:19.5px;line-height:1.5;position:relative;overflow:hidden}
+.thesis::after{content:"";position:absolute;right:-30px;top:-50px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(230,199,125,.22),transparent 70%)}
+.thesis .lb{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:62px;height:62px;border-radius:12px;background:rgba(230,199,125,.12);color:var(--gold-2);font-size:11px;font-weight:700;letter-spacing:.08em;gap:2px}
+.thesis .lb svg{width:22px;height:22px}
+.thesis b{color:var(--gold-2)}
+.body{flex:1;margin-top:22px;min-height:0;display:grid;gap:22px;position:relative;z-index:1}
+.card{background:var(--card);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);min-height:0;position:relative}
+.card h3{font-size:17.5px;color:var(--ink);font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card h3 small{font-size:12.5px;color:var(--ink-3);font-weight:500}
+.card h3 .ic{width:34px;height:34px;border-radius:10px;background:var(--sand-100);color:var(--gold-d);display:flex;align-items:center;justify-content:center;flex:none}
+.card h3 .ic svg{width:19px;height:19px}
+.foot{position:absolute;left:72px;bottom:20px;max-width:1080px;font-size:11px;color:var(--ink-3);line-height:1.5;z-index:2}
+.foot a{color:var(--ink-3)}
+.note{font-size:12px;color:var(--ink-3);line-height:1.5}
+ul.pts{list-style:none;margin-top:8px}
+ul.pts li{position:relative;padding-left:18px;font-size:15px;line-height:1.55;color:var(--ink-2);margin:6px 0}
+ul.pts li::before{content:"";position:absolute;left:2px;top:8px;width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
 ul.pts li b{color:var(--ink)}
 
-/* data-status tags: public / forecast / internal / judgement / to-verify */
-.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:3px;border:1px solid currentColor;vertical-align:middle;white-space:nowrap;line-height:1.4}
-.t-pub{color:var(--tag-pub)} .t-fc{color:var(--tag-fc)} .t-int{color:var(--tag-int)} .t-view{color:var(--tag-view)} .t-tbd{color:var(--tag-tbd);border-style:dashed}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.03em;padding:3px 9px 3px 7px;border-radius:20px;vertical-align:middle;white-space:nowrap;line-height:1.3;background:color-mix(in srgb,currentColor 9%,transparent)}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.t-pub{color:var(--pub)} .t-fc{color:var(--fc)} .t-int{color:var(--int)} .t-view{color:var(--view)} .t-tbd{color:var(--tbd)}
+.t-tbd::before{background:transparent;border:1.5px dashed currentColor;width:5px;height:5px}
 
-/* stat tiles */
-.stat{display:flex;flex-direction:column;gap:4px}
-.stat .v{font-size:44px;font-weight:800;color:var(--navy);line-height:1.05;letter-spacing:-.02em}
-.stat .v small{font-size:20px;font-weight:600;color:var(--ink-2);margin-left:3px}
-.stat .l{font-size:14.5px;color:var(--ink-2);line-height:1.45}
-.neg{color:var(--neg)!important} .pos{color:var(--pos)!important}
+.stat .v{font-size:40px;font-weight:800;color:var(--ink);line-height:1.05;letter-spacing:-.03em}
+.stat .v small{font-size:17px;font-weight:600;color:var(--ink-2);margin-left:3px;letter-spacing:0}
+.stat .l{font-size:13.5px;color:var(--ink-2);line-height:1.45;margin-top:3px}
+.neg{color:var(--coral)!important} .pos{color:var(--teal)!important}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--ink-2);align-items:center;flex-wrap:wrap}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:7px 11px;border-radius:8px;line-height:1.45;opacity:0;transition:opacity .12s;z-index:50;max-width:320px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 
-/* legend */
-.legend{display:flex;gap:18px;font-size:13.5px;color:var(--ink-2);align-items:center;flex-wrap:wrap}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+/* ================= 01 cover ================= */
+.cover{background:radial-gradient(1100px 700px at 78% 20%,#1d3763 0%,#0e1b2e 55%,#0a1424 100%);color:#fff;padding:0}
+.cover .star{position:absolute;right:90px;top:70px;width:520px;height:520px;animation:spin 140s linear infinite;opacity:.9}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cover .dunes{position:absolute;left:0;right:0;bottom:0;height:300px;overflow:hidden}
+.cover .dunes svg{position:absolute;bottom:0;left:0;width:3200px;height:300px}
+.cover .dunes .w1{animation:drift 70s linear infinite}
+.cover .dunes .w2{animation:drift 48s linear infinite reverse}
+.cover .dunes .w3{animation:drift 90s linear infinite}
+@keyframes drift{to{transform:translateX(-1600px)}}
+.cover .inner{position:relative;z-index:2;padding:110px 110px 0;height:100%;display:flex;flex-direction:column}
+.cover .eyebrow{font-size:14px;letter-spacing:.32em;color:var(--gold-2);font-weight:700;display:flex;align-items:center;gap:14px}
+.cover .eyebrow::before{content:"";width:46px;height:1px;background:var(--gold-2)}
+.cover h1{font-family:var(--serif);font-size:84px;font-weight:900;line-height:1.16;margin-top:34px;letter-spacing:.01em}
+.cover h1 em{font-style:normal;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover .sub{font-size:23px;color:#b9c4d6;margin-top:22px;font-style:italic;font-weight:400}
+.journey{display:flex;align-items:center;gap:10px;margin-top:54px}
+.journey button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#e6ebf2;border-radius:14px;padding:12px 16px;text-align:left;transition:all .25s;backdrop-filter:blur(4px)}
+.journey button:hover{background:rgba(230,199,125,.14);border-color:var(--gold-2);transform:translateY(-3px)}
+.journey button small{display:block;font-size:11px;letter-spacing:.16em;color:var(--gold-2);font-weight:700;margin-bottom:3px}
+.journey button span{font-size:15.5px;font-weight:600}
+.journey .ar{color:var(--gold-2);font-size:18px}
+.cover .meta{margin-top:auto;margin-bottom:96px;display:flex;gap:56px;font-size:13px;color:#8f9db3;letter-spacing:.06em}
+.cover .meta b{display:block;color:#fff;font-size:18px;margin-top:6px;font-weight:600;letter-spacing:0}
+.cover .hint{position:absolute;left:110px;bottom:34px;z-index:3;font-size:13px;color:#8f9db3;display:flex;align-items:center;gap:10px}
+.cover .hint kbd{font-family:"Inter";font-size:12px;padding:3px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.25);color:#fff}
+.cover .hint .pulse{width:8px;height:8px;border-radius:50%;background:var(--gold-2);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(230,199,125,.6)}100%{box-shadow:0 0 0 14px rgba(230,199,125,0)}}
 
-/* tooltip */
-#tip{position:fixed;pointer-events:none;background:#0b1f3a;color:#fff;font-size:13px;padding:7px 10px;border-radius:4px;line-height:1.45;opacity:0;transition:opacity .12s;z-index:50;max-width:320px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
-[data-tip]{cursor:default}
-
-/* ---------- nav ---------- */
-#progress{position:fixed;left:0;top:0;height:3px;background:var(--gold);transition:width .35s;z-index:20}
-#nav{position:fixed;right:18px;bottom:14px;display:flex;gap:8px;align-items:center;z-index:20;font-size:13px;color:var(--ink-2)}
-#nav button{border:1px solid #c9c6bd;background:#fff;color:var(--navy);width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer}
-#nav button:hover{background:var(--navy);color:#fff}
-#nav .count{min-width:54px;text-align:center;font-weight:600}
-@media (max-width:700px){#nav{bottom:8px;right:8px}}
-
-/* ================= slide-specific ================= */
-/* cover */
-.cover{background:var(--navy);color:#fff;padding:0;overflow:hidden}
-.cover .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:80px 80px}
-.cover .arc{position:absolute;right:-220px;top:-160px;width:900px;height:900px;border-radius:50%;border:1px solid rgba(184,137,46,.35)}
-.cover .arc.a2{right:-120px;top:-60px;width:700px;height:700px;border-color:rgba(184,137,46,.22)}
-.cover .arc.a3{right:-20px;top:40px;width:500px;height:500px;border-color:rgba(184,137,46,.15)}
-.cover .inner{position:relative;padding:110px 110px 0;height:100%;display:flex;flex-direction:column}
-.cover .eyebrow{font-size:17px;letter-spacing:.3em;color:var(--gold);font-weight:700}
-.cover h1{font-size:76px;font-weight:900;line-height:1.18;margin-top:36px;letter-spacing:.01em}
-.cover h1 em{font-style:normal;color:#f0d79a}
-.cover .sub{font-size:26px;color:#c8d1df;margin-top:24px;font-weight:400}
-.cover .meta{margin-top:auto;padding-bottom:84px;display:flex;gap:64px;font-size:16px;color:#aab6c8}
-.cover .meta b{display:block;color:#fff;font-size:20px;margin-top:6px;font-weight:600}
-.cover .story{position:absolute;left:110px;right:110px;bottom:200px;display:flex;align-items:center;gap:14px;font-size:16px;color:#dfe5ee}
-.cover .story span{padding:9px 16px;border:1px solid rgba(255,255,255,.22);border-radius:30px;white-space:nowrap}
-.cover .story .ar{border:none;padding:0;color:var(--gold);font-size:20px}
-
-/* s2: three columns */
-.s2 .body{grid-template-columns:1.35fr 1fr 1fr}
-.divchart{margin-top:12px}
-.divrow{display:grid;grid-template-columns:62px 1fr;align-items:center;height:47px;border-bottom:1px dashed #e6e4de}
-.divrow:last-child{border-bottom:none}
-.divrow .c{font-size:15px;font-weight:700;color:var(--navy)}
+/* ================= 02 macro ================= */
+.s2 .body{grid-template-columns:1.4fr 1fr 1fr}
+.vline-wrap{margin-top:8px}
+.vline-wrap svg{width:100%;height:140px;overflow:visible}
+.divrow{display:grid;grid-template-columns:56px 1fr;align-items:center;height:40px}
+.divrow .c{font-size:14px;font-weight:700;color:var(--ink)}
 .dtrack{position:relative;height:100%}
-.dtrack .axis{position:absolute;left:46%;top:-4px;bottom:-4px;width:1px;background:#9a988f}
-.dbar{position:absolute;height:13px;border-radius:0}
-.dbar.b26{top:8px;background:var(--series-2)} .dbar.b27{top:24px;background:var(--series-1)}
-.dbar.neg{border-radius:4px 0 0 4px} .dbar.posb{border-radius:0 4px 4px 0}
-.dlab{position:absolute;font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:13px}
-.dlab.b26{top:8px}.dlab.b27{top:24px}
-.gccline{display:flex;gap:16px;margin-top:12px}
-.gccline .stat .v{font-size:36px}
+.dtrack .axis{position:absolute;left:46%;top:0;bottom:0;width:1px;background:#bdb6a8}
+.dbar{position:absolute;height:11px}
+.dbar.b26{top:7px;background:var(--coral)} .dbar.b27{top:22px;background:var(--teal)}
+.dbar.n{border-radius:4px 0 0 4px;transform-origin:right} .dbar.p{border-radius:0 4px 4px 0;transform-origin:left}
+.dlab{position:absolute;font-size:11.5px;font-weight:700;color:var(--ink-2);line-height:11px}
+.dlab.b26{top:7px}.dlab.b27{top:22px}
+.stack{display:flex;flex-direction:column;gap:16px;margin-top:14px}
+.stack .stat{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.stack .stat:last-child{border:none;padding-bottom:0}
+.stack .stat .l{grid-column:1/-1;margin-top:0}
 
-/* s3 fiscal */
-.s3 .body{grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr}
-.ftable{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}
-.ftable th{text-align:left;font-size:12.5px;color:var(--ink-3);font-weight:600;padding:6px 8px;border-bottom:2px solid var(--navy);white-space:nowrap}
-.ftable td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink-2);line-height:1.4}
-.ftable td:first-child{font-weight:800;color:var(--navy);white-space:nowrap}
-.dumb{position:relative;width:170px;height:22px}
-.dumb .ax{position:absolute;top:10px;left:0;right:0;height:1px;background:#ddd}
-.dumb .zero{position:absolute;top:2px;bottom:2px;width:1px;background:#9a988f}
-.dumb .seg{position:absolute;top:10px;height:2px;background:#b9b7b0}
-.dumb .dot{position:absolute;top:5px;width:11px;height:11px;border-radius:50%;margin-left:-5.5px;box-shadow:0 0 0 2px var(--panel)}
-.dumb .d25{background:var(--series-1)} .dumb .d26{background:var(--series-2)}
-.insight{border:1.5px dashed var(--tag-int);background:#f7f3fd;border-radius:6px;padding:18px 20px}
-.insight h3{color:var(--tag-int)}
-.placeholder{margin-top:10px;font-size:15px;color:#6b5a8a;line-height:1.6}
-.placeholder .q{display:flex;gap:10px;margin:6px 0}
-.placeholder .q b{color:var(--tag-int);white-space:nowrap}
+/* ================= 03 fiscal ================= */
+.s3 .body{grid-template-columns:1.3fr 1fr}
+.ftable{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.ftable th{text-align:left;font-size:11.5px;color:var(--ink-3);font-weight:600;padding:6px 8px;border-bottom:1.5px solid var(--ink);white-space:nowrap;letter-spacing:.04em}
+.ftable td{padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink-2);line-height:1.4}
+.ftable tr:hover td{background:var(--sand-50)}
+.ftable td:first-child{font-weight:800;color:var(--ink);white-space:nowrap}
+.dumb{position:relative;width:160px;height:22px}
+.dumb .ax{position:absolute;top:10px;left:0;right:0;height:1px;background:#e3ddd0}
+.dumb .zero{position:absolute;top:2px;bottom:2px;width:1px;background:#a9a396}
+.dumb .seg{position:absolute;top:10px;height:2px;background:#cfc8b9}
+.dumb .dot{position:absolute;top:5px;width:12px;height:12px;border-radius:50%;margin-left:-6px;box-shadow:0 0 0 2px #fff}
+.dumb .d25{background:var(--teal)} .dumb .d26{background:var(--coral)}
+.be{display:inline-block;font-weight:700;color:var(--ink);background:var(--sand-100);padding:3px 9px;border-radius:20px;font-size:13px}
+.gauges{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.gauge{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:center}
+.gauge svg{width:86px;height:86px}
+.gauge .l{font-size:13px;color:var(--ink-2);line-height:1.45}
+.gauge .l b{color:var(--ink);display:block;font-size:14px}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sig div{background:var(--sand-50);border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--ink-2);line-height:1.45}
+.sig div .v{font-size:24px;font-weight:800;color:var(--ink);display:block;line-height:1.15}
+.insight{border-radius:16px;padding:16px 20px;background:repeating-linear-gradient(135deg,#f6f2fc 0 10px,#f1ebfa 10px 20px);border:1.5px dashed #b8a6e0}
+.insight h3{color:var(--int)}
+.placeholder{margin-top:8px;font-size:14px;color:#5d4f7d;line-height:1.55}
+.placeholder .q{display:grid;grid-template-columns:48px 1fr;gap:8px;margin:5px 0}
+.placeholder .q b{color:var(--int)}
 
-/* s4 swf */
-.s4 .body{grid-template-columns:1fr 1.15fr}
-.flow{display:grid;grid-template-columns:1fr 46px 1fr;align-items:stretch;gap:0;margin-top:12px}
-.flowbox{border:1px solid var(--line);background:#fff;border-radius:6px;padding:14px 16px}
-.flowbox.old{border-top:4px solid #9a988f}.flowbox.new{border-top:4px solid var(--gold)}
-.flowbox h4{font-size:15px;color:var(--navy);margin-bottom:6px}
-.flowbox ol{list-style:none;font-size:14px;color:var(--ink-2);line-height:1.5}
-.flowbox ol li{padding:4px 0;border-bottom:1px dotted #e2e0da}
-.flowbox ol li:last-child{border:none}
-.flowarrow{display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:28px;font-weight:800}
-.hbar{display:grid;grid-template-columns:150px 1fr 92px;align-items:center;gap:10px;height:38px}
-.hbar .n{font-size:14.5px;font-weight:700;color:var(--navy);white-space:nowrap}
-.hbar .n small{display:block;font-size:11.5px;color:var(--ink-3);font-weight:500}
-.hbar .t{height:16px;position:relative}
-.hbar .t i{position:absolute;left:0;top:0;bottom:0;background:var(--single);border-radius:0 4px 4px 0}
-.hbar .t i.range{background:repeating-linear-gradient(135deg,var(--single) 0 4px,#7f93b3 4px 7px)}
-.hbar .val{font-size:14.5px;font-weight:700;color:var(--ink);text-align:right}
-.hbar .val small{font-size:11px;color:var(--ink-3);font-weight:500;display:block}
+/* ================= 04 swf ================= */
+.s4 .body{grid-template-columns:1fr 1.12fr}
+.flow{display:grid;grid-template-columns:1fr 54px 1fr;margin-top:12px;align-items:stretch}
+.flowbox{border-radius:14px;padding:14px 16px;background:var(--sand-50)}
+.flowbox.new{background:linear-gradient(160deg,#fff8e8,#fbefd2)}
+.flowbox h4{font-size:14.5px;color:var(--ink);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.flowbox h4 i{font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--ink-3);font-weight:700}
+.flowbox.new h4 i{color:var(--gold-d)}
+.flowbox ol{list-style:none;font-size:13.5px;color:var(--ink-2);line-height:1.45}
+.flowbox ol li{padding:5px 0 5px 22px;position:relative}
+.flowbox ol li::before{content:"";position:absolute;left:4px;top:11px;width:8px;height:8px;border-radius:50%;border:2px solid #b9b1a0}
+.flowbox.new ol li::before{border-color:var(--gold)}
+.flowbox ol li.res{font-weight:700;color:var(--ink)}
+.flowarrow{display:flex;align-items:center;justify-content:center}
+.flowarrow svg{width:44px;height:44px}
+.hbar{display:grid;grid-template-columns:128px 1fr 96px;align-items:center;gap:10px;height:40px}
+.hbar .n{font-size:14px;font-weight:800;color:var(--ink);white-space:nowrap;line-height:1.15}
+.hbar .n small{display:block;font-size:11px;color:var(--ink-3);font-weight:500}
+.hbar .t{height:14px;position:relative;background:var(--sand-50);border-radius:0 4px 4px 0}
+.hbar .t i{position:absolute;left:0;top:0;bottom:0;background:var(--single);border-radius:0 4px 4px 0;transform-origin:left}
+.hbar .t i.range{background:repeating-linear-gradient(135deg,var(--single) 0 3px,#8796b0 3px 6px)}
+.hbar .val{font-size:14px;font-weight:800;color:var(--ink);text-align:right;line-height:1.15}
+.hbar .val small{font-size:10.5px;color:var(--ink-3);font-weight:500;display:block}
 .domestic{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-.mini{background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px}
-.mini .v{font-size:26px;font-weight:800;color:var(--navy)}
-.mini .l{font-size:13px;color:var(--ink-2);line-height:1.45;margin-top:3px}
+.mini{background:var(--sand-50);border-radius:12px;padding:12px 14px}
+.mini .v{font-size:28px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.mini .v small{font-size:13px;font-weight:600;color:var(--ink-2)}
+.mini .l{font-size:12.5px;color:var(--ink-2);line-height:1.45;margin-top:3px}
 
-/* s5 pension */
-.s5 .body{grid-template-columns:1.05fr 1fr}
-.tree{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:14px}
-.gen{display:flex;gap:10px;justify-content:center;align-items:center}
-.gen .p{width:34px;height:34px;border-radius:50%;background:#c9d3e3;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--navy)}
-.gen.g2 .p{background:#7f9bc3;color:#fff}
-.gen.g3 .p{background:var(--navy);color:#fff;width:28px;height:28px;font-size:10.5px}
-.genlab{display:grid;grid-template-columns:110px 1fr 230px;align-items:center;width:100%;gap:14px;padding:9px 0}
-.genlab .k{font-size:14px;font-weight:800;color:var(--navy)}
-.genlab .d{font-size:13px;color:var(--ink-2);line-height:1.45}
-.vline{width:1px;height:12px;background:#b9b7b0;margin-left:auto;margin-right:auto}
-.pyramid{display:flex;flex-direction:column;gap:3px;margin-top:8px}
-.funnel{display:flex;gap:8px;align-items:stretch;margin-top:12px}
-.funnel div{flex:1;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:13.5px;color:var(--ink-2);line-height:1.45}
-.funnel div b{display:block;color:var(--navy);font-size:15px;margin-bottom:2px}
-.funnel .ar{flex:0 0 18px;border:none;background:none;padding:0;color:var(--gold);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
+/* ================= 05 pension ================= */
+.s5 .body{grid-template-columns:1.1fr 1fr}
+.gens{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.genrow{display:grid;grid-template-columns:96px 1fr 210px;gap:14px;align-items:center;padding:14px 12px;border-radius:12px;background:var(--sand-50)}
+.genrow .k{font-size:14px;font-weight:800;color:var(--ink);line-height:1.3}
+.genrow .k small{display:block;font-size:11px;color:var(--ink-3);font-weight:500}
+.genrow .ppl{display:flex;gap:6px;justify-content:center;flex-wrap:nowrap}
+.genrow .ppl svg{width:26px;height:34px}
+.genrow .d{font-size:12.5px;color:var(--ink-2);line-height:1.45}
+.genrow.g2{background:#fbf3e0}.genrow.g3{background:#eef1f7}
+.chainflow{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;gap:6px;align-items:stretch;margin-top:12px}
+.chainflow div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--ink-2);line-height:1.45}
+.chainflow div b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:2px}
+.chainflow span{display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:800}
 
-/* s6 infra */
-.s6 .body{grid-template-columns:330px 1fr;gap:26px}
-.sectors{display:grid;grid-template-columns:1fr;gap:8px}
-.sector{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:9px 12px}
-.sector .ic{width:40px;height:40px;border-radius:6px;background:var(--navy);color:#f0d79a;display:flex;align-items:center;justify-content:center;font-size:19px}
-.sector b{font-size:14.5px;color:var(--navy);display:block}
-.sector span{font-size:12.5px;color:var(--ink-2)}
-.projects{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:12px;min-height:0}
-.proj{background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:4px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:box-shadow .15s}
-.proj:hover{box-shadow:0 6px 18px rgba(11,31,58,.12)}
-.proj .cty{font-size:11.5px;letter-spacing:.08em;color:var(--gold);font-weight:800;text-transform:uppercase;display:flex;justify-content:space-between;gap:6px}
-.proj .nm{font-size:15px;font-weight:800;color:var(--navy);line-height:1.3}
-.proj .v{font-size:26px;font-weight:800;color:var(--ink);line-height:1.1;margin-top:2px}
-.proj .v small{font-size:13px;font-weight:600;color:var(--ink-2)}
-.proj .d{font-size:12.5px;color:var(--ink-2);line-height:1.45}
-.proj .more{display:none;font-size:12px;color:var(--ink-2);line-height:1.45;border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}
-.proj.open .more{display:block}
-.proj.hero{border-left-color:var(--gold);background:var(--gold-soft)}
-.proj.war{border-left-color:var(--neg)}
+/* ================= 06 infra ================= */
+.s6 .body{grid-template-columns:300px 1fr;gap:22px}
+.sectors{display:flex;flex-direction:column;gap:7px}
+.sectors .hint{font-size:11.5px;color:var(--ink-3);letter-spacing:.08em;margin-bottom:2px}
+.sector{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;background:#fff;border:1.5px solid transparent;border-radius:12px;padding:8px 10px;box-shadow:var(--shadow);text-align:left;transition:all .2s}
+.sector:hover{border-color:var(--gold-2)}
+.sector.on{border-color:var(--ink);background:var(--ink)}
+.sector.on b,.sector.on span{color:#fff}.sector.on .ct{background:var(--gold-2);color:var(--ink)}
+.sector .ic{width:38px;height:38px;border-radius:10px;background:var(--sand-100);color:var(--gold-d);display:flex;align-items:center;justify-content:center}
+.sector.on .ic{background:rgba(255,255,255,.1);color:var(--gold-2)}
+.sector .ic svg{width:20px;height:20px}
+.sector b{font-size:13.5px;color:var(--ink);display:block}
+.sector span{font-size:11.5px;color:var(--ink-2)}
+.sector .ct{font-size:11px;font-weight:800;background:var(--sand-100);color:var(--ink-2);border-radius:10px;padding:2px 8px}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:12px;min-height:0;position:relative}
+.proj{background:#fff;border-radius:14px;padding:12px 14px 12px 16px;display:flex;flex-direction:column;gap:3px;cursor:pointer;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .25s var(--ease),opacity .3s,filter .3s,box-shadow .25s}
+.proj::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--single)}
+.proj.hero::before{background:var(--goldgrad)} .proj.war::before{background:var(--coral)}
+.proj:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(14,27,46,.12)}
+.proj.dim{opacity:.28;filter:grayscale(1)}
+.proj .cty{font-size:11px;letter-spacing:.08em;color:var(--gold-d);font-weight:800;text-transform:uppercase;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.proj .nm{font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.3}
+.proj .v{font-size:28px;font-weight:800;color:var(--ink);line-height:1.1;margin-top:2px;letter-spacing:-.02em}
+.proj .v small{font-size:13px;font-weight:600;color:var(--ink-2);letter-spacing:0}
+.proj .d{font-size:12px;color:var(--ink-2);line-height:1.45}
+.proj .more{position:absolute;inset:0;background:var(--ink);color:#dfe5ee;padding:14px 16px;font-size:13px;line-height:1.55;opacity:0;transform:translateY(10px);transition:all .3s var(--ease);pointer-events:none}
+.proj .more b{color:var(--gold-2);display:block;margin-bottom:4px;font-size:12px;letter-spacing:.1em}
+.proj.open .more{opacity:1;transform:none}
+.proj .flip{position:absolute;right:10px;bottom:8px;font-size:10.5px;color:var(--ink-3)}
+.empty{grid-column:1/-1;display:none;align-items:center;justify-content:center;border:1.5px dashed var(--tbd);border-radius:14px;color:var(--tbd);font-size:15px;font-weight:600;background:#fff9f6}
 
-/* s7 co-invest */
+/* ================= 07 co-invest ================= */
 .s7 .body{grid-template-columns:1.25fr 1fr}
-.tri{position:relative;height:100%;min-height:440px}
-.node{position:absolute;width:300px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;box-shadow:0 4px 14px rgba(11,31,58,.06)}
-.node h4{font-size:17px;color:var(--navy);margin-bottom:6px;display:flex;align-items:center;gap:8px}
-.node p{font-size:14px;color:var(--ink-2);line-height:1.55}
-.node.me{left:0;top:0}.node.cn{right:0;top:0}
-.node.cpe{left:50%;transform:translateX(-50%);bottom:0;width:380px;background:var(--navy);border-color:var(--navy)}
-.node.cpe h4{color:#f0d79a}.node.cpe p{color:#dfe5ee}
-.tri svg{position:absolute;inset:0;width:100%;height:100%}
-.ticket{background:var(--gold-soft);border:1px solid #e3d3ad;border-radius:6px;padding:18px 20px}
-.ticket .range{display:flex;align-items:baseline;gap:10px;margin-top:6px}
-.ticket .range .v{font-size:46px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
-.ticket .scale{position:relative;height:30px;margin-top:10px}
-.ticket .scale .ax{position:absolute;left:0;right:0;top:14px;height:2px;background:#d7c79d}
-.ticket .scale .sel{position:absolute;top:9px;height:12px;background:var(--navy);border-radius:4px}
-.ticket .scale .tk{position:absolute;top:22px;font-size:11px;color:var(--ink-3);transform:translateX(-50%)}
+.tri{position:relative;min-height:0;border-radius:16px;background:linear-gradient(160deg,#fff,#f7f1e4);box-shadow:var(--shadow);overflow:hidden}
+.tri svg.links{position:absolute;inset:0;width:100%;height:100%}
+.tri .flowline{stroke:var(--gold);stroke-width:2;fill:none;stroke-dasharray:6 8;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.tri .lab{position:absolute;transform:translate(-50%,-50%);font-size:12.5px;font-weight:700;color:var(--gold-d);background:#fff;padding:4px 10px;border-radius:20px;border:1px solid var(--sand-200);white-space:nowrap}
+.node{position:absolute;width:270px;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 10px 30px rgba(14,27,46,.1);transform:translate(-50%,-50%)}
+.node .badge{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;background:var(--sand-100);color:var(--gold-d)}
+.node .badge svg{width:22px;height:22px}
+.node h4{font-size:16.5px;color:var(--ink);margin-bottom:4px}
+.node p{font-size:13px;color:var(--ink-2);line-height:1.55}
+.node.cpe{width:330px;background:var(--ink)}
+.node.cpe .badge{background:rgba(230,199,125,.15);color:var(--gold-2)}
+.node.cpe h4{color:var(--gold-2)} .node.cpe p{color:#d4dbe6}
+.ticket{border-radius:16px;padding:18px 20px;background:linear-gradient(150deg,#fff8e8,#f8ecd0);box-shadow:var(--shadow)}
+.ticket .rng{display:flex;align-items:baseline;gap:10px;margin-top:6px}
+.ticket .rng .v{font-size:46px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+.ticket .scale{position:relative;height:34px;margin-top:8px}
+.ticket .scale .ax{position:absolute;left:0;right:0;top:12px;height:6px;background:rgba(14,27,46,.08);border-radius:4px}
+.ticket .scale .sel{position:absolute;top:12px;height:6px;background:var(--goldgrad);border-radius:4px;transform-origin:left}
+.ticket .scale .tk{position:absolute;top:24px;font-size:11px;color:var(--ink-3);transform:translateX(-50%)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chips span{font-size:14px;padding:6px 12px;border-radius:30px;background:#fff;border:1px solid var(--line);color:var(--navy);font-weight:600}
-.model{display:flex;gap:10px;margin-top:10px}
-.model div{flex:1;border:1px solid var(--line);background:#fff;border-radius:6px;padding:12px;text-align:center}
-.model b{display:block;font-size:17px;color:var(--navy)}
-.model span{font-size:12.5px;color:var(--ink-2)}
+.chips span{font-size:13.5px;padding:6px 13px;border-radius:30px;background:var(--sand-50);border:1px solid var(--line);color:var(--ink);font-weight:600}
+.model{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.model div{border-radius:12px;padding:12px;text-align:center;background:var(--sand-50)}
+.model b{display:block;font-size:16px;color:var(--ink)}
+.model span{font-size:12px;color:var(--ink-2)}
 
-/* s8 fund */
+/* ================= 08 fund ================= */
 .s8 .body{grid-template-columns:1.2fr 1fr}
-.struct{display:flex;flex-direction:column;gap:0;align-items:stretch;margin-top:10px}
-.layer{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
-.layer .lk{font-size:12.5px;letter-spacing:.08em;color:var(--ink-3);font-weight:700;text-transform:uppercase;text-align:right}
-.lrow{display:flex;gap:8px}
-.lrow div{flex:1;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:14px;color:var(--ink-2);line-height:1.4;text-align:center}
-.lrow div b{display:block;color:var(--navy);font-size:15px}
-.lrow.fund div{background:var(--navy);border-color:var(--navy);color:#dfe5ee}
-.lrow.fund div b{color:#f0d79a;font-size:17px}
-.down{display:grid;grid-template-columns:120px 1fr;gap:14px}
-.down span{text-align:center;color:var(--gold);font-size:18px;font-weight:800;line-height:22px}
-.fee{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
-.fee .box{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px}
-.fee .box .k{font-size:13px;color:var(--ink-3);font-weight:600}
-.fee .box .aum{font-size:30px;font-weight:800;color:var(--navy);margin-top:4px}
-.fee .box .eq{font-size:14px;color:var(--ink-2);margin-top:8px}
-.fee .box .rev{font-size:24px;font-weight:800;color:var(--gold)}
-.feebar{height:10px;background:var(--single);border-radius:0 4px 4px 0;margin-top:10px}
+.layers{display:flex;flex-direction:column;margin-top:12px}
+.layer{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+.layer .lk{font-size:11px;letter-spacing:.1em;color:var(--ink-3);font-weight:700;text-align:right;line-height:1.3}
+.lrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lrow div{background:var(--sand-50);border-radius:12px;padding:9px 10px;font-size:12.5px;color:var(--ink-2);line-height:1.4;text-align:center}
+.lrow div b{display:block;color:var(--ink);font-size:14px}
+.lrow.fund{grid-template-columns:1fr}
+.lrow.fund div{background:var(--ink);color:#cfd7e3;padding:13px}
+.lrow.fund div b{color:var(--gold-2);font-size:17px}
+.pipe{display:grid;grid-template-columns:96px 1fr;gap:14px;height:22px}
+.pipe span{position:relative}
+.pipe span::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;border-radius:2px;background:linear-gradient(180deg,var(--gold-2) 0 30%,transparent 30% 100%);background-size:3px 12px;animation:fall .8s linear infinite}
+@keyframes fall{to{background-position:0 12px}}
+.calc{margin-top:8px}
+.calc .row{display:grid;grid-template-columns:86px 1fr 92px;gap:12px;align-items:center;margin-top:10px;font-size:13px;color:var(--ink-2)}
+.calc .row output{font-weight:800;color:var(--ink);font-size:16px;text-align:right}
+.calc input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:4px;background:linear-gradient(90deg,var(--gold) var(--p,30%),#e6dfd0 var(--p,30%));outline:none}
+.calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.2);cursor:grab}
+.calc input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--ink);cursor:grab}
+.calc .presets{display:flex;gap:8px;margin-top:12px}
+.calc .presets button{border:1px solid var(--line);background:var(--sand-50);border-radius:20px;padding:5px 12px;font-size:12.5px;font-weight:700;color:var(--ink);transition:all .2s}
+.calc .presets button:hover,.calc .presets button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.result{margin-top:14px;border-radius:14px;padding:14px 16px;background:linear-gradient(150deg,#fff8e8,#f8ecd0);display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+.result .k{font-size:12.5px;color:var(--ink-2)}
+.result .v{font-size:36px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.result .v small{font-size:15px;font-weight:600;color:var(--ink-2)}
 
-/* s9 globalization */
+/* ================= 09 globalization ================= */
 .s9 .body{grid-template-columns:1.45fr 1fr}
-.map{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
-.map th{font-size:12.5px;color:var(--ink-3);font-weight:600;text-align:left;padding:7px 8px;border-bottom:2px solid var(--navy)}
-.map td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2);line-height:1.45}
-.map td:first-child{color:var(--navy);font-weight:800;width:210px}
-.map td:first-child small{display:block;color:var(--ink-3);font-weight:500;font-size:12px}
-.map .ops span{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;font-size:12.5px;border-radius:3px;background:#eef2f8;color:var(--navy);font-weight:600}
+.maprow{display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:center;padding:17px 8px;border-bottom:1px solid var(--line);transition:background .2s;border-radius:8px}
+.maprow:hover{background:var(--sand-50)}
+.maprow:last-child{border:none}
+.maprow .p b{display:block;font-size:14.5px;color:var(--ink)}
+.maprow .p small{font-size:11.5px;color:var(--ink-3)}
+.maprow .ops{display:flex;flex-wrap:wrap;gap:6px}
+.maprow .ops span{padding:4px 10px;font-size:12.5px;border-radius:20px;background:#eef3f8;color:var(--ink);font-weight:600;transition:all .2s}
+.maprow:hover .ops span{background:var(--ink);color:#fff}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.kpi{border:1.5px dashed var(--tag-tbd);border-radius:6px;padding:12px 14px;background:#fffaf8}
-.kpi .v{font-size:28px;font-weight:800;color:#c9b8b2}
-.kpi .l{font-size:13px;color:var(--ink-2);margin-top:2px}
+.kpi{border:1.5px dashed #e3b3a6;border-radius:12px;padding:12px 14px;background:#fffaf8}
+.kpi .v{font-size:26px;font-weight:800;color:#d9c3bc}
+.kpi .l{font-size:12.5px;color:var(--ink-2);margin-top:2px}
 
-/* s10 navgcc */
+/* ================= 10 navgcc ================= */
 .s10 .body{grid-template-columns:1.25fr 1fr}
-.browser{border:1px solid #cfccc4;border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column;box-shadow:0 14px 40px rgba(11,31,58,.14);min-height:0}
-.browser .chrome{height:40px;background:#f0efeb;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #dddad3}
-.browser .chrome i{width:11px;height:11px;border-radius:50%;background:#d9d6ce}
-.browser .url{margin-left:12px;flex:1;background:#fff;border:1px solid #dddad3;border-radius:20px;padding:4px 14px;font-size:13px;color:var(--ink-2)}
-.browser .screen{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:22px;background:linear-gradient(180deg,#fbfaf8,#f3f1ec)}
-.facet{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px}
-.facet h5{font-size:13px;letter-spacing:.1em;color:var(--gold);font-weight:800;margin-bottom:8px}
-.facet span{display:block;font-size:14px;color:var(--navy);padding:6px 8px;border-radius:4px;margin:3px 0;background:#f4f6fa;font-weight:600}
-.facet span.on{background:var(--navy);color:#fff}
-.golive{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin-top:14px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:12px 22px;border-radius:30px}
-.golive:hover{background:var(--gold)}
-.steps{counter-reset:s;display:flex;flex-direction:column;gap:10px;margin-top:12px}
-.steps div{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;font-size:15.5px;color:var(--ink-2);line-height:1.45}
-.steps div::before{content:counter(s);width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);color:var(--navy);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px}
-.steps b{color:var(--navy)}
-.close{margin-top:16px;padding:16px 18px;background:var(--gold-soft);border-left:5px solid var(--gold);font-size:17px;color:var(--navy);line-height:1.55;font-weight:500}
-.chain{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:13px}
-.chain span{padding:5px 10px;background:#fff;border:1px solid var(--line);border-radius:20px;color:var(--navy);font-weight:600}
-.chain .a{border:none;background:none;padding:0;color:var(--gold)}
+.browser{border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(14,27,46,.16);min-height:0}
+.browser .chrome{height:42px;background:#f3efe7;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid var(--line)}
+.browser .chrome i{width:11px;height:11px;border-radius:50%;background:#e0604f}.browser .chrome i:nth-child(2){background:#e7b440}.browser .chrome i:nth-child(3){background:#58b56b}
+.browser .url{margin-left:12px;flex:1;background:#fff;border-radius:20px;padding:5px 14px;font-size:13px;color:var(--ink-2);display:flex;align-items:center;gap:8px}
+.browser .screen{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;background:linear-gradient(180deg,#fbf9f5,#f2ede3)}
+.facet{background:#fff;border-radius:12px;padding:12px;box-shadow:0 2px 8px rgba(14,27,46,.05)}
+.facet h5{font-size:11.5px;letter-spacing:.14em;color:var(--gold-d);font-weight:800;margin-bottom:8px}
+.facet button{display:block;width:100%;text-align:left;border:none;font-size:13.5px;color:var(--ink);padding:7px 10px;border-radius:8px;margin:3px 0;background:#f4f6fa;font-weight:600;transition:all .2s}
+.facet button:hover{background:var(--sand-200)}
+.facet button.on{background:var(--ink);color:#fff}
+.match{margin:0 18px 18px;padding:12px 16px;border-radius:12px;background:var(--ink);color:#dfe5ee;font-size:14px;display:flex;align-items:center;gap:10px}
+.match b{color:var(--gold-2)}
+.match .pulse{width:8px;height:8px;border-radius:50%;background:var(--gold-2);animation:pulse 1.8s ease-out infinite;flex:none}
+.steps{counter-reset:s;display:flex;flex-direction:column;gap:12px}
+.steps div{counter-increment:s;display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:center;font-size:15px;color:var(--ink-2);line-height:1.45}
+.steps div::before{content:counter(s);width:42px;height:42px;border-radius:12px;background:#fff;box-shadow:var(--shadow);color:var(--gold-d);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px;font-family:"Inter"}
+.steps b{color:var(--ink)}
+.golive{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:13px 24px;border-radius:40px;box-shadow:0 10px 24px rgba(14,27,46,.25);transition:all .25s}
+.golive:hover{transform:translateY(-2px);background:#1b3157}
+.golive span{color:var(--gold-2)}
+.closing{margin-top:18px;padding:16px 18px;border-radius:14px;background:linear-gradient(150deg,#fff8e8,#f8ecd0);font-size:15px;color:var(--ink);line-height:1.6}
+.closing .chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.closing .chain span{padding:4px 10px;border-radius:20px;background:#fff;font-size:12.5px;font-weight:700}
+.closing .chain i{font-style:normal;color:var(--gold-d)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .slide [data-a]{opacity:1}
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 0 1 0 6M21 20c0-2.6-1.6-4.8-4-5.6"/></g></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8 9l4-6 4 6z"/></g></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-tower" viewBox="0 0 24 24"><path d="M12 2L7 22M12 2l5 20M8.6 15.5h6.8M10 9.5h4M4 6h16M5 6l2 3M19 6l-2 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-city" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l6-3v15M11 21V3l8 4v14M8 11h.5M8 14h.5M8 17h.5M14 9h2M14 12h2M14 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-train" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M8 20l-2 2M16 20l2 2M8.5 13h.5M15 13h.5"/></g></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></g></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="6" width="12" height="12"/><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/></g></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l5 3V10l5 3V6l8 4v11zM7 17h2M12 17h2M17 17h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-hub" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="12" cy="21" r="1.8"/><path d="M9.8 10L5.5 6.4M14.2 10l4.3-3.6M12 15v4.2"/></g></symbol>
+    <symbol id="i-person" viewBox="0 0 26 34"><circle cx="13" cy="8" r="6.5" fill="currentColor"/><path d="M1 33c0-8 5.4-13.5 12-13.5S25 25 25 33z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div id="viewport"><div id="stage" class="on-cover">
+
 <div id="progress"></div>
-<div id="viewport"><div id="stage">
+<nav id="chapters" aria-label="章节">
+  <button data-go="1"><i>Ⅰ</i>变化中的中东</button>
+  <button data-go="2"><i>Ⅱ</i>资本结构转变</button>
+  <button data-go="6"><i>Ⅲ</i>CPE战略机会</button>
+</nav>
+<div id="brand"><svg><use href="#i-star" style="color:var(--gold)"/></svg>CPE · MIDDLE EAST</div>
+<div id="ovhead"><h3>全部页面</h3><p>点击任意页面进入 · 按 G 或 Esc 返回</p></div>
 
 <!-- ======================= 01 COVER ======================= -->
 <section class="slide cover active" data-title="封面">
-  <div class="grid-bg"></div><div class="arc"></div><div class="arc a2"></div><div class="arc a3"></div>
+  <svg class="star" viewBox="0 0 520 520" aria-hidden="true" id="bigstar"></svg>
+  <div class="dunes" id="dunes"></div>
   <div class="inner">
-    <div class="eyebrow">2026 MIDDLE EAST YEAR-END REVIEW &amp; 2027 STRATEGIC OUTLOOK</div>
-    <h1>中东资本的<em>结构性变化</em><br>与CPE的战略机遇</h1>
-    <div class="sub">Structural Shifts in Middle East Capital &amp; Strategic Opportunities for CPE</div>
-    <div class="story">
-      <span>宏观：GDP · 人口 · 财富</span><span class="ar">→</span>
-      <span>资本：财政 · 主权基金 · 养老金</span><span class="ar">→</span>
-      <span>需求：大基建 · 多元化 · AI</span><span class="ar">→</span>
-      <span>CPE：联合投资 · 专项基金 · 出海</span>
+    <div class="eyebrow" data-a>2026 YEAR-END REVIEW · 2027 STRATEGIC OUTLOOK</div>
+    <h1 data-a>中东资本的<em>结构性变化</em><br>与CPE的<em>战略机遇</em></h1>
+    <div class="sub" data-a>Structural Shifts in Middle East Capital &amp; Strategic Opportunities for CPE</div>
+    <div class="journey" data-a>
+      <button data-go="1"><small>01 · 宏观</small><span>GDP · 人口 · 财富</span></button><span class="ar">→</span>
+      <button data-go="2"><small>02 · 资本</small><span>财政 · 主权基金 · 养老金</span></button><span class="ar">→</span>
+      <button data-go="5"><small>03 · 需求</small><span>大基建 · 多元化 · AI</span></button><span class="ar">→</span>
+      <button data-go="6"><small>04 · CPE</small><span>联合投资 · 专项基金 · 出海</span></button>
     </div>
-    <div class="meta">
+    <div class="meta" data-a>
       <div>报告类型<b>年终战略报告</b></div>
       <div>撰写<b>CPE 中东办公室</b></div>
       <div>数据截至<b class="num">2026年12月9日</b></div>
     </div>
   </div>
+  <div class="hint"><span class="pulse"></span>按 <kbd>→</kbd> 开始 · <kbd>G</kbd> 查看全部页面 · <kbd>F</kbd> 全屏</div>
 </section>
 
 <!-- ======================= 02 MACRO ======================= -->
-<section class="slide s2" data-title="三大宏观变化">
-  <div class="kicker"><span class="pn">02</span><span class="bar"></span>Part I — The Changing Middle East</div>
-  <h2>中东的三大宏观变化<span class="en">GDP Growth, Population Inflow &amp; Wealth Inflow</span></h2>
-  <div class="thesis">2026年霍尔木兹海峡冲击带来<b>周期性收缩</b>，但人口、财富与资本向海湾集聚的<b>结构性趋势仍在延续</b>——中东正在成为全球人口、财富与产业的重要目的地。</div>
+<section class="slide s2" data-title="三大宏观变化" data-ch="0">
+  <header class="hd" data-a><div class="no">02</div><div><div class="eb">Part I · The Changing Middle East</div><h2>中东的三大宏观变化</h2><div class="en">GDP Growth, Population Inflow &amp; Wealth Inflow</div></div></header>
+  <div class="thesis" data-a><div class="lb"><svg><use href="#i-star"/></svg>核心观点</div><div>2026年霍尔木兹海峡冲击带来<b>周期性收缩</b>，但人口、财富与资本向海湾集聚的<b>结构性趋势仍在延续</b>——中东正在成为全球人口、财富与产业的重要目的地。</div></div>
   <div class="body">
-    <div class="card">
-      <h3>① GDP：冲击后的V型路径 <span class="tag t-fc">IMF预测</span></h3>
-      <div class="gccline">
-        <div class="stat"><div class="v num">+4.7<small>%</small></div><div class="l">2025 GCC实际增长<br><span class="tag t-pub">GCC-Stat实际值</span></div></div>
-        <div class="stat"><div class="v num neg">−4.8<small>%</small></div><div class="l">2026E GCC实际增长<br>非石油 −0.8%</div></div>
-        <div class="stat"><div class="v num pos">+9.1<small>%</small></div><div class="l">2027F GCC实际增长<br>非石油 +4.5%</div></div>
+    <div class="card" data-a>
+      <h3><span class="ic"><svg><use href="#i-trend"/></svg></span>GDP：冲击后的V型路径 <span class="tag t-fc">IMF预测</span></h3>
+      <div class="vline-wrap" id="vline"></div>
+      <div class="legend" style="margin:2px 0 4px"><span><i style="background:var(--coral)"></i>2026E</span><span><i style="background:var(--teal)"></i>2027F</span><span style="color:var(--ink-3)">国别实际GDP增速，%</span></div>
+      <div id="divchart"></div>
+    </div>
+    <div class="card" data-a>
+      <h3><span class="ic"><svg><use href="#i-people"/></svg></span>人口：持续流入 <span class="tag t-pub">公开数据</span></h3>
+      <div class="stack">
+        <div class="stat"><div class="v num"><span class="cu" data-to="6280">6,280</span><small>万</small></div><div class="l">GCC总人口（2025），2024年6,150万，年增约130万</div></div>
+        <div class="stat"><div class="v num"><span class="cu" data-to="3710">3,710</span><small>万</small></div><div class="l">GCC就业人口（2025），较2021年的2,770万增长<b class="num">34%</b></div></div>
+        <div class="stat"><div class="v num"><span class="cu" data-to="66.5" data-dec="1">66.5</span><small>%</small></div><div class="l">外籍人员占劳动力比重（2025）</div></div>
+        <div class="stat"><div class="v num"><span class="cu" data-to="8360">8,360</span><small>万</small></div><div class="l">2050年GCC人口预测（UN / GCC-Stat）· 青年占比 <b class="num">38.2%</b></div></div>
       </div>
-      <div class="legend" style="margin-top:14px"><span><i style="background:var(--series-2)"></i>2026E</span><span><i style="background:var(--series-1)"></i>2027F</span><span style="color:var(--ink-3)">实际GDP增速，%</span></div>
-      <div class="divchart" id="divchart"></div>
     </div>
-    <div class="card">
-      <h3>② 人口：持续流入 <span class="tag t-pub">公开数据</span></h3>
-      <div class="stat" style="margin-top:16px"><div class="v num">6,280<small>万</small></div><div class="l">GCC总人口（2025），2024年为6,150万；年增约130万</div></div>
-      <div class="stat" style="margin-top:18px"><div class="v num">3,710<small>万</small></div><div class="l">GCC就业人口（2025），较2021年的2,770万增长<b class="num">34%</b></div></div>
-      <div class="stat" style="margin-top:18px"><div class="v num">66.5<small>%</small></div><div class="l">外籍人员占劳动力比重（2025）</div></div>
-      <div class="stat" style="margin-top:18px"><div class="v num">8,360<small>万</small></div><div class="l">2050年GCC人口预测（UN / GCC-Stat）<br>青年占总人口 <b class="num">38.2%</b></div></div>
-    </div>
-    <div class="card">
-      <h3>③ 财富：资本仍在流入 <span class="tag t-pub">公开数据</span></h3>
-      <div class="stat" style="margin-top:16px"><div class="v num">482<small>亿美元</small></div><div class="l">阿联酋FDI流入（2025），全球第9，连续第4年创纪录</div></div>
-      <div class="stat" style="margin-top:18px"><div class="v num">330<small>亿美元</small></div><div class="l">沙特FDI流入（2025），全球排名由第17升至第13</div></div>
-      <div class="stat" style="margin-top:18px"><div class="v num">9,800<small>人</small></div><div class="l">阿联酋百万富翁净流入（2025预估），携可投资资产约630亿美元，全球第一</div></div>
-      <div class="stat" style="margin-top:18px"><div class="v num">56.0</div><div class="l">阿联酋非石油PMI（2026年11月），32个月新高 <span class="tag t-pub">实际值</span></div></div>
+    <div class="card" data-a>
+      <h3><span class="ic"><svg><use href="#i-gem"/></svg></span>财富：资本仍在流入 <span class="tag t-pub">公开数据</span></h3>
+      <div class="stack">
+        <div class="stat"><div class="v num"><span class="cu" data-to="482">482</span><small>亿美元</small></div><div class="l">阿联酋FDI流入（2025），全球第9，连续第4年创纪录</div></div>
+        <div class="stat"><div class="v num"><span class="cu" data-to="330">330</span><small>亿美元</small></div><div class="l">沙特FDI流入（2025），全球排名由第17升至第13</div></div>
+        <div class="stat"><div class="v num"><span class="cu" data-to="9800">9,800</span><small>人</small></div><div class="l">阿联酋百万富翁净流入（2025预估），携可投资资产约630亿美元，全球第一</div></div>
+        <div class="stat"><div class="v num"><span class="cu" data-to="56" data-dec="1">56.0</span></div><div class="l">阿联酋非石油PMI（2026年11月），32个月新高</div></div>
+      </div>
     </div>
   </div>
-  <div class="foot"><div class="src">来源：IMF《中东与中亚地区经济展望》2026年10月（经 <a href="https://www.thenationalnews.com/business/economy/2026/10/13/imf-cuts-2026-growth-forecasts-for-gulf-economies-due-to-prolonged-hormuz-closure/">The National</a>、<a href="https://enterpriseam.com/menaplus/2026/10/23/imf-sees-the-gccs-non-oil-economy-shrinking-0-8-this-year-as-the-war-spreads-beyond-oil/">Enterprise</a> 转引；IMF假设海峡2027年3月起逐步恢复）；阿曼2027F未披露。<a href="https://edgeconsultancykw.com/gcc-economy-grows-4-7-percent-2025-non-oil-gcc-stat/">GCC-Stat 2025</a>；<a href="https://gulfnews.com/world/gulf/oman/gcc-population-reaches-628-million-in-2025-youth-account-for-382-1.500612976">GCC-Stat人口</a>；<a href="https://www.zawya.com/en/economy/gcc/gcc-workforce-expands-by-94mln-expats-constitute-665-rui52hoc">GCC-Stat劳动力</a>；UNCTAD WIR 2026（<a href="https://www.thenationalnews.com/business/economy/2026/07/08/uae-among-worlds-top-10-recipients-of-fdi-in-2025-un-report-says/">UAE</a>、<a href="https://www.arabnews.pk/node/2649956/business-economy">KSA</a>）；Henley 2025（2026版未发布国别流入）；PMI经 <a href="https://nassersaidi.com/2026/12/07/gcc-economic-diversification-2027-industrial-growth/">Nasser Saidi</a> 转引。</div><div class="brand">CPE · MIDDLE EAST</div></div>
+  <div class="foot">来源：IMF《中东与中亚地区经济展望》2026年10月（经 <a href="https://www.thenationalnews.com/business/economy/2026/10/13/imf-cuts-2026-growth-forecasts-for-gulf-economies-due-to-prolonged-hormuz-closure/">The National</a>、<a href="https://enterpriseam.com/menaplus/2026/10/23/imf-sees-the-gccs-non-oil-economy-shrinking-0-8-this-year-as-the-war-spreads-beyond-oil/">Enterprise</a> 转引；假设海峡2027年3月起逐步恢复）；阿曼2027F未披露。<a href="https://edgeconsultancykw.com/gcc-economy-grows-4-7-percent-2025-non-oil-gcc-stat/">GCC-Stat 2025</a>；<a href="https://gulfnews.com/world/gulf/oman/gcc-population-reaches-628-million-in-2025-youth-account-for-382-1.500612976">GCC-Stat人口</a>；<a href="https://www.zawya.com/en/economy/gcc/gcc-workforce-expands-by-94mln-expats-constitute-665-rui52hoc">GCC-Stat劳动力</a>；UNCTAD WIR 2026（<a href="https://www.thenationalnews.com/business/economy/2026/07/08/uae-among-worlds-top-10-recipients-of-fdi-in-2025-un-report-says/">UAE</a>、<a href="https://www.arabnews.pk/node/2649956/business-economy">KSA</a>）；Henley 2025（2026版未发布国别流入）；PMI经 <a href="https://nassersaidi.com/2026/12/07/gcc-economic-diversification-2027-industrial-growth/">Nasser Saidi</a> 转引。</div>
 </section>
 
 <!-- ======================= 03 FISCAL ======================= -->
-<section class="slide s3" data-title="财政压力与资本回流">
-  <div class="kicker"><span class="pn">03</span><span class="bar"></span>Part II — Structural Shifts in Capital and Investment</div>
-  <h2>财政压力与资本回流<span class="en">Fiscal Pressure &amp; Capital Reallocation</span></h2>
-  <div class="thesis">GCC财政赤字由GDP的<b>0.8%扩大至2.3%</b>，经常账户盈余由<b>5.0%收窄至1.3%</b>：主权基金正更加重视<b>流动性、资本效率及对本国财政的支持</b>。</div>
-  <div class="body" style="grid-template-rows:1fr">
-    <div class="card">
+<section class="slide s3" data-title="财政压力与资本回流" data-ch="1">
+  <header class="hd" data-a><div class="no">03</div><div><div class="eb">Part II · Structural Shifts in Capital</div><h2>财政压力与资本回流</h2><div class="en">Fiscal Pressure &amp; Capital Reallocation</div></div></header>
+  <div class="thesis" data-a><div class="lb"><svg><use href="#i-star"/></svg>核心观点</div><div>GCC财政赤字由GDP的<b>0.8%扩大至2.3%</b>，经常账户盈余由<b>5.0%收窄至1.3%</b>：主权基金正更加重视<b>流动性、资本效率及对本国财政的支持</b>。</div></div>
+  <div class="body">
+    <div class="card" data-a>
       <h3>六国财政与外部指标对比 <small>2025 → 2026E</small></h3>
-      <div class="legend" style="margin-top:6px"><span><i style="background:var(--series-1);border-radius:50%"></i>2025 经常账户</span><span><i style="background:var(--series-2);border-radius:50%"></i>2026E 经常账户</span><span style="color:var(--ink-3)">% GDP，刻度 −5 ~ +25</span></div>
+      <div class="legend" style="margin-top:6px"><span><i style="background:var(--teal);border-radius:50%"></i>2025 经常账户</span><span><i style="background:var(--coral);border-radius:50%"></i>2026E 经常账户</span><span style="color:var(--ink-3)">% GDP · 刻度 −5 ~ +25</span></div>
       <table class="ftable">
-        <thead><tr><th>国家</th><th>经常账户 (%GDP)</th><th></th><th>财政 / 债务要点</th><th>盈亏平衡油价*</th></tr></thead>
+        <thead><tr><th>国家</th><th>经常账户</th><th></th><th>财政 / 债务要点</th><th>盈亏平衡油价*</th></tr></thead>
         <tbody id="ftbody"></tbody>
       </table>
-      <div style="font-size:12px;color:var(--ink-3);margin-top:8px">* 各机构估算差异较大（IMF、Oxford Economics、World Bank口径不一），仅作区间参考；正式版以IMF REO 2026年10月统计附录更新。2026年1–9月阿曼原油均价82.6美元/桶。</div>
+      <div class="note" style="margin-top:8px">* 各机构估算差异较大，仅作区间参考；正式版以IMF REO 2026年10月统计附录更新。2026年1–9月阿曼原油均价82.6美元/桶。</div>
     </div>
-    <div style="display:grid;grid-template-rows:auto 1fr;gap:16px;min-height:0">
-      <div class="card">
+    <div style="display:flex;flex-direction:column;gap:16px;min-height:0">
+      <div class="card" data-a>
         <h3>流动性信号 <span class="tag t-pub">公开数据</span></h3>
-        <ul class="pts">
-          <li><b>霍尔木兹海峡</b>：截至12月8日商业通行约为战前<b class="num">9%</b>；11月海湾石油出口<b class="num">1,840万桶/日</b>，恢复至战前80%以上（部分经管道绕行）</li>
-          <li><b>科威特</b>：计划借款<b class="num">100亿第纳尔</b>；KIA流动资产仍超GDP的<b class="num">600%</b>（S&amp;P）</li>
-          <li><b>Mubadala</b>：Q3美股持仓降约<b class="num">41%</b>至约210亿美元（含主动交易）</li>
-          <li>海湾主权基金合计AUM或出现<b>2015年以来首次下降</b>（Global SWF观点）</li>
-        </ul>
+        <div class="gauges">
+          <div class="gauge"><svg viewBox="0 0 86 86" class="ring" data-p="9" data-c="var(--coral)"></svg><div class="l"><b>霍尔木兹通行</b>约为战前9%（12月8日）</div></div>
+          <div class="gauge"><svg viewBox="0 0 86 86" class="ring" data-p="80" data-c="var(--teal)"></svg><div class="l"><b>海湾石油出口</b>11月1,840万桶/日，恢复至战前80%+</div></div>
+        </div>
+        <div class="sig">
+          <div><span class="v num">600%<small style="font-size:12px">+</small></span>KIA流动资产/GDP（S&amp;P）；科威特计划借款100亿第纳尔</div>
+          <div><span class="v num neg">−41%</span>Mubadala Q3美股持仓降至约210亿美元（含主动交易）</div>
+        </div>
       </div>
-      <div class="insight">
+      <div class="insight" data-a style="flex:1">
         <h3>一手市场观察 <span class="tag t-int">内部走访 · 待补充</span></h3>
         <div class="placeholder">
           <div class="q"><b>QIA</b><span>［填写：国内配置/流动性管理口径、与政府预算关系］</span></div>
           <div class="q"><b>KIA</b><span>［填写：FGF/RF调拨、借款法后续、海外资产再平衡］</span></div>
-          <div class="q"><b>UAE</b><span>［填写：ADIA / Mubadala / ADQ / L'IMAD 的国内项目优先级］</span></div>
+          <div class="q"><b>UAE</b><span>［填写：ADIA / Mubadala / ADQ / L'IMAD 国内项目优先级］</span></div>
         </div>
       </div>
     </div>
   </div>
-  <div class="foot"><div class="src">来源：IMF REO 2026年10月（GCC合计及经常账户，经 <a href="https://enterpriseam.com/menaplus/2026/10/23/imf-sees-the-gccs-non-oil-economy-shrinking-0-8-this-year-as-the-war-spreads-beyond-oil/">Enterprise</a> 转引）；沙特2027年预算、S&amp;P科威特、Fitch阿曼、Mubadala 13F 经 <a href="https://nassersaidi.com/2026/11/28/gcc-economic-outlook-2027-saudi-budget-qatar-recovery/">Nasser Saidi 11/28</a>、<a href="https://nassersaidi.com/2026/11/30/gcc-outlook-2027-saudi-investment-uae-reforms/">11/30</a>、<a href="https://nassersaidi.com/2026/12/07/gcc-economic-diversification-2027-industrial-growth/">12/07</a> 转引；海峡通行 <a href="https://hormuz.now/">hormuz.now</a>（2026-12-08）；<a href="https://www.khaleejtimes.com/business/uaes-mubadala-leads-as-mena-swfs-spend-dh374-billion-despite-us-iran-war">Khaleej Times / Global SWF</a>。盈亏平衡油价：<a href="https://documents1.worldbank.org/curated/en/099739006122521594/pdf/IDU-9f13d3a1-2bd9-4785-8b43-980b730b04b0.pdf">World Bank GEU</a>及多家机构估算。</div><div class="brand">CPE · MIDDLE EAST</div></div>
+  <div class="foot">来源：IMF REO 2026年10月（GCC合计及经常账户，经 <a href="https://enterpriseam.com/menaplus/2026/10/23/imf-sees-the-gccs-non-oil-economy-shrinking-0-8-this-year-as-the-war-spreads-beyond-oil/">Enterprise</a> 转引）；沙特2027年预算、S&amp;P科威特、Fitch阿曼、Mubadala 13F 经 Nasser Saidi <a href="https://nassersaidi.com/2026/11/28/gcc-economic-outlook-2027-saudi-budget-qatar-recovery/">11/28</a>、<a href="https://nassersaidi.com/2026/11/30/gcc-outlook-2027-saudi-investment-uae-reforms/">11/30</a>、<a href="https://nassersaidi.com/2026/12/07/gcc-economic-diversification-2027-industrial-growth/">12/07</a> 转引；海峡通行 <a href="https://hormuz.now/">hormuz.now</a>（2026-12-08）；<a href="https://www.khaleejtimes.com/business/uaes-mubadala-leads-as-mena-swfs-spend-dh374-billion-despite-us-iran-war">Khaleej Times / Global SWF</a>；盈亏平衡油价参考 <a href="https://documents1.worldbank.org/curated/en/099739006122521594/pdf/IDU-9f13d3a1-2bd9-4785-8b43-980b730b04b0.pdf">World Bank GEU</a> 及多家机构估算。</div>
 </section>
 
 <!-- ======================= 04 SWF ======================= -->
-<section class="slide s4" data-title="主权基金的结构性转变">
-  <div class="kicker"><span class="pn">04</span><span class="bar"></span>Part II — Structural Shifts in Capital and Investment</div>
-  <h2>主权基金的结构性转变<span class="en">The Changing Mandate of Sovereign Wealth Funds</span></h2>
-  <div class="thesis">主权基金在全球财富管理之外，越来越承担<b>本国经济多元化与产业发展</b>的使命——资本流向从“单向出海”转向<b>“国内外再平衡”</b>。</div>
+<section class="slide s4" data-title="主权基金的结构性转变" data-ch="1">
+  <header class="hd" data-a><div class="no">04</div><div><div class="eb">Part II · Structural Shifts in Capital</div><h2>主权基金的结构性转变</h2><div class="en">The Changing Mandate of Sovereign Wealth Funds</div></div></header>
+  <div class="thesis" data-a><div class="lb"><svg><use href="#i-star"/></svg>核心观点</div><div>主权基金在全球财富管理之外，越来越承担<b>本国经济多元化与产业发展</b>的使命——资本流向从“单向出海”转向<b>“国内外再平衡”</b>。</div></div>
   <div class="body">
     <div style="display:flex;flex-direction:column;gap:16px;min-height:0">
-      <div class="card">
+      <div class="card" data-a>
         <h3>新旧资本流向 <span class="tag t-view">战略判断</span></h3>
         <div class="flow">
-          <div class="flowbox old"><h4>历史逻辑：盈余出海</h4><ol><li>大量石油收入</li><li>本国人口较少</li><li>国内投资需求有限</li><li>→ 资本盈余配置海外<br>公开市场 / 另类资产</li></ol></div>
-          <div class="flowarrow">→</div>
-          <div class="flowbox new"><h4>新的逻辑：国内外再平衡</h4><ol><li>国家Vision与非石油GDP目标</li><li>国内产业与基建建设需求</li><li>财政需要主权资本协同</li><li>→ 国内战略投资平台<br>+ 海外产业链引入</li></ol></div>
+          <div class="flowbox"><h4><i>BEFORE</i>盈余出海</h4><ol><li>大量石油收入</li><li>本国人口较少</li><li>国内投资需求有限</li><li class="res">资本盈余配置海外公开市场 / 另类资产</li></ol></div>
+          <div class="flowarrow"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#0e1b2e"/><path d="M14 22h15M24 16l6 6-6 6" fill="none" stroke="#e6c77d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="flowbox new"><h4><i>NOW</i>国内外再平衡</h4><ol><li>国家Vision与非石油GDP目标</li><li>国内产业与基建建设需求</li><li>财政需要主权资本协同</li><li class="res">国内战略投资平台 + 海外产业链引入</li></ol></div>
         </div>
       </div>
-      <div class="card" style="flex:1">
+      <div class="card" data-a style="flex:1">
         <h3>“国内使命”的量化信号 <span class="tag t-pub">公开数据</span></h3>
         <div class="domestic">
-          <div class="mini"><div class="v num">109<small style="font-size:14px">亿美元</small></div><div class="l">PIF四期绿色债券资金投向<b>119个</b>国内项目；7座光伏/风电2027–28年新增15GW</div></div>
-          <div class="mini"><div class="v num">4<small style="font-size:14px">倍</small></div><div class="l">沙特国家基础设施基金：105亿里亚尔撬动600亿里亚尔项目</div></div>
-          <div class="mini"><div class="v num">~1<small style="font-size:14px">万亿美元</small></div><div class="l">沙特未来8–10年基础设施投资机会（经济与规划部长）</div></div>
+          <div class="mini"><div class="v num"><span class="cu" data-to="109">109</span><small>亿美元</small></div><div class="l">PIF四期绿债资金投向<b>119个</b>国内项目；2027–28年新增15GW</div></div>
+          <div class="mini"><div class="v num">1:<span class="cu" data-to="4">4</span></div><div class="l">沙特国家基础设施基金：105亿里亚尔撬动600亿里亚尔项目</div></div>
+          <div class="mini"><div class="v num">~1<small>万亿美元</small></div><div class="l">沙特未来8–10年基础设施投资机会（经济与规划部长）</div></div>
         </div>
       </div>
     </div>
-    <div class="card">
-      <h3>GCC主要主权基金资产规模 <small>十亿美元 · 口径与时点不一</small></h3>
-      <div id="swfbars" style="margin-top:10px"></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;font-size:13px;color:var(--ink-2);line-height:1.5">
-        <div><b style="color:var(--navy)">UAE</b>：ADIA（海外为主）· Mubadala（国内+国际平台）· ADQ（国内产业）· L'IMAD（新设平台，<span class="tag t-tbd">待核实</span>）</div>
-        <div><b style="color:var(--navy)">其他GCC</b>：PIF · QIA（含国内投资职能）· KIA · OIA / Future Fund Oman（国内创投与中小企业）</div>
+    <div class="card" data-a>
+      <h3>GCC主要主权基金资产规模 <small>十亿美元 · 口径与时点不一 · 悬停查看</small></h3>
+      <div id="swfbars" style="margin-top:8px"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;font-size:12.5px;color:var(--ink-2);line-height:1.55">
+        <div><b style="color:var(--ink)">UAE</b>：ADIA（海外为主）· Mubadala（国内+国际平台）· ADQ（国内产业）· L'IMAD（新设平台 <span class="tag t-tbd">待核实</span>）</div>
+        <div><b style="color:var(--ink)">其他GCC</b>：PIF · QIA（含国内投资职能）· KIA · OIA / Future Fund Oman（国内创投与中小企业）</div>
       </div>
     </div>
   </div>
-  <div class="foot"><div class="src">来源：ADIA、ICD、Mubadala、ADQ 为2025年末（Global SWF，经 <a href="https://www.khaleejtimes.com/business/uae-adia-icd-mubadala-asset-jump-wealth-fund-next-5-years">Khaleej Times</a>）；KIA 2025年7月（<a href="https://zawya.com/special-coverage/focus-global-wealth-funds/sovereign-giants-pif-adia-kia-thrive-in-trillion-dollar-club-with-surging-aums-xg3avks3">Zawya / Global SWF</a>）；QIA 2026年初、PIF区间（<a href="https://thebusinessyear.com/?p=81702">The Business Year</a>、<a href="https://enterpriseam.com/ksa/?p=103762">Enterprise</a>，口径不一）；OIA为Global SWF 2025（<a href="https://mpra.ub.uni-muenchen.de/129257/1/MPRA_paper_129257.pdf">MPRA转引</a>）。PIF绿债与NIF经 <a href="https://nassersaidi.com/2026/12/07/gcc-economic-diversification-2027-industrial-growth/">Nasser Saidi</a> 转引。正式演示前更新至最新年报口径。</div><div class="brand">CPE · MIDDLE EAST</div></div>
+  <div class="foot">来源：ADIA、ICD、Mubadala、ADQ 为2025年末（Global SWF，经 <a href="https://www.khaleejtimes.com/business/uae-adia-icd-mubadala-asset-jump-wealth-fund-next-5-years">Khaleej Times</a>）；KIA 2025年7月（<a href="https://zawya.com/special-coverage/focus-global-wealth-funds/sovereign-giants-pif-adia-kia-thrive-in-trillion-dollar-club-with-surging-aums-xg3avks3">Zawya / Global SWF</a>）；QIA 2026年初、PIF区间（<a href="https://thebusinessyear.com/?p=81702">The Business Year</a>、<a href="https://enterpriseam.com/ksa/?p=103762">Enterprise</a>，口径不一）；OIA为Global SWF 2025（<a href="https://mpra.ub.uni-muenchen.de/129257/1/MPRA_paper_129257.pdf">MPRA转引</a>）。PIF绿债与NIF经 <a href="https://nassersaidi.com/2026/12/07/gcc-economic-diversification-2027-industrial-growth/">Nasser Saidi</a> 转引。正式演示前更新至最新年报口径。</div>
 </section>
 
 <!-- ======================= 05 PENSION ======================= -->
-<section class="slide s5" data-title="新兴资本力量：养老金">
-  <div class="kicker"><span class="pn">05</span><span class="bar"></span>Part II — Structural Shifts in Capital and Investment</div>
-  <h2>新兴资本力量：养老金<span class="en">The Rise of Pension Capital</span></h2>
-  <div class="thesis">年轻的本国公民人口正在进入缴费高峰，养老金有望成为<b>继主权财富基金之后</b>值得长期关注的机构资本来源。</div>
+<section class="slide s5" data-title="新兴资本力量：养老金" data-ch="1">
+  <header class="hd" data-a><div class="no">05</div><div><div class="eb">Part II · Structural Shifts in Capital</div><h2>新兴资本力量：养老金</h2><div class="en">The Rise of Pension Capital</div></div></header>
+  <div class="thesis" data-a><div class="lb"><svg><use href="#i-star"/></svg>核心观点</div><div>年轻的本国公民人口正在进入缴费高峰，养老金有望成为<b>继主权财富基金之后</b>值得长期关注的机构资本来源。</div></div>
   <div class="body">
-    <div class="card">
-      <h3>三代阿拉伯家庭：人口代际增长示意 <span class="tag t-view">示意图</span></h3>
-      <div class="tree">
-        <div class="genlab"><div class="k">第一代<br><small style="font-weight:500;color:var(--ink-3)">1960–70年代</small></div><div class="gen g1"><div class="p">祖</div><div class="p">母</div></div><div class="d">高生育率时代；多数已进入或接近<b>退休</b>，开始领取养老金</div></div>
-        <div class="vline"></div>
-        <div class="genlab"><div class="k">第二代<br><small style="font-weight:500;color:var(--ink-3)">1980–90年代</small></div><div class="gen g2"><div class="p">父</div><div class="p">母</div><div class="p">叔</div><div class="p">姑</div><div class="p">舅</div><div class="p">姨</div></div><div class="d">当前<b>缴费主力</b>，处于收入与缴费高峰</div></div>
-        <div class="vline"></div>
-        <div class="genlab"><div class="k">第三代<br><small style="font-weight:500;color:var(--ink-3)">2000年后</small></div><div class="gen g3"><div class="p">子</div><div class="p">女</div><div class="p">子</div><div class="p">女</div><div class="p">子</div><div class="p">女</div><div class="p">子</div><div class="p">女</div><div class="p">子</div><div class="p">女</div></div><div class="d">未来10–20年陆续<b>进入劳动力市场</b>；GCC青年占总人口<b class="num">38.2%</b></div></div>
+    <div class="card" data-a>
+      <h3>三代阿拉伯家庭：人口代际增长 <span class="tag t-view">示意图</span></h3>
+      <div class="gens">
+        <div class="genrow"><div class="k">第一代<small>1960–70年代出生</small></div><div class="ppl" data-n="2" data-c="#c9b48a"></div><div class="d">高生育率时代；已进入或接近<b>退休</b></div></div>
+        <div class="genrow g2"><div class="k">第二代<small>1980–90年代出生</small></div><div class="ppl" data-n="6" data-c="#c39a45"></div><div class="d">当前<b>缴费主力</b>，处于收入与缴费高峰</div></div>
+        <div class="genrow g3"><div class="k">第三代<small>2000年后出生</small></div><div class="ppl" data-n="12" data-c="#14284a" data-s=".78"></div><div class="d">未来10–20年<b>进入劳动力市场</b>；GCC青年占比<b class="num">38.2%</b></div></div>
       </div>
-      <div class="funnel">
-        <div><b>缴费人数 ↑</b>本国公民就业扩张 + 本地化（如沙特17类金融职位≥50%本国人，2027年5月起）</div>
-        <div class="ar">→</div>
-        <div><b>资产积累 ↑</b>缴费 &gt; 支付的窗口期仍在</div>
-        <div class="ar">→</div>
-        <div><b>配置需求 ↑</b>长期、稳定现金流资产：基建、私募、另类</div>
+      <div class="chainflow">
+        <div><b>缴费人数 ↑</b>公民就业扩张 + 本地化（如沙特17类金融职位≥50%本国人，2027年5月起）</div><span>→</span>
+        <div><b>资产积累 ↑</b>缴费 &gt; 支付的窗口期仍在</div><span>→</span>
+        <div><b>配置需求 ↑</b>长期稳定现金流资产：基建、私募、另类</div>
       </div>
-      <div style="font-size:12.5px;color:var(--tag-tbd);margin-top:10px">待补充：各国历史生育率、公民年龄结构、劳动/退休人口比及精算充足度（来源：各国统计局、养老金年报）</div>
+      <div class="note" style="margin-top:8px;color:var(--tbd)">待补充：各国历史生育率、公民年龄结构、劳动/退休人口比及精算充足度（各国统计局、养老金年报）</div>
     </div>
-    <div class="card">
-      <h3>GCC主要养老金机构资产规模 <small>十亿美元</small></h3>
-      <div id="penbars" style="margin-top:12px"></div>
-      <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line)">
-        <div style="font-size:14px;font-weight:800;color:var(--navy)">待核实机构 <span class="tag t-tbd">最新年报</span></div>
-        <ul class="pts" style="margin-top:6px">
+    <div class="card" data-a>
+      <h3>GCC主要养老金机构资产规模 <small>十亿美元 · OMFIF 2022</small></h3>
+      <div id="penbars" style="margin-top:10px"></div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+        <div style="font-size:14px;font-weight:800;color:var(--ink)">待核实机构 <span class="tag t-tbd">最新年报</span></div>
+        <ul class="pts" style="margin-top:4px">
           <li>Abu Dhabi Pension Fund（ADPF）· GPSSA（联邦）</li>
           <li>Qatar GRSIA · Oman Social Protection Fund（2023年整合成立）</li>
         </ul>
       </div>
-      <div style="font-size:13px;color:var(--ink-2);margin-top:12px;line-height:1.55;background:#fff;border:1px solid var(--line);padding:10px 12px;border-radius:6px">口径提示：图中为<b>OMFIF 2022年历史基准</b>，非当前AUM；正式演示须更新资产规模、年度缴费与支付数据，<b>不以历史AUM推断当前现金流盈余</b>。</div>
+      <div style="font-size:12.5px;color:var(--ink-2);margin-top:12px;line-height:1.55;background:var(--sand-50);padding:10px 12px;border-radius:12px">口径提示：图中为<b>OMFIF 2022年历史基准</b>，非当前AUM；正式演示须更新资产规模、年度缴费与支付数据，<b>不以历史AUM推断当前现金流盈余</b>。</div>
     </div>
   </div>
-  <div class="foot"><div class="src">来源：<a href="https://www.omfif.org/wp-content/uploads/2023/01/OMFIF-GPP-2022.pdf">OMFIF Global Public Pensions 2022</a>；青年占比 <a href="https://gulfnews.com/world/gulf/oman/gcc-population-reaches-628-million-in-2025-youth-account-for-382-1.500612976">GCC-Stat 2025</a>；沙特金融职位本地化政策经 <a href="https://nassersaidi.com/2026/11/28/gcc-economic-outlook-2027-saudi-budget-qatar-recovery/">Nasser Saidi</a> 转引。家庭树为概念示意，不代表实际人口比例。</div><div class="brand">CPE · MIDDLE EAST</div></div>
+  <div class="foot">来源：<a href="https://www.omfif.org/wp-content/uploads/2023/01/OMFIF-GPP-2022.pdf">OMFIF Global Public Pensions 2022</a>；青年占比 <a href="https://gulfnews.com/world/gulf/oman/gcc-population-reaches-628-million-in-2025-youth-account-for-382-1.500612976">GCC-Stat 2025</a>；沙特金融职位本地化政策经 <a href="https://nassersaidi.com/2026/11/28/gcc-economic-outlook-2027-saudi-budget-qatar-recovery/">Nasser Saidi</a> 转引。家庭树为概念示意，不代表实际人口比例。</div>
 </section>
 
 <!-- ======================= 06 INFRA ======================= -->
-<section class="slide s6" data-title="新一轮大基建投资周期">
-  <div class="kicker"><span class="pn">06</span><span class="bar"></span>Part II — Structural Shifts in Capital and Investment</div>
-  <h2>新一轮大基建投资周期<span class="en">The Next Infrastructure Investment Supercycle</span></h2>
-  <div class="thesis">人口增长、经济多元化与产业升级，叠加<b>战后修复与能源通道重建</b>，有望共同推动新一轮长期基础设施投资周期；<b>融资能力</b>正成为独立竞争优势。</div>
+<section class="slide s6" data-title="新一轮大基建投资周期" data-ch="1">
+  <header class="hd" data-a><div class="no">06</div><div><div class="eb">Part II · Structural Shifts in Capital</div><h2>新一轮大基建投资周期</h2><div class="en">The Next Infrastructure Investment Supercycle</div></div></header>
+  <div class="thesis" data-a><div class="lb"><svg><use href="#i-star"/></svg>核心观点</div><div>人口增长、经济多元化与产业升级，叠加<b>战后修复与能源通道重建</b>，有望推动新一轮长期基础设施投资周期；<b>融资能力</b>正成为独立竞争优势。</div></div>
   <div class="body">
-    <div class="sectors">
-      <div class="sector"><div class="ic">⚡</div><div><b>Power Generation</b><span>发电 · 新能源 · 储能</span></div></div>
-      <div class="sector"><div class="ic">⌁</div><div><b>Power Grid</b><span>输配电 · 电网升级</span></div></div>
-      <div class="sector"><div class="ic">◍</div><div><b>Water &amp; Utilities</b><span>海水淡化 · 污水处理 · 再生水</span></div></div>
-      <div class="sector"><div class="ic">▦</div><div><b>Housing &amp; Urban</b><span>住房 · 城市开发 · 公共设施</span></div></div>
-      <div class="sector"><div class="ic">⇄</div><div><b>Transportation</b><span>公路 · 铁路 · 港口 · 机场</span></div></div>
-      <div class="sector"><div class="ic">◫</div><div><b>Digital &amp; AI</b><span>数据中心 · GPU算力 · 液冷 · 电力配套</span></div></div>
-      <div style="font-size:12.5px;color:var(--ink-2);line-height:1.5;margin-top:4px">开发模式：<b>PPP / IPP / IWP</b> — 以ACWA Power为代表，“开发+融资+运营”一体化正成为中标关键。</div>
+    <div class="sectors" data-a>
+      <div class="hint">点击板块筛选项目 ▸</div>
+      <button class="sector" data-sec="gen"><span class="ic"><svg><use href="#i-bolt"/></svg></span><span><b>Power Generation</b><span>发电 · 新能源 · 储能</span></span><span class="ct"></span></button>
+      <button class="sector" data-sec="grid"><span class="ic"><svg><use href="#i-tower"/></svg></span><span><b>Power Grid</b><span>输配电 · 电网升级</span></span><span class="ct"></span></button>
+      <button class="sector" data-sec="water"><span class="ic"><svg><use href="#i-drop"/></svg></span><span><b>Water &amp; Utilities</b><span>淡化 · 污水 · 再生水</span></span><span class="ct"></span></button>
+      <button class="sector" data-sec="house"><span class="ic"><svg><use href="#i-city"/></svg></span><span><b>Housing &amp; Urban</b><span>住房 · 城市开发 · 公共设施</span></span><span class="ct"></span></button>
+      <button class="sector" data-sec="trans"><span class="ic"><svg><use href="#i-train"/></svg></span><span><b>Transportation</b><span>公路 · 铁路 · 港口 · 机场</span></span><span class="ct"></span></button>
+      <button class="sector" data-sec="ai"><span class="ic"><svg><use href="#i-chip"/></svg></span><span><b>Digital &amp; AI</b><span>数据中心 · 算力 · 液冷</span></span><span class="ct"></span></button>
+      <div class="note" style="margin-top:4px">开发模式 <b style="color:var(--ink)">PPP / IPP / IWP</b>：以ACWA Power为代表，“开发+融资+运营”一体化正成为中标关键。</div>
     </div>
-    <div class="projects">
-      <div class="proj hero"><div class="cty"><span>GCC整体</span><span class="tag t-fc">规划</span></div><div class="nm">项目储备</div><div class="v num">1.5<small>万亿美元</small></div><div class="d">规划中；其中1.25万亿美元已列入总体预算</div><div class="more">2025年1月历史快照，非已承诺投资。来源：Emirates NBD / MEED。</div></div>
-      <div class="proj hero"><div class="cty"><span>沙特</span><span class="tag t-fc">规划</span></div><div class="nm">基础设施投资机会</div><div class="v num">~1<small>万亿美元</small></div><div class="d">未来8–10年；NIF以1:4撬动私人资本</div><div class="more">经济与规划部长表态（2026年11月）。2027年预算资本开支1,780亿里亚尔，较2026年降2.1%——财政收紧下更依赖PPP与外部融资。</div></div>
-      <div class="proj"><div class="cty"><span>UAE · 迪拜</span><span class="tag t-pub">授标阶段</span></div><div class="nm">战略污水深隧道（DSST）</div><div class="v num">220<small>亿美元</small></div><div class="d">AED 800亿；75km深隧道、242km连接管网、250万m³/日</div><div class="more">全生命周期项目规模，非单纯建设CAPEX。来源：Dubai Municipality、MEED。</div></div>
-      <div class="proj"><div class="cty"><span>科威特</span><span class="tag t-pub">2026.7签约</span></div><div class="nm">North Kabd污水处理厂</div><div class="v num">33<small>亿美元</small></div><div class="d">100万m³/日；中建承建，含10年运维</div><div class="more">约人民币230亿元（按7元/美元示意）。来源：MEED、KUNA。</div></div>
-      <div class="proj"><div class="cty"><span>科威特</span><span class="tag t-fc">PPP规划</span></div><div class="nm">住房建设</div><div class="v num">18.5<small>万套</small></div><div class="d">首期5,000套；逾10.5万户等待分配</div><div class="more">并非全部为别墅。来源：IMF 2026年国别报告。</div></div>
-      <div class="proj"><div class="cty"><span>科威特</span><span class="tag t-pub">2026签约</span></div><div class="nm">Al-Zour North II &amp; III</div><div class="v num">2.7<small>GW+</small></div><div class="d">54.55万m³/日海水淡化；长期购电购水协议</div><div class="more">来源：MEED。</div></div>
-      <div class="proj"><div class="cty"><span>沙特 · PIF</span><span class="tag t-pub">在建</span></div><div class="nm">绿债项目组合</div><div class="v num">15<small>GW</small></div><div class="d">7座光伏/风电2027–28年投运；水务分配36.9亿美元</div><div class="more">119个项目中27个运营、92个在建；NEOM绿氢9亿美元（最高600吨/日）。</div></div>
-      <div class="proj war"><div class="cty"><span>卡塔尔</span><span class="tag t-pub">修复</span></div><div class="nm">LNG产能修复与扩张</div><div class="v num">17<small>%</small></div><div class="d">LNG出口产能受损，修复约需3年；North Field East 2027上半年投产</div><div class="more">两条受损Ras Laffan列车预计2029年中重启。战后修复构成新的工程与设备需求。</div></div>
-      <div class="proj"><div class="cty"><span>马尔代夫</span><span class="tag t-pub">运营</span></div><div class="nm">Velana机场（GCC资本出海）</div><div class="v num">2.17<small>亿美元</small></div><div class="d">沙特发展基金累计融资；设计年客流700万→1,500万</div><div class="more">融资额，非项目总造价。来源：SFD。</div></div>
+    <div class="projects" data-a>
+      <div class="proj hero" data-sec="gen grid water house trans ai"><div class="cty"><span>GCC整体</span><span class="tag t-fc">规划</span></div><div class="nm">项目储备</div><div class="v num">1.5<small>万亿美元</small></div><div class="d">规划中；其中1.25万亿美元已列入总体预算</div><div class="flip">点击查看口径 ↺</div><div class="more"><b>口径说明</b>2025年1月历史快照，非已承诺投资。来源：Emirates NBD / MEED。</div></div>
+      <div class="proj hero" data-sec="gen grid water house trans ai"><div class="cty"><span>沙特</span><span class="tag t-fc">规划</span></div><div class="nm">基础设施投资机会</div><div class="v num">~1<small>万亿美元</small></div><div class="d">未来8–10年；NIF以1:4撬动私人资本</div><div class="flip">点击查看口径 ↺</div><div class="more"><b>口径说明</b>经济与规划部长表态（2026年11月）。2027年预算资本开支1,780亿里亚尔，较2026年降2.1%——财政收紧下更依赖PPP与外部融资。</div></div>
+      <div class="proj" data-sec="water"><div class="cty"><span>UAE · 迪拜</span><span class="tag t-pub">授标阶段</span></div><div class="nm">战略污水深隧道（DSST）</div><div class="v num">220<small>亿美元</small></div><div class="d">AED 800亿；75km深隧道、242km管网、250万m³/日</div><div class="flip">点击查看口径 ↺</div><div class="more"><b>口径说明</b>全生命周期项目规模，非单纯建设CAPEX。来源：Dubai Municipality、MEED。</div></div>
+      <div class="proj" data-sec="water"><div class="cty"><span>科威特</span><span class="tag t-pub">2026.7签约</span></div><div class="nm">North Kabd污水处理厂</div><div class="v num">33<small>亿美元</small></div><div class="d">100万m³/日；中建承建，含10年运维</div><div class="flip">点击查看口径 ↺</div><div class="more"><b>口径说明</b>约人民币230亿元（按7元/美元示意）。来源：MEED、KUNA。</div></div>
+      <div class="proj" data-sec="house"><div class="cty"><span>科威特</span><span class="tag t-fc">PPP规划</span></div><div class="nm">住房建设</div><div class="v num">18.5<small>万套</small></div><div class="d">首期5,000套；逾10.5万户等待分配</div><div class="flip">点击查看口径 ↺</div><div class="more"><b>口径说明</b>并非全部为别墅。来源：IMF 2026年国别报告。</div></div>
+      <div class="proj" data-sec="gen water"><div class="cty"><span>科威特</span><span class="tag t-pub">2026签约</span></div><div class="nm">Al-Zour North II &amp; III</div><div class="v num">2.7<small>GW+</small></div><div class="d">54.55万m³/日海水淡化；长期购电购水协议</div><div class="flip">点击查看口径 ↺</div><div class="more"><b>口径说明</b>至少2.7GW发电。来源：MEED。</div></div>
+      <div class="proj" data-sec="gen water"><div class="cty"><span>沙特 · PIF</span><span class="tag t-pub">在建</span></div><div class="nm">绿债项目组合</div><div class="v num">15<small>GW</small></div><div class="d">7座光伏/风电2027–28年投运；水务分配36.9亿美元</div><div class="flip">点击查看口径 ↺</div><div class="more"><b>口径说明</b>119个项目中27个运营、92个在建；NEOM绿氢9亿美元（最高600吨/日）。</div></div>
+      <div class="proj war" data-sec="gen"><div class="cty"><span>卡塔尔</span><span class="tag t-pub">战后修复</span></div><div class="nm">LNG产能修复与扩张</div><div class="v num">17<small>%</small></div><div class="d">LNG出口产能受损，修复约需3年；North Field East 2027上半年投产</div><div class="flip">点击查看口径 ↺</div><div class="more"><b>口径说明</b>两条受损Ras Laffan列车预计2029年中重启。战后修复构成新的工程与设备需求。</div></div>
+      <div class="proj" data-sec="trans"><div class="cty"><span>马尔代夫</span><span class="tag t-pub">运营</span></div><div class="nm">Velana机场 · GCC资本出海</div><div class="v num">2.17<small>亿美元</small></div><div class="d">沙特发展基金累计融资；设计年客流700万→1,500万</div><div class="flip">点击查看口径 ↺</div><div class="more"><b>口径说明</b>融资额，非项目总造价。来源：SFD。</div></div>
     </div>
   </div>
-  <div class="foot"><div class="src">来源：<a href="https://www.emiratesnbdresearch.com/-/media/research/project-spending-gcc-update_jan-2025.pdf">Emirates NBD / MEED</a>；<a href="https://www.dm.gov.ae/flagship-sustainable-infrastructure-projects-at-wetex-2025/">Dubai Municipality</a>；<a href="https://www.meed.com/chinese-firm-signs-33bn-kuwait-wastewater-deal/">MEED</a>；<a href="https://www.kuna.net.kw/en/News?newsId=3318065">KUNA</a>；<a href="https://www.elibrary.imf.org/view/journals/002/2026/052/article-A001-en.xml">IMF</a>；<a href="https://www.sfd.gov.sa/en/n902">SFD</a>；沙特NIF、PIF绿债、卡塔尔LNG经 <a href="https://nassersaidi.com/2026/11/30/gcc-outlook-2027-saudi-investment-uae-reforms/">Nasser Saidi</a> 转引。点击卡片查看口径说明。待补：沙特2030装机/电网、阿联酋机场铁路与AI数据中心、KIA相关AI基建基金（用户提及1,000亿美元，<b>待核实</b>）。</div><div class="brand">CPE · MIDDLE EAST</div></div>
+  <div class="foot">来源：<a href="https://www.emiratesnbdresearch.com/-/media/research/project-spending-gcc-update_jan-2025.pdf">Emirates NBD / MEED</a>；<a href="https://www.dm.gov.ae/flagship-sustainable-infrastructure-projects-at-wetex-2025/">Dubai Municipality</a>；<a href="https://www.meed.com/chinese-firm-signs-33bn-kuwait-wastewater-deal/">MEED</a>；<a href="https://www.kuna.net.kw/en/News?newsId=3318065">KUNA</a>；<a href="https://www.elibrary.imf.org/view/journals/002/2026/052/article-A001-en.xml">IMF</a>；<a href="https://www.sfd.gov.sa/en/n902">SFD</a>；沙特NIF、PIF绿债、卡塔尔LNG经 <a href="https://nassersaidi.com/2026/11/30/gcc-outlook-2027-saudi-investment-uae-reforms/">Nasser Saidi</a> 转引。待补：沙特2030装机/电网、阿联酋机场铁路与AI数据中心、KIA相关AI基建基金（1,000亿美元，<b>待核实</b>）。</div>
 </section>
 
 <!-- ======================= 07 CO-INVEST ======================= -->
-<section class="slide s7" data-title="机会一：大型产业联合投资">
-  <div class="kicker"><span class="pn">07</span><span class="bar"></span>Part III — Strategic Opportunities for CPE</div>
-  <h2>机会一：大型产业联合投资<span class="en">Industrial Co-Investment &amp; Co-GP Partnerships</span></h2>
-  <div class="thesis">以CPE为枢纽，把<b>中东主权资本</b>与<b>具有国际影响力的中国龙头企业</b>组织成可执行的联合投资机制。</div>
+<section class="slide s7" data-title="机会一：大型产业联合投资" data-ch="2">
+  <header class="hd" data-a><div class="no">07</div><div><div class="eb">Part III · Strategic Opportunities for CPE</div><h2>机会一：大型产业联合投资</h2><div class="en">Industrial Co-Investment &amp; Co-GP Partnerships</div></div></header>
+  <div class="thesis" data-a><div class="lb"><svg><use href="#i-star"/></svg>核心观点</div><div>以CPE为枢纽，把<b>中东主权资本</b>与<b>具有国际影响力的中国龙头企业</b>组织成可执行的联合投资机制。</div></div>
   <div class="body">
-    <div class="tri">
-      <svg viewBox="0 0 800 440" preserveAspectRatio="none" aria-hidden="true">
-        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b8892e"/></marker></defs>
-        <path d="M300,90 L500,90" stroke="#b8892e" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#ah)" marker-start="url(#ah)"/>
-        <path d="M160,200 L300,320" stroke="#b8892e" stroke-width="2" fill="none" marker-end="url(#ah)"/>
-        <path d="M640,200 L500,320" stroke="#b8892e" stroke-width="2" fill="none" marker-end="url(#ah)"/>
-        <text x="400" y="78" text-anchor="middle" font-size="14" fill="#7c7b76" font-family="Noto Sans SC">联合投资 / Co-GP</text>
-      </svg>
-      <div class="node me"><h4>中东合作方</h4><p>主权基金 · 产业集团<br>提供<b>资本、本地资源、市场准入与政策支持</b></p></div>
-      <div class="node cn"><h4>中国龙头企业</h4><p>新能源 · 电力设备 · 水处理 · 先进制造<br>提供<b>技术、产品、品牌与产业运营能力</b></p></div>
-      <div class="node cpe"><h4>CPE · 组织者与管理人</h4><p>组织中国优质产业资源 · 交易结构设计 · 投资管理 · 投后管理</p></div>
+    <div class="tri" data-a id="tri">
+      <svg class="links"></svg>
+      <div class="node" data-x="25" data-y="27"><div class="badge"><svg><use href="#i-bank"/></svg></div><h4>中东合作方</h4><p>主权基金 · 产业集团<br>提供<b>资本、本地资源、市场准入与政策支持</b></p></div>
+      <div class="node" data-x="75" data-y="27"><div class="badge"><svg><use href="#i-factory"/></svg></div><h4>中国龙头企业</h4><p>新能源 · 电力设备 · 水处理 · 先进制造<br>提供<b>技术、产品、品牌与产业运营能力</b></p></div>
+      <div class="node cpe" data-x="50" data-y="76"><div class="badge"><svg><use href="#i-hub"/></svg></div><h4>CPE · 组织者与管理人</h4><p>组织中国优质产业资源 · 交易结构设计 · 投资管理 · 投后管理</p></div>
+      <span class="lab" data-x="50" data-y="27">联合投资 / Co-GP</span>
+      <span class="lab" data-x="33" data-y="54">资本 · 本地资源</span>
+      <span class="lab" data-x="67" data-y="54">技术 · 产品 · 运营</span>
     </div>
     <div style="display:flex;flex-direction:column;gap:16px;min-height:0">
-      <div class="ticket">
-        <h3 style="font-size:17px;color:var(--navy);font-weight:800">Mubadala 潜在单项目投资规模兴趣 <span class="tag t-int">内部交流反馈</span></h3>
-        <div class="range"><span class="v num">1.5亿 – 10亿</span><span style="font-size:18px;font-weight:600;color:var(--ink-2)">美元</span></div>
-        <div class="scale"><div class="ax"></div><div class="sel" style="left:15%;width:85%"></div>
-          <span class="tk" style="left:0">0</span><span class="tk" style="left:15%">1.5亿</span><span class="tk" style="left:50%">5亿</span><span class="tk" style="left:100%">10亿</span></div>
-        <div style="font-size:13px;color:var(--ink-2);margin-top:14px;line-height:1.5">刘总拜访后多轮沟通所得；<b>非投资承诺</b>，具体以项目尽调与投委会为准。</div>
+      <div class="ticket" data-a>
+        <h3 style="font-size:16.5px;color:var(--ink);font-weight:800">Mubadala 潜在单项目投资规模兴趣 <span class="tag t-int">内部交流反馈</span></h3>
+        <div class="rng"><span class="v num">1.5亿 – 10亿</span><span style="font-size:17px;font-weight:600;color:var(--ink-2)">美元</span></div>
+        <div class="scale"><div class="ax"></div><div class="sel g" style="left:15%;width:85%"></div>
+          <span class="tk" style="left:0">0</span><span class="tk" style="left:15%">1.5亿</span><span class="tk" style="left:50%">5亿</span><span class="tk" style="left:97%">10亿</span></div>
+        <div style="font-size:12.5px;color:var(--ink-2);margin-top:8px;line-height:1.5">刘总拜访后多轮沟通所得；<b>非投资承诺</b>，以项目尽调与投委会为准。</div>
       </div>
-      <div class="card">
+      <div class="card" data-a>
         <h3>重点行业</h3>
-        <div class="chips"><span>新能源</span><span>电力设备</span><span>水处理</span><span>先进制造</span><span>AI基础设施</span><span>医疗健康</span></div>
+        <div class="chips"><span>⚡ 新能源</span><span>电力设备</span><span>💧 水处理</span><span>先进制造</span><span>AI基础设施</span><span>医疗健康</span></div>
       </div>
-      <div class="card">
+      <div class="card" data-a>
         <h3>商业模式</h3>
         <div class="model"><div><b>管理费</b><span>Co-GP / 项目管理费</span></div><div><b>业绩分成</b><span>Carried Interest（潜在）</span></div></div>
       </div>
     </div>
   </div>
-  <div class="foot"><div class="src">说明：Mubadala投资规模兴趣为内部沟通记录，非公开信息、非承诺；对外分发前请确认披露范围。</div><div class="brand">CPE · MIDDLE EAST</div></div>
+  <div class="foot">说明：Mubadala投资规模兴趣为内部沟通记录，非公开信息、非承诺；对外分发前请确认披露范围。</div>
 </section>
 
 <!-- ======================= 08 THEMATIC FUND ======================= -->
-<section class="slide s8" data-title="机会二：主题型专项基金">
-  <div class="kicker"><span class="pn">08</span><span class="bar"></span>Part III — Strategic Opportunities for CPE</div>
-  <h2>机会二：主题型专项基金<span class="en">Thematic Infrastructure Investment Funds</span></h2>
-  <div class="thesis">CPE作为专业投资管理人，将<b>中东长期资本</b>的融资能力与<b>中国产业竞争力</b>结合，提供股权、债权与项目融资一体化方案。</div>
+<section class="slide s8" data-title="机会二：主题型专项基金" data-ch="2">
+  <header class="hd" data-a><div class="no">08</div><div><div class="eb">Part III · Strategic Opportunities for CPE</div><h2>机会二：主题型专项基金</h2><div class="en">Thematic Infrastructure Investment Funds</div></div></header>
+  <div class="thesis" data-a><div class="lb"><svg><use href="#i-star"/></svg>核心观点</div><div>CPE作为专业投资管理人，将<b>中东长期资本</b>的融资能力与<b>中国产业竞争力</b>结合，提供股权、债权与项目融资一体化方案。</div></div>
   <div class="body">
-    <div class="card">
-      <h3>基金结构示意 <span class="tag t-view">战略设计</span></h3>
-      <div class="struct" style="margin-top:14px">
-        <div class="layer"><div class="lk">LP 出资方</div><div class="lrow"><div><b>主权基金</b>PIF · QIA · KIA · Mubadala</div><div><b>养老金</b>GOSI · PIFSS · ADPF</div><div><b>大型产业集团</b>本地龙头企业</div></div></div>
-        <div class="down"><span></span><span>↓</span></div>
-        <div class="layer"><div class="lk">基金 / 管理人</div><div class="lrow fund"><div><b>CPE 主题专项基金</b>中东及全球基础设施 · 电力 · 水务 · 公用事业 · 数字及AI基础设施</div></div></div>
-        <div class="down"><span></span><span>↓</span></div>
-        <div class="layer"><div class="lk">投资工具</div><div class="lrow"><div><b>股权投资</b>项目公司 / 平台</div><div><b>债权 / 夹层</b>建设期融资</div><div><b>项目融资</b>PPP · IPP · IWP</div></div></div>
-        <div class="down"><span></span><span>↓</span></div>
-        <div class="layer"><div class="lk">产业协同</div><div class="lrow"><div><b>中国供应商</b>设备 · 材料</div><div><b>EPC</b>工程总包</div><div><b>运营伙伴</b>O&amp;M · 技术</div></div></div>
+    <div class="card" data-a>
+      <h3>基金结构 <span class="tag t-view">战略设计</span></h3>
+      <div class="layers">
+        <div class="layer"><div class="lk">LP<br>出资方</div><div class="lrow"><div><b>主权基金</b>PIF · QIA · KIA · Mubadala</div><div><b>养老金</b>GOSI · PIFSS · ADPF</div><div><b>大型产业集团</b>本地龙头企业</div></div></div>
+        <div class="pipe"><i></i><span></span></div>
+        <div class="layer"><div class="lk">基金<br>管理人</div><div class="lrow fund"><div><b>CPE 主题专项基金</b>中东及全球基础设施 · 电力 · 水务 · 公用事业 · 数字及AI基础设施</div></div></div>
+        <div class="pipe"><i></i><span></span></div>
+        <div class="layer"><div class="lk">投资<br>工具</div><div class="lrow"><div><b>股权投资</b>项目公司 / 平台</div><div><b>债权 / 夹层</b>建设期融资</div><div><b>项目融资</b>PPP · IPP · IWP</div></div></div>
+        <div class="pipe"><i></i><span></span></div>
+        <div class="layer"><div class="lk">产业<br>协同</div><div class="lrow"><div><b>中国供应商</b>设备 · 材料</div><div><b>EPC</b>工程总包</div><div><b>运营伙伴</b>O&amp;M · 技术</div></div></div>
       </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:16px;min-height:0">
-      <div class="card">
-        <h3>商业模式数字化示意 <span class="tag t-tbd">假设 · 非募资目标</span></h3>
-        <div class="fee">
-          <div class="box"><div class="k">假设基金规模 A</div><div class="aum num">5亿美元</div><div class="eq">× 1% 年管理费 =</div><div class="rev num">500万美元/年</div><div class="feebar" style="width:50%"></div></div>
-          <div class="box"><div class="k">假设基金规模 B</div><div class="aum num">10亿美元</div><div class="eq">× 1% 年管理费 =</div><div class="rev num">1,000万美元/年</div><div class="feebar" style="width:100%"></div></div>
-        </div>
-        <div style="font-size:12.5px;color:var(--ink-2);margin-top:10px;line-height:1.5">毛管理费，未扣除Co-GP分成、运营成本及费用减免；不构成收入预测。</div>
+      <div class="card calc" data-a>
+        <h3>管理费测算器 <span class="tag t-tbd">假设 · 非募资目标</span></h3>
+        <div class="row"><span>基金规模</span><input type="range" id="aum" min="1" max="20" step="1" value="5"><output id="aumO">5亿美元</output></div>
+        <div class="row"><span>年管理费率</span><input type="range" id="fee" min="0.5" max="2" step="0.25" value="1"><output id="feeO">1.00%</output></div>
+        <div class="presets"><button data-a2="5" class="on">5亿 · 1%</button><button data-a2="10">10亿 · 1%</button></div>
+        <div class="result"><div><div class="k">年度毛管理费</div><div class="v num" id="feeR">500<small>万美元/年</small></div></div><svg width="64" height="64" viewBox="0 0 64 64" id="feeRing"></svg></div>
+        <div class="note" style="margin-top:8px">未扣除Co-GP分成、运营成本及费用减免；不构成收入预测。</div>
       </div>
-      <div class="card">
+      <div class="card" data-a style="flex:1">
         <h3>可投资场景（对应第06页）</h3>
         <ul class="pts">
           <li>迪拜DSST <b class="num">220亿美元</b>、科威特住房<b class="num">18.5万套</b>PPP——<b>项目总额≠可投资股权规模</b></li>
-          <li>沙特NIF 1:4撬动模式：主权资本需要<b>合格的共同投资人与管理人</b></li>
+          <li>沙特NIF 1:4撬动：主权资本需要<b>合格的共同投资人与管理人</b></li>
           <li>收入：基金管理费 + 潜在业绩分成 + 长期资产管理收入</li>
         </ul>
       </div>
     </div>
   </div>
-  <div class="foot"><div class="src">说明：LP名单为潜在合作对象类型示意，不代表已有意向；费用测算为假设情景。项目数据见第06页来源。</div><div class="brand">CPE · MIDDLE EAST</div></div>
+  <div class="foot">说明：LP名单为潜在合作对象类型示意，不代表已有意向；费用测算为假设情景。项目数据见第06页来源。</div>
 </section>
 
 <!-- ======================= 09 GLOBALIZATION ======================= -->
-<section class="slide s9" data-title="机会三：赋能被投企业出海">
-  <div class="kicker"><span class="pn">09</span><span class="bar"></span>Part III — Strategic Opportunities for CPE</div>
-  <h2>机会三：赋能被投企业出海<span class="en">Portfolio Company Globalization</span></h2>
-  <div class="thesis">将中东办公室的<b>本地资源网络</b>转化为被投企业国际化发展的<b>实际订单、融资与本地化落地</b>。</div>
+<section class="slide s9" data-title="机会三：赋能被投企业出海" data-ch="2">
+  <header class="hd" data-a><div class="no">09</div><div><div class="eb">Part III · Strategic Opportunities for CPE</div><h2>机会三：赋能被投企业出海</h2><div class="en">Portfolio Company Globalization</div></div></header>
+  <div class="thesis" data-a><div class="lb"><svg><use href="#i-star"/></svg>核心观点</div><div>将中东办公室的<b>本地资源网络</b>转化为被投企业国际化发展的<b>实际订单、融资与本地化落地</b>。</div></div>
   <div class="body">
-    <div class="card">
+    <div class="card" data-a>
       <h3>项目 → 被投企业机会映射 <span class="tag t-view">机会识别</span></h3>
-      <table class="map">
-        <thead><tr><th>示例项目</th><th>中国被投企业可切入的设备 / 材料 / 技术 / 服务</th></tr></thead>
-        <tbody>
-          <tr><td>迪拜污水深隧道<small>220亿美元 · 全生命周期</small></td><td class="ops"><span>盾构 / TBM</span><span>大口径管材</span><span>泵站与阀门</span><span>智慧水务监测</span><span>除臭与防腐材料</span></td></tr>
-          <tr><td>科威特North Kabd<small>33亿美元 · 含10年运维</small></td><td class="ops"><span>膜处理</span><span>污泥处置</span><span>再生水回用</span><span>自控系统</span><span>运维服务</span></td></tr>
-          <tr><td>科威特住房PPP<small>18.5万套规划</small></td><td class="ops"><span>装配式建筑</span><span>建材</span><span>光伏屋顶</span><span>智能家居</span><span>社区配套</span></td></tr>
-          <tr><td>Al-Zour / PIF 15GW<small>发电 + 海水淡化</small></td><td class="ops"><span>光伏组件</span><span>储能</span><span>变压器 / 开关柜</span><span>海水淡化设备</span></td></tr>
-          <tr><td>AI / 数据中心<small>算力基础设施</small></td><td class="ops"><span>液冷</span><span>UPS与配电</span><span>服务器</span><span>机柜</span><span>能源管理</span></td></tr>
-        </tbody>
-      </table>
-      <div style="font-size:12.5px;color:var(--ink-2);margin-top:8px">口径：项目总额≠被投企业收入；需结合实际分包份额与中标结果。</div>
+      <div style="margin-top:6px">
+        <div class="maprow"><div class="p"><b>迪拜污水深隧道</b><small>220亿美元 · 全生命周期</small></div><div class="ops"><span>盾构 / TBM</span><span>大口径管材</span><span>泵站与阀门</span><span>智慧水务监测</span><span>除臭与防腐材料</span></div></div>
+        <div class="maprow"><div class="p"><b>科威特 North Kabd</b><small>33亿美元 · 含10年运维</small></div><div class="ops"><span>膜处理</span><span>污泥处置</span><span>再生水回用</span><span>自控系统</span><span>运维服务</span></div></div>
+        <div class="maprow"><div class="p"><b>科威特住房PPP</b><small>18.5万套规划</small></div><div class="ops"><span>装配式建筑</span><span>建材</span><span>光伏屋顶</span><span>智能家居</span><span>社区配套</span></div></div>
+        <div class="maprow"><div class="p"><b>Al-Zour / PIF 15GW</b><small>发电 + 海水淡化</small></div><div class="ops"><span>光伏组件</span><span>储能</span><span>变压器 / 开关柜</span><span>海水淡化设备</span></div></div>
+        <div class="maprow"><div class="p"><b>AI / 数据中心</b><small>算力基础设施</small></div><div class="ops"><span>液冷</span><span>UPS与配电</span><span>服务器</span><span>机柜</span><span>能源管理</span></div></div>
+      </div>
+      <div class="note" style="margin-top:6px">口径：项目总额≠被投企业收入；需结合实际分包份额与中标结果。</div>
     </div>
     <div style="display:flex;flex-direction:column;gap:16px;min-height:0">
-      <div class="card">
+      <div class="card" data-a>
         <h3>中东办公室服务</h3>
         <ul class="pts">
           <li>对接<b>本地客户、大型企业、政府机构</b>与产业伙伴</li>
@@ -583,177 +718,236 @@ ul.pts li b{color:var(--ink)}
           <li>政策窗口：DIFC/ADGM持牌企业可开展内陆业务；沙特本地含量清单超<b class="num">1,800</b>项</li>
         </ul>
       </div>
-      <div class="card" style="flex:1">
+      <div class="card" data-a style="flex:1">
         <h3>经营成果 <span class="tag t-tbd">内部数据 · 待核实后填写</span></h3>
         <div class="kpis">
           <div class="kpi"><div class="v">— 家</div><div class="l">可服务被投企业</div></div>
-          <div class="kpi"><div class="v">— 国 / — 行业</div><div class="l">已覆盖国家与行业</div></div>
+          <div class="kpi"><div class="v">— 国 / — 业</div><div class="l">已覆盖国家与行业</div></div>
           <div class="kpi"><div class="v">— 个</div><div class="l">有效客户连接</div></div>
-          <div class="kpi"><div class="v">— 个 / —亿</div><div class="l">落地项目数与合同金额</div></div>
+          <div class="kpi"><div class="v">— / —亿</div><div class="l">落地项目数与合同金额</div></div>
         </div>
       </div>
     </div>
   </div>
-  <div class="foot"><div class="src">来源：项目数据见第06页；阿联酋DIFC/ADGM内陆经营新规、沙特本地含量清单经 <a href="https://nassersaidi.com/2026/11/30/gcc-outlook-2027-saudi-investment-uae-reforms/">Nasser Saidi</a>、<a href="https://nassersaidi.com/2026/12/07/gcc-economic-diversification-2027-industrial-growth/">12/07</a> 转引。设备清单为机会识别示意，非已获订单。</div><div class="brand">CPE · MIDDLE EAST</div></div>
+  <div class="foot">来源：项目数据见第06页；阿联酋DIFC/ADGM内陆经营新规、沙特本地含量清单经 Nasser Saidi <a href="https://nassersaidi.com/2026/11/30/gcc-outlook-2027-saudi-investment-uae-reforms/">11/30</a>、<a href="https://nassersaidi.com/2026/12/07/gcc-economic-diversification-2027-industrial-growth/">12/07</a> 转引。设备清单为机会识别示意，非已获订单。</div>
 </section>
 
 <!-- ======================= 10 NAVGCC ======================= -->
-<section class="slide s10" data-title="NAVGCC.COM 现场展示">
-  <div class="kicker"><span class="pn">10</span><span class="bar"></span>Part III — Strategic Opportunities for CPE</div>
-  <h2>NAVGCC.COM 现场展示<span class="en">Our GCC Business Intelligence &amp; Connectivity Platform</span></h2>
-  <div class="thesis">只要明确<b>希望进入的国家、行业</b>及<b>希望接触的机构类型</b>，中东办公室就可以帮助被投企业快速建立连接。</div>
+<section class="slide s10" data-title="NAVGCC.COM 现场展示" data-ch="2">
+  <header class="hd" data-a><div class="no">10</div><div><div class="eb">Part III · Strategic Opportunities for CPE</div><h2>NAVGCC.COM 现场展示</h2><div class="en">Our GCC Business Intelligence &amp; Connectivity Platform</div></div></header>
+  <div class="thesis" data-a><div class="lb"><svg><use href="#i-star"/></svg>核心观点</div><div>只要明确<b>希望进入的国家、行业</b>及<b>希望接触的机构类型</b>，中东办公室就可以帮助被投企业快速建立连接。</div></div>
   <div class="body">
-    <div class="browser">
-      <div class="chrome"><i></i><i></i><i></i><div class="url">https://navgcc.com</div></div>
-      <div class="screen">
-        <div class="facet"><h5>国家 COUNTRY</h5><span class="on">沙特阿拉伯</span><span>阿联酋</span><span>卡塔尔</span><span>科威特</span><span>阿曼</span><span>巴林</span></div>
-        <div class="facet"><h5>行业 SECTOR</h5><span>新能源</span><span class="on">水务</span><span>电力设备</span><span>AI基础设施</span><span>医疗健康</span><span>先进制造</span></div>
-        <div class="facet"><h5>机构 INSTITUTION</h5><span>主权基金</span><span>养老金</span><span class="on">政府部门</span><span>产业集团</span><span>开发商 / EPC</span><span>投资机构</span></div>
+    <div class="browser" data-a>
+      <div class="chrome"><i></i><i></i><i></i><div class="url">🔒 navgcc.com</div></div>
+      <div class="screen" id="facets">
+        <div class="facet" data-f="country"><h5>国家 COUNTRY</h5><button class="on">沙特阿拉伯</button><button>阿联酋</button><button>卡塔尔</button><button>科威特</button><button>阿曼</button><button>巴林</button></div>
+        <div class="facet" data-f="sector"><h5>行业 SECTOR</h5><button>新能源</button><button class="on">水务</button><button>电力设备</button><button>AI基础设施</button><button>医疗健康</button><button>先进制造</button></div>
+        <div class="facet" data-f="inst"><h5>机构 INSTITUTION</h5><button>主权基金</button><button>养老金</button><button class="on">政府部门</button><button>产业集团</button><button>开发商 / EPC</button><button>投资机构</button></div>
       </div>
+      <div class="match"><span class="pulse"></span><span id="matchT">筛选条件：<b>沙特阿拉伯 · 水务 · 政府部门</b> → 中东办公室组织对接</span></div>
     </div>
     <div style="display:flex;flex-direction:column;min-height:0">
-      <div class="steps">
+      <div class="steps" data-a>
         <div><span><b>选择国家与行业</b>：查看已有商业信息与产业资源网络</span></div>
         <div><span><b>锁定机构类型</b>：主权基金、养老金、政府部门、产业集团</span></div>
         <div><span><b>快速识别伙伴</b>：根据企业具体需求筛选潜在合作方</span></div>
         <div><span><b>中东办公室对接</b>：组织拜访、引荐与落地支持</span></div>
       </div>
-      <a class="golive" href="https://navgcc.com" target="_blank" rel="noopener">进入 NAVGCC.COM 现场演示 ↗</a>
-      <div class="close">宏观环境变化 → 资本配置变化 → 产业投资需求 → <b>CPE三大战略机会</b>：产业联合投资 · 主题专项基金 · 被投企业出海</div>
+      <a class="golive" data-a href="https://navgcc.com" target="_blank" rel="noopener">进入 NAVGCC.COM 现场演示 <span>↗</span></a>
+      <div class="closing" data-a><b>报告核心叙事</b>
+        <div class="chain"><span>宏观环境变化</span><i>→</i><span>资本配置变化</span><i>→</i><span>产业投资需求</span><i>→</i><span style="background:var(--ink);color:var(--gold-2)">CPE三大战略机会</span></div>
+      </div>
     </div>
   </div>
-  <div class="foot"><div class="src">左侧为平台筛选逻辑示意图；现场演示以网站实时内容为准。</div><div class="brand">CPE · MIDDLE EAST</div></div>
+  <div class="foot">左侧为平台筛选逻辑交互示意（可点击）；现场演示以网站实时内容为准。</div>
 </section>
 
-</div></div>
+<div id="dock">
+  <button class="ib" id="prevBtn" aria-label="上一页"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div id="dots"></div>
+  <span class="cnt num" id="count">1 / 10</span>
+  <button class="ib" id="nextBtn" aria-label="下一页"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="ib" id="ovBtn" aria-label="全部页面" title="全部页面 (G)"><svg viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></g></svg></button>
+</div>
 
-<div id="nav"><button id="prevBtn" aria-label="上一页">‹</button><span class="count num" id="count">1 / 10</span><button id="nextBtn" aria-label="下一页">›</button></div>
+</div></div>
 <div id="tip"></div>
 
 <script>
-/* ---------------- data ---------------- */
-// IMF REO Oct 2026: real GDP growth, %
-const growth = [
-  {c:'沙特', y26:-3.3, y27:7.9},
-  {c:'阿联酋', y26:-3.9, y27:7.7},
-  {c:'卡塔尔', y26:-15.6, y27:18.8},
-  {c:'科威特', y26:-16.7, y27:17.1},
-  {c:'阿曼', y26:4.1, y27:null},
-  {c:'巴林', y26:-11.3, y27:13.9},
-];
-// IMF REO Oct 2026 current account % GDP; fiscal notes from S&P / Fitch / budget
-const fiscal = [
-  {c:'沙特', ca25:-2.6, ca26:-3.5, note:'2026E赤字<b>4.9%</b>（2,450亿里亚尔）→ 2027预算<b>3.6%</b>；债务34.5%→35.9%，2029年39%', be:'~80–85'},
-  {c:'阿联酋', ca25:13.3, ca26:4.8, note:'2027联邦预算AED 901亿；首只数字化国债；迪拜Q2 GDP −6.6%', be:'~45–65'},
-  {c:'卡塔尔', ca25:16.4, ca26:7.1, note:'Q3 GDP −11.8%；17% LNG产能受损，修复约3年', be:'~40–50'},
-  {c:'科威特', ca25:22.7, ca26:18.3, note:'FY2027赤字<b>25.5%</b> GDP（S&amp;P）；计划借款100亿第纳尔', be:'~78–82'},
-  {c:'阿曼', ca25:-1.1, ca26:5.0, note:'2026盈余0.8%；债务降至29.9%；Fitch展望上调为正面', be:'待核实'},
-  {c:'巴林', ca25:5.0, ca26:3.6, note:'IMF点名动用储备；政府债务水平很高', be:'>120'},
-];
-const swf = [
-  {n:'PIF', s:'沙特', lo:925, hi:1200, note:'口径不一：约9,250亿（2025年中）至1.2万亿美元'},
-  {n:'ADIA', s:'阿布扎比', v:1180, note:'2025年末'},
-  {n:'KIA', s:'科威特', v:1002, note:'2025年7月'},
-  {n:'QIA', s:'卡塔尔', v:580, note:'2026年初，约数'},
-  {n:'ICD', s:'迪拜', v:429, note:'2025年末'},
-  {n:'Mubadala', s:'阿布扎比', v:358, note:'2025年末'},
-  {n:'ADQ', s:'阿布扎比', v:251, note:'2025年末'},
-  {n:'OIA', s:'阿曼', v:55, note:'Global SWF 2025'},
-];
-const pens = [
-  {n:'PIFSS', s:'科威特', v:134.0},
-  {n:'GOSI', s:'沙特', v:115.4},
-  {n:'SIO', s:'巴林', v:8.5},
-];
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+const NS='http://www.w3.org/2000/svg';
 
-/* ---------------- charts ---------------- */
-function el(h){const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild}
+/* ================= data ================= */
+const growth=[ // IMF REO Oct 2026, real GDP %
+  {c:'沙特',y26:-3.3,y27:7.9},{c:'阿联酋',y26:-3.9,y27:7.7},{c:'卡塔尔',y26:-15.6,y27:18.8},
+  {c:'科威特',y26:-16.7,y27:17.1},{c:'阿曼',y26:4.1,y27:null},{c:'巴林',y26:-11.3,y27:13.9}];
+const fiscal=[
+  {c:'沙特',ca25:-2.6,ca26:-3.5,note:'2026E赤字<b>4.9%</b>（2,450亿里亚尔）→ 2027预算<b>3.6%</b>；债务34.5%→35.9%，2029年39%',be:'~80–85'},
+  {c:'阿联酋',ca25:13.3,ca26:4.8,note:'2027联邦预算AED 901亿；首只数字化国债；迪拜Q2 GDP −6.6%',be:'~45–65'},
+  {c:'卡塔尔',ca25:16.4,ca26:7.1,note:'Q3 GDP −11.8%；17% LNG产能受损，修复约3年',be:'~40–50'},
+  {c:'科威特',ca25:22.7,ca26:18.3,note:'FY2027赤字<b>25.5%</b> GDP（S&amp;P）；计划借款100亿第纳尔',be:'~78–82'},
+  {c:'阿曼',ca25:-1.1,ca26:5.0,note:'2026盈余0.8%；债务降至29.9%；Fitch展望上调为正面',be:null},
+  {c:'巴林',ca25:5.0,ca26:3.6,note:'IMF点名动用储备；政府债务水平很高',be:'>120'}];
+const swf=[
+  {n:'PIF',s:'沙特',lo:925,hi:1200,note:'口径不一：约9,250亿（2025年中）至1.2万亿美元',k:'区间'},
+  {n:'ADIA',s:'阿布扎比',v:1180,k:'2025年末'},{n:'KIA',s:'科威特',v:1002,k:'2025年7月'},
+  {n:'QIA',s:'卡塔尔',v:580,k:'2026年初'},{n:'ICD',s:'迪拜',v:429,k:'2025年末'},
+  {n:'Mubadala',s:'阿布扎比',v:358,k:'2025年末'},{n:'ADQ',s:'阿布扎比',v:251,k:'2025年末'},
+  {n:'OIA',s:'阿曼',v:55,k:'Global SWF 2025'}];
+const pens=[{n:'PIFSS',s:'科威特',v:134.0},{n:'GOSI',s:'沙特',v:115.4},{n:'SIO',s:'巴林',v:8.5}];
+
+/* ================= cover art ================= */
+(function bigStar(){
+  const s=$('#bigstar'); let h='<defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9cd85"/><stop offset="1" stop-color="#9a7429"/></linearGradient></defs><g fill="none" stroke="url(#sg)">';
+  [230,180,130,84].forEach((r,k)=>{const a=r*Math.SQRT1_2*2;const o=260-a/2;const op=[.55,.45,.35,.5][k];
+    h+=`<rect x="${o}" y="${o}" width="${a}" height="${a}" stroke-opacity="${op}" stroke-width="${k==3?1.6:1}"/><rect x="${o}" y="${o}" width="${a}" height="${a}" transform="rotate(45 260 260)" stroke-opacity="${op}" stroke-width="${k==3?1.6:1}"/>`});
+  h+='<circle cx="260" cy="260" r="250" stroke-opacity=".18"/><circle cx="260" cy="260" r="36" stroke-opacity=".6"/>';
+  for(let i=0;i<16;i++){const a=i*Math.PI/8;h+=`<line x1="${260+40*Math.cos(a)}" y1="${260+40*Math.sin(a)}" x2="${260+250*Math.cos(a)}" y2="${260+250*Math.sin(a)}" stroke-opacity=".07"/>`}
+  s.innerHTML=h+'</g>';
+})();
+(function dunes(){
+  const box=$('#dunes'); const P=1600, H=300;
+  const layers=[{b:150,a:[26,12],ph:[0,1.2],f:'rgba(230,199,125,.06)',s:'rgba(230,199,125,.28)',c:'w1'},
+                {b:200,a:[20,10],ph:[2,.4],f:'rgba(20,40,74,.55)',s:'rgba(230,199,125,.18)',c:'w2'},
+                {b:245,a:[16,8],ph:[1,2.4],f:'rgba(9,18,35,.85)',s:'rgba(230,199,125,.12)',c:'w3'}];
+  layers.forEach(L=>{
+    let d='';for(let x=0;x<=2*P;x+=16){const t=2*Math.PI*x/P;const y=L.b+L.a[0]*Math.sin(t+L.ph[0])+L.a[1]*Math.sin(2*t+L.ph[1]);d+=(x?'L':'M')+x+' '+y.toFixed(1)}
+    box.insertAdjacentHTML('beforeend',`<svg class="${L.c}" viewBox="0 0 ${2*P} ${H}" preserveAspectRatio="none"><path d="${d}L${2*P} ${H}L0 ${H}Z" fill="${L.f}"/><path d="${d}" fill="none" stroke="${L.s}" stroke-width="1.4"/></svg>`)});
+})();
+
+/* ================= charts ================= */
+(function vline(){ // GCC aggregate V-shape
+  const pts=[{x:'2025',v:4.7,c:'#14284a',l:'实际'},{x:'2026E',v:-4.8,c:'var(--coral)',l:'非石油 −0.8%'},{x:'2027F',v:9.1,c:'var(--teal)',l:'非石油 +4.5%'}];
+  const W=560,H=140,top=44,bot=100,lo=-6,hi=10,y=v=>bot-(v-lo)/(hi-lo)*(bot-top),xs=[80,280,470];
+  let path=pts.map((p,i)=>(i?'L':'M')+xs[i]+' '+y(p.v)).join('');
+  let h=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"><line x1="20" x2="${W-20}" y1="${y(0)}" y2="${y(0)}" stroke="#d8d1c2" stroke-dasharray="3 4"/><text x="20" y="${y(0)-5}" font-size="11" fill="#8a8f98">0%</text>
+  <path d="${path}" fill="none" stroke="#14284a" stroke-width="2.2" stroke-linejoin="round" class="draw" style="--len:700;stroke-dasharray:700"/>`;
+  pts.forEach((p,i)=>{const yy=y(p.v);const up=p.v>=0;
+    h+=`<g class="pop" style="--d:${i*250};transform-origin:${xs[i]}px ${yy}px"><circle cx="${xs[i]}" cy="${yy}" r="7" fill="${p.c}" stroke="#fff" stroke-width="2.5"/>
+    <text x="${xs[i]}" y="${yy+(up?-25:30)}" text-anchor="middle" font-size="22" font-weight="800" fill="#0e1b2e" font-family="Inter">${p.v>0?'+':''}${p.v}%</text>
+    <text x="${xs[i]}" y="${yy+(up?-11:44)}" text-anchor="middle" font-size="11.5" fill="#4b5565">GCC ${p.x} · ${p.l}</text></g>`});
+  $('#vline').innerHTML=h+'</svg>';
+})();
 (function divergent(){
-  const box=document.getElementById('divchart'); const zero=46; // % position of zero axis
-  const max=20; const negW=zero, posW=100-zero-9; // leave room for labels
-  growth.forEach(g=>{
-    const row=el(`<div class="divrow"><div class="c">${g.c}</div><div class="dtrack"><div class="axis"></div></div></div>`);
-    const tr=row.querySelector('.dtrack');
-    [['b26',g.y26,'2026E'],['b27',g.y27,'2027F']].forEach(([cls,v,lab])=>{
+  const box=$('#divchart'),zero=46,max=20,negW=zero,posW=100-zero-9;
+  growth.forEach((g,gi)=>{
+    const row=el(`<div class="divrow"><div class="c">${g.c}</div><div class="dtrack"><div class="axis"></div></div></div>`);const tr=$('.dtrack',row);
+    [['b26',g.y26,'2026E'],['b27',g.y27,'2027F']].forEach(([cls,v,lab],k)=>{
       if(v===null){tr.appendChild(el(`<span class="dlab ${cls}" style="left:${zero+1}%;color:var(--ink-3);font-weight:500">未披露</span>`));return}
-      const w=Math.abs(v)/max*(v<0?negW:posW);
-      const left=v<0?zero-w:zero;
-      const b=el(`<div class="dbar ${cls} ${v<0?'neg':'posb'}" style="left:${left}%;width:${w}%" data-tip="${g.c} ${lab}：${v>0?'+':''}${v}%"></div>`);
-      tr.appendChild(b);
-      const lx=v<0?`right:${100-left+0.8}%`:`left:${zero+w+0.8}%`;
-      tr.appendChild(el(`<span class="dlab ${cls} num" style="${lx}">${v>0?'+':''}${v}</span>`));
-    });
-    box.appendChild(row);
-  });
+      const w=Math.abs(v)/max*(v<0?negW:posW),left=v<0?zero-w:zero;
+      tr.appendChild(el(`<div class="dbar g ${cls} ${v<0?'n':'p'}" style="left:${left}%;width:${w}%;--d:${gi*60+k*30}" data-tip="${g.c} ${lab}：${v>0?'+':''}${v}%"></div>`));
+      tr.appendChild(el(`<span class="dlab ${cls} num" style="${v<0?`right:${100-left+.8}%`:`left:${zero+w+.8}%`}">${v>0?'+':''}${v}</span>`));
+    });box.appendChild(row)});
 })();
 (function fiscalTable(){
-  const tb=document.getElementById('ftbody'); const lo=-5, hi=25, W=170;
-  const x=v=>(v-lo)/(hi-lo)*W;
-  fiscal.forEach(f=>{
-    const a=x(f.ca25), b=x(f.ca26);
-    const tr=el(`<tr><td>${f.c}</td>
-      <td><div class="dumb"><div class="ax"></div><div class="zero" style="left:${x(0)}px"></div>
-        <div class="seg" style="left:${Math.min(a,b)}px;width:${Math.abs(a-b)}px"></div>
-        <div class="dot d25" style="left:${a}px" data-tip="${f.c} 2025：${f.ca25}% GDP"></div>
-        <div class="dot d26" style="left:${b}px" data-tip="${f.c} 2026E：${f.ca26}% GDP"></div></div></td>
-      <td class="num" style="white-space:nowrap;font-size:13px">${f.ca25} → <b style="color:var(--ink)">${f.ca26}</b></td>
-      <td style="font-size:13.5px">${f.note}</td>
-      <td class="num" style="white-space:nowrap;font-weight:700;color:var(--navy)">${f.be==='待核实'?'<span class="tag t-tbd">待核实</span>':'$'+f.be}</td></tr>`);
-    tb.appendChild(tr);
-  });
+  const tb=$('#ftbody'),lo=-5,hi=25,W=160,x=v=>(v-lo)/(hi-lo)*W;
+  fiscal.forEach((f,i)=>{const a=x(f.ca25),b=x(f.ca26);
+    tb.appendChild(el(`<tr><td>${f.c}</td><td><div class="dumb"><div class="ax"></div><div class="zero" style="left:${x(0)}px"></div>
+      <div class="seg" style="left:${Math.min(a,b)}px;width:${Math.abs(a-b)}px"></div>
+      <div class="dot d25 pop" style="left:${a}px;--d:${i*80}" data-tip="${f.c} 2025：${f.ca25}% GDP"></div>
+      <div class="dot d26 pop" style="left:${b}px;--d:${i*80+150}" data-tip="${f.c} 2026E：${f.ca26}% GDP"></div></div></td>
+      <td class="num" style="white-space:nowrap;font-size:12.5px">${f.ca25} → <b style="color:var(--ink)">${f.ca26}</b></td>
+      <td style="font-size:13px">${f.note}</td>
+      <td class="num" style="white-space:nowrap">${f.be?`<span class="be">$${f.be}</span>`:'<span class="tag t-tbd">待核实</span>'}</td></tr>`))});
 })();
 function hbars(id,data,max,unit){
-  const box=document.getElementById(id);
-  data.forEach(d=>{
-    const v=d.v??d.hi; const w=v/max*100;
-    const inner = d.lo ? `<i style="width:${d.lo/max*100}%"></i><i class="range" style="left:${d.lo/max*100}%;width:${(d.hi-d.lo)/max*100}%;border-radius:0 4px 4px 0"></i>` : `<i style="width:${w}%"></i>`;
-    const val = d.lo ? `${d.lo.toLocaleString()}–${d.hi.toLocaleString()}` : d.v.toLocaleString();
-    box.appendChild(el(`<div class="hbar" data-tip="${d.n}（${d.s}）：${val} ${unit}${d.note?'｜'+d.note:''}"><div class="n">${d.n}<small>${d.s}</small></div><div class="t">${inner}</div><div class="val num">${val}${d.note?`<small>${d.note.length>12?'区间':d.note}</small>`:''}</div></div>`));
-  });
+  const box=$('#'+id);
+  data.forEach((d,i)=>{const val=d.lo?`${d.lo.toLocaleString()}–${d.hi.toLocaleString()}`:d.v.toLocaleString();
+    const inner=d.lo?`<i class="g" style="width:${d.lo/max*100}%;--d:${i*70}"></i><i class="range g" style="left:${d.lo/max*100}%;width:${(d.hi-d.lo)/max*100}%;--d:${i*70+300}"></i>`:`<i class="g" style="width:${d.v/max*100}%;--d:${i*70}"></i>`;
+    box.appendChild(el(`<div class="hbar" data-tip="${d.n}（${d.s}）：${val} ${unit}${d.note?'｜'+d.note:d.k?'｜'+d.k:''}"><div class="n">${d.n}<small>${d.s}</small></div><div class="t">${inner}</div><div class="val num">${val}${d.k?`<small>${d.k}</small>`:''}</div></div>`))});
 }
 hbars('swfbars',swf,1250,'十亿美元');
 hbars('penbars',pens,140,'十亿美元（OMFIF 2022）');
+// rings
+$$('svg.ring').forEach(s=>{const p=+s.dataset.p,r=36,C=2*Math.PI*r;
+  s.innerHTML=`<circle cx="43" cy="43" r="${r}" fill="none" stroke="#efe9dd" stroke-width="9"/><circle cx="43" cy="43" r="${r}" fill="none" stroke="${s.dataset.c}" stroke-width="9" stroke-linecap="round" transform="rotate(-90 43 43)" class="draw" style="--len:${C};stroke-dasharray:${C*p/100} ${C}"/><text x="43" y="49" text-anchor="middle" font-size="18" font-weight="800" fill="#0e1b2e" font-family="Inter">${p}%</text>`});
+// people
+$$('.ppl').forEach(p=>{const n=+p.dataset.n,s=+(p.dataset.s||1.15);for(let i=0;i<n;i++)p.insertAdjacentHTML('beforeend',`<svg class="pop" style="--d:${i*40};width:${26*s}px;height:${34*s}px;color:${p.dataset.c}"><use href="#i-person"/></svg>`)});
 
-/* project cards expand */
-document.querySelectorAll('.proj').forEach(p=>p.addEventListener('click',e=>{e.stopPropagation();p.classList.toggle('open')}));
+/* ================= interactions ================= */
+// slide 6 sector filter
+const secBtns=$$('.sector'),cards=$$('.proj');
+secBtns.forEach(b=>{const n=cards.filter(c=>c.dataset.sec.split(' ').includes(b.dataset.sec)&&!c.classList.contains('hero')).length;$('.ct',b).textContent=n||'待补';
+  b.addEventListener('click',()=>{const on=!b.classList.contains('on');secBtns.forEach(x=>x.classList.remove('on'));
+    cards.forEach(c=>c.classList.toggle('dim',on&&!c.dataset.sec.split(' ').includes(b.dataset.sec)));if(on)b.classList.add('on')})});
+cards.forEach(c=>c.addEventListener('click',()=>c.classList.toggle('open')));
+// slide 7 triangle links
+function layoutTri(){const t=$('#tri'),W=t.offsetWidth,H=t.offsetHeight;if(!W)return;
+  const pos=e=>[e.dataset.x/100*W,e.dataset.y/100*H];
+  $$('.node,.lab',t).forEach(e=>{const[x,y]=pos(e);e.style.left=x+'px';e.style.top=y+'px'});
+  const n=$$('.node',t).map(pos),svg=$('svg.links',t);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=[[0,1],[0,2],[1,2]].map(([a,b])=>`<path class="flowline" d="M${n[a][0]} ${n[a][1]}L${n[b][0]} ${n[b][1]}"/>`).join('')}
+// slide 8 calculator
+const aum=$('#aum'),fee=$('#fee');
+function calc(){const A=+aum.value,F=+fee.value,R=A*F*100; // 亿美元 × % → 万美元
+  $('#aumO').textContent=A+'亿美元';$('#feeO').textContent=F.toFixed(2)+'%';
+  $('#feeR').innerHTML=R.toLocaleString()+'<small>万美元/年</small>';
+  aum.style.setProperty('--p',(A-1)/19*100+'%');fee.style.setProperty('--p',(F-.5)/1.5*100+'%');
+  const p=R/4000,r=26,C=2*Math.PI*r;$('#feeRing').innerHTML=`<circle cx="32" cy="32" r="${r}" fill="none" stroke="rgba(14,27,46,.08)" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="#14284a" stroke-width="7" stroke-linecap="round" transform="rotate(-90 32 32)" stroke-dasharray="${C*p} ${C}" style="transition:stroke-dasharray .4s"/>`;
+  $$('.presets button').forEach(b=>b.classList.toggle('on',+b.dataset.a2===A&&F===1))}
+[aum,fee].forEach(i=>i.addEventListener('input',calc));
+$$('.presets button').forEach(b=>b.addEventListener('click',()=>{aum.value=b.dataset.a2;fee.value=1;calc()}));calc();
+// slide 10 facets
+$$('.facet').forEach(f=>$$('button',f).forEach(b=>b.addEventListener('click',()=>{$$('button',f).forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  const s=$$('.facet').map(x=>$('button.on',x).textContent).join(' · ');$('#matchT').innerHTML=`筛选条件：<b>${s}</b> → 中东办公室组织对接`})));
+// tooltip
+const tip=$('#tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t||stage.classList.contains('ov')){tip.style.opacity=0;return}
+  tip.textContent=t.dataset.tip;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-12)+'px'});
 
-/* ---------------- tooltip ---------------- */
-const tip=document.getElementById('tip');
-document.addEventListener('mousemove',e=>{
-  const t=e.target.closest('[data-tip]');
-  if(!t){tip.style.opacity=0;return}
-  tip.textContent=t.dataset.tip; tip.style.opacity=1;
-  const x=Math.min(e.clientX+14, innerWidth-tip.offsetWidth-8), y=Math.max(8,e.clientY-tip.offsetHeight-12);
-  tip.style.left=x+'px'; tip.style.top=y+'px';
-});
+/* ================= count-up ================= */
+function countUp(scope){$$('.cu',scope).forEach(e=>{const to=+e.dataset.to,dec=+(e.dataset.dec||0),t0=performance.now(),dur=1300;
+  const fmt=v=>v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){e.textContent=fmt(to);return}
+  const step=t=>{const k=Math.min(1,(t-t0)/dur),ez=1-Math.pow(1-k,3);e.textContent=fmt(to*ez);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
 
-/* ---------------- scaling ---------------- */
-const stage=document.getElementById('stage');
-function fit(){const s=Math.min(innerWidth/1600, innerHeight/900);stage.style.transform=`scale(${s})`}
-addEventListener('resize',fit); fit();
-
-/* ---------------- navigation ---------------- */
-const slides=[...document.querySelectorAll('.slide')]; let cur=0;
+/* ================= stage, nav, overview ================= */
+const stage=$('#stage'),slides=$$('.slide');let cur=0;
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`scale(${s})`}
+addEventListener('resize',fit);fit();
+slides.forEach(s=>$$('[data-a]',s).forEach((e,i)=>e.style.setProperty('--i',i)));
+// dots
+const dots=$('#dots');slides.forEach((s,i)=>{if(i===1||i===2||i===6)dots.appendChild(el('<span class="sep"></span>'));
+  const b=el(`<button aria-label="${s.dataset.title}" data-t="${String(i+1).padStart(2,'0')} ${s.dataset.title}"></button>`);b.onclick=()=>go(i);dots.appendChild(b)});
+const dotBtns=$$('button',dots);
 function go(i){
-  i=Math.max(0,Math.min(slides.length-1,i));
-  slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('prev',k<i)});
-  cur=i; document.getElementById('count').textContent=`${i+1} / ${slides.length}`;
-  document.getElementById('progress').style.width=((i+1)/slides.length*100)+'%';
+  i=Math.max(0,Math.min(slides.length-1,i));const changed=i!==cur||!slides[i].classList.contains('active');
+  slides.forEach((s,k)=>{s.classList.toggle('prev',k<i);if(k!==i)s.classList.remove('active')});
+  if(changed){void slides[i].offsetWidth;slides[i].classList.add('active');countUp(slides[i])}
+  cur=i;$('#count').textContent=`${i+1} / ${slides.length}`;$('#progress').style.width=((i+1)/slides.length*100)+'%';
+  dotBtns.forEach((b,k)=>b.classList.toggle('on',k===i));
+  stage.classList.toggle('on-cover',i===0);
+  const ch=slides[i].dataset.ch;$$('#chapters button').forEach((b,k)=>b.classList.toggle('on',ch!==undefined&&+ch===k));
   document.title=`${String(i+1).padStart(2,'0')} ${slides[i].dataset.title} · 中东资本结构性变化与CPE战略机遇`;
-  if(location.hash!=='#'+(i+1)) history.replaceState(null,'','#'+(i+1));
+  if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1));
+  if(i===6)requestAnimationFrame(layoutTri);
 }
-document.getElementById('prevBtn').onclick=()=>go(cur-1);
-document.getElementById('nextBtn').onclick=()=>go(cur+1);
+function overview(on){
+  on=on??!stage.classList.contains('ov');
+  if(on){const cols=5,sc=.178,gx=(1600-cols*1600*sc)/(cols+1),y0=290,gy=70;
+    slides.forEach((s,k)=>{const c=k%cols,r=Math.floor(k/cols);s.style.setProperty('--ov',`translate(${gx+c*(1600*sc+gx)}px,${y0+r*(900*sc+gy)}px) scale(${sc})`);
+      if(!$('.ovnum',s))s.appendChild(el(`<div class="ovnum">${String(k+1).padStart(2,'0')}</div>`))});
+    stage.classList.add('ov');
+  } else {stage.classList.remove('ov');const s=slides[cur];s.classList.remove('active');void s.offsetWidth;s.classList.add('active');countUp(s)}
+}
+slides.forEach((s,k)=>s.addEventListener('click',e=>{if(stage.classList.contains('ov')){e.stopPropagation();cur=-1;go(k);overview(false)}},true));
+$('#prevBtn').onclick=()=>go(cur-1);$('#nextBtn').onclick=()=>go(cur+1);$('#ovBtn').onclick=()=>overview();
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
 addEventListener('keydown',e=>{
-  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
-  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}
-  else if(e.key==='Home')go(0); else if(e.key==='End')go(slides.length-1);
+  if(e.target.tagName==='INPUT')return;
+  if(stage.classList.contains('ov')){if(['Escape','g','G','Enter'].includes(e.key))overview(false);return}
+  if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp','ArrowUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+  else if(e.key==='g'||e.key==='G'||e.key==='Escape')overview(e.key==='Escape'?false:undefined);
   else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()}
 });
-let tx=null; addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
-addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));tx=null});
-addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n)go(n-1)});
-go((parseInt(location.hash.slice(1))||1)-1);
+let tx=null,ty=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(cur+(dx<0?1:-1));tx=null});
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n&&n-1!==cur)go(n-1)});
+addEventListener('resize',()=>{if(cur===6)layoutTri()});
+cur=-1;go((parseInt(location.hash.slice(1))||1)-1);
 </script>
 </body>
 </html>
