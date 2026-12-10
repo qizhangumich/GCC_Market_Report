@@ -198,7 +198,7 @@ ul.pts li b{color:var(--tx)}
 .sig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .sig div{background:var(--b6);border-radius:var(--r);padding:10px 12px;font-size:12.5px;color:var(--tx);line-height:1.45}
 .sig div .v{font-size:24px;font-weight:800;color:var(--b1);display:block;line-height:1.15}
-.insight{border-radius:var(--r);padding:16px 20px;background:var(--b6);border:1.5px dashed var(--b2)}
+.insight{border-radius:var(--r);padding:16px 20px;background:var(--b6);border:1px solid var(--b4)}
 .insight h3{color:var(--b1);border-bottom-color:var(--b4)}
 .placeholder{margin-top:8px;font-size:14px;color:var(--tx);line-height:1.55}
 .placeholder .q{display:grid;grid-template-columns:48px 1fr;gap:8px;margin:5px 0}
@@ -214,8 +214,8 @@ ul.pts li b{color:var(--tx)}
 .flowbox h4 i{font-style:normal;font-size:10.5px;letter-spacing:.14em;color:#fff;background:var(--g1);font-weight:700;padding:2px 6px;border-radius:2px}
 .flowbox.new h4 i{background:var(--b1)}
 .flowbox ol{list-style:none;font-size:13.5px;color:var(--tx);line-height:1.45}
-.flowbox ol li{padding:5px 0 5px 22px;position:relative}
-.flowbox ol li::before{content:"";position:absolute;left:4px;top:11px;width:8px;height:8px;border-radius:50%;border:2px solid var(--g2)}
+.flowbox ol li{padding:3px 0 3px 22px;position:relative}
+.flowbox ol li::before{content:"";position:absolute;left:4px;top:9px;width:8px;height:8px;border-radius:50%;border:2px solid var(--g2)}
 .flowbox.new ol li::before{border-color:var(--b1)}
 .flowbox ol li.res{font-weight:700}
 .flowarrow{display:flex;align-items:center;justify-content:center}
@@ -383,6 +383,47 @@ ul.pts li b{color:var(--tx)}
 .closing .chain span.end{background:var(--b1);color:#fff}
 .closing .chain i{font-style:normal;color:var(--g2)}
 
+/* ---- revision 2026-12: slides 03–10 ---- */
+.obs{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.obs .o{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;background:#fff;border-radius:var(--r);padding:12px 14px;border-left:4px solid var(--b1)}
+.obs .o.alt{border-left-color:var(--g2)}
+.obs .o b{font-size:16px;color:var(--b1);font-weight:800}
+.obs .o.alt b{color:var(--g1)}
+.obs .o span{font-size:14px;line-height:1.5;color:var(--tx)}
+.obs .o em{font-style:normal;font-weight:700}
+.obs .st{font-style:normal;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:3px;white-space:nowrap;background:var(--b1);color:#fff}
+.obs .st.liq{background:var(--g4);color:var(--tx)}
+.mtable{width:100%;border-collapse:collapse;margin-top:6px;font-size:13px}
+.mtable td{padding:7px 6px;border-bottom:1px solid var(--g4);line-height:1.4;color:var(--tx);vertical-align:top}
+.mtable tr:last-child td{border-bottom:none}
+.mtable td:first-child{width:58px;font-weight:800;white-space:nowrap}
+.mtable b{color:var(--b1)}
+#swfcols svg{width:100%;height:auto;display:block;margin-top:4px}
+.slide.active .gy{animation:growy 1s var(--ease) both;animation-delay:calc(var(--d,0) * 1ms + 350ms);transform-box:fill-box;transform-origin:50% 100%}
+@keyframes growy{from{transform:scaleY(0)}}
+.policy{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin-top:12px;padding:10px 14px;border-radius:var(--r);background:var(--b6)}
+.policy .num{font-size:34px;font-weight:800;color:var(--b1);line-height:1}
+.policy span{font-size:12.5px;line-height:1.5;color:var(--tx)}
+.policy span b{display:block;font-size:14px}
+.expand h4{font-size:15px;color:var(--tx);font-weight:800;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.expand .chain3{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr;gap:4px;margin-top:10px;align-items:stretch}
+.expand .chain3 div{border-radius:var(--r);padding:9px 10px;font-size:12.5px;line-height:1.45;color:var(--tx)}
+.expand .chain3 div:nth-child(1){background:var(--b3)}.expand .chain3 div:nth-child(3){background:var(--b4)}.expand .chain3 div:nth-child(5){background:var(--b5)}
+.expand .chain3 div b{display:block;font-size:13.5px}
+.expand .chain3 span{display:flex;align-items:center;justify-content:center;color:var(--g2);font-weight:800}
+.model.one{grid-template-columns:1fr}
+.res2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.res2>div{background:var(--b6);border-radius:var(--r);padding:14px 16px;border-left:4px solid var(--b1)}
+.res2 .v{font-size:40px;font-weight:800;color:var(--b1);line-height:1.05;letter-spacing:-.02em}
+.res2 .l{font-size:13px;color:var(--tx);margin-top:4px}
+.rpath{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;font-size:12.5px}
+.rpath span{padding:4px 10px;border-radius:3px;background:var(--b5);font-weight:700}
+.rpath span.end{background:var(--b1);color:#fff}
+.rpath i{font-style:normal;color:var(--g2)}
+.pstats{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.pstats>div{flex:1;background:var(--b6);border-left:4px solid var(--b1);border-radius:var(--r);padding:10px 14px;font-size:13px;color:var(--tx)}
+.pstats>div b{display:block;font-size:30px;color:var(--b1);font-weight:800;line-height:1.1}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .slide [data-a]{opacity:1}
@@ -503,16 +544,17 @@ ul.pts li b{color:var(--tx)}
         </div>
       </div>
       <div class="insight" data-a style="flex:1">
-        <h3>一手市场观察 <span class="tag t-int">内部走访 · 待补充</span></h3>
-        <div class="placeholder">
-          <div class="q"><b>QIA</b><span>［填写：国内配置/流动性管理口径、与政府预算关系］</span></div>
-          <div class="q"><b>KIA</b><span>［填写：FGF/RF调拨、借款法后续、海外资产再平衡］</span></div>
-          <div class="q"><b>UAE</b><span>［填写：ADIA / Mubadala / ADQ / L'IMAD 国内项目优先级］</span></div>
+        <h3>CPE一手市场观察 <span class="tag t-int">2026年机构交流反馈</span></h3>
+        <div class="obs">
+          <div class="o"><b>QIA</b><span>明确提出<em>2027年需要向政府返还部分资金</em>，以支持政府弥补财政赤字</span><i class="st">返还资金</i></div>
+          <div class="o"><b>KIA</b><span>同样提到<em>2027年需要向政府返还部分资金</em>，以应对财政赤字压力</span><i class="st">返还资金</i></div>
+          <div class="o alt"><b>ADIA</b><span>尚未收到返还资金要求；<em>2026年11月</em>已提出加强流动性管理，正增加高流动性资产配置</span><i class="st liq">增配流动性</i></div>
         </div>
+        <div class="note" style="margin-top:10px">来源：CPE与相关机构的直接交流反馈，非公开披露；具体资金规模及执行安排尚未确认。</div>
       </div>
     </div>
   </div>
-  <div class="foot">来源：IMF REO 2026年10月（GCC合计及经常账户，经 <a href="https://enterpriseam.com/menaplus/2026/10/23/imf-sees-the-gccs-non-oil-economy-shrinking-0-8-this-year-as-the-war-spreads-beyond-oil/">Enterprise</a> 转引）；沙特2027年预算、S&amp;P科威特、Fitch阿曼、Mubadala 13F 经 Nasser Saidi <a href="https://nassersaidi.com/2026/11/28/gcc-economic-outlook-2027-saudi-budget-qatar-recovery/">11/28</a>、<a href="https://nassersaidi.com/2026/11/30/gcc-outlook-2027-saudi-investment-uae-reforms/">11/30</a>、<a href="https://nassersaidi.com/2026/12/07/gcc-economic-diversification-2027-industrial-growth/">12/07</a> 转引；海峡通行 <a href="https://hormuz.now/">hormuz.now</a>（2026-12-08）；<a href="https://www.khaleejtimes.com/business/uaes-mubadala-leads-as-mena-swfs-spend-dh374-billion-despite-us-iran-war">Khaleej Times / Global SWF</a>；盈亏平衡油价参考 <a href="https://documents1.worldbank.org/curated/en/099739006122521594/pdf/IDU-9f13d3a1-2bd9-4785-8b43-980b730b04b0.pdf">World Bank GEU</a> 及多家机构估算。</div>
+  <div class="foot">来源：IMF REO 2026年10月（GCC合计及经常账户，经 <a href="https://enterpriseam.com/menaplus/2026/10/23/imf-sees-the-gccs-non-oil-economy-shrinking-0-8-this-year-as-the-war-spreads-beyond-oil/">Enterprise</a> 转引）；沙特2027年预算、S&amp;P科威特、Fitch阿曼、Mubadala 13F 经 Nasser Saidi <a href="https://nassersaidi.com/2026/11/28/gcc-economic-outlook-2027-saudi-budget-qatar-recovery/">11/28</a>、<a href="https://nassersaidi.com/2026/11/30/gcc-outlook-2027-saudi-investment-uae-reforms/">11/30</a>、<a href="https://nassersaidi.com/2026/12/07/gcc-economic-diversification-2027-industrial-growth/">12/07</a> 转引；海峡通行 <a href="https://hormuz.now/">hormuz.now</a>（2026-12-08）；<a href="https://www.khaleejtimes.com/business/uaes-mubadala-leads-as-mena-swfs-spend-dh374-billion-despite-us-iran-war">Khaleej Times / Global SWF</a>；盈亏平衡油价参考 <a href="https://documents1.worldbank.org/curated/en/099739006122521594/pdf/IDU-9f13d3a1-2bd9-4785-8b43-980b730b04b0.pdf">World Bank GEU</a> 及多家机构估算。一手观察为CPE内部交流记录，对外分发前请确认披露范围。</div>
 </section>
 
 <!-- ======================= 04 SWF ======================= -->
@@ -520,40 +562,41 @@ ul.pts li b{color:var(--tx)}
   <header class="hd" data-a><div class="no">04</div><div><div class="eb">Part II · Structural Shifts in Capital</div><h2>主权基金的结构性转变</h2><div class="en">The Changing Mandate of Sovereign Wealth Funds</div></div></header>
   <div class="thesis" data-a><div class="lb"><svg><use href="#i-star"/></svg>核心观点</div><div>主权基金在全球财富管理之外，越来越承担<b>本国经济多元化与产业发展</b>的使命——资本流向从“单向出海”转向<b>“国内外再平衡”</b>。</div></div>
   <div class="body">
-    <div style="display:flex;flex-direction:column;gap:16px;min-height:0">
+    <div style="display:flex;flex-direction:column;gap:14px;min-height:0">
       <div class="card" data-a>
         <h3>新旧资本流向 <span class="tag t-view">战略判断</span></h3>
         <div class="flow">
-          <div class="flowbox"><h4><i>BEFORE</i>盈余出海</h4><ol><li>大量石油收入</li><li>本国人口较少</li><li>国内投资需求有限</li><li class="res">资本盈余配置海外公开市场 / 另类资产</li></ol></div>
+          <div class="flowbox"><h4><i>BEFORE</i>盈余出海</h4><ol><li>石油收入充裕</li><li>本国人口较少</li><li class="res">资本盈余 → 海外投资</li></ol></div>
           <div class="flowarrow"><svg viewBox="0 0 44 30"><path d="M6 15h28M28 9l7 6-7 6" fill="none" stroke="#ACAEAD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div class="flowbox new"><h4><i>NOW</i>国内外再平衡</h4><ol><li>国家Vision与非石油GDP目标</li><li>国内产业与基建建设需求</li><li>财政需要主权资本协同</li><li class="res">国内战略投资平台 + 海外产业链引入</li></ol></div>
+          <div class="flowbox new"><h4><i>NOW</i>国内外再平衡</h4><ol><li>经济多元化</li><li>本土产业建设 · 人口增长</li><li class="res">资本配置转向国内</li></ol></div>
         </div>
       </div>
       <div class="card" data-a style="flex:1">
-        <h3>“国内使命”的量化信号 <span class="tag t-pub">公开数据</span></h3>
-        <div class="domestic">
-          <div class="mini"><div class="v num"><span class="cu" data-to="109">109</span><small>亿美元</small></div><div class="l">PIF四期绿债资金投向<b>119个</b>国内项目；2027–28年新增15GW</div></div>
-          <div class="mini"><div class="v num">1:<span class="cu" data-to="4">4</span></div><div class="l">沙特国家基础设施基金：105亿里亚尔撬动600亿里亚尔项目</div></div>
-          <div class="mini"><div class="v num">~1<small>万亿美元</small></div><div class="l">沙特未来8–10年基础设施投资机会（经济与规划部长）</div></div>
-        </div>
+        <h3>国家使命的量化信号 <span class="tag t-fc">规划目标</span><span class="tag t-pub">沙特为实际值</span></h3>
+        <table class="mtable"><tbody>
+          <tr><td>UAE</td><td>We the UAE 2031：GDP达<b class="num">3万亿</b>迪拉姆、非石油出口达<b class="num">8,000亿</b>迪拉姆；强调实际产业落地</td></tr>
+          <tr><td>卡塔尔</td><td>NDS3：至2030年非油气GDP年均增长<b class="num">4%</b>；2024–2030累计FDI目标<b class="num">1,000亿</b>美元</td></tr>
+          <tr><td>阿曼</td><td>第十一个五年计划（2026–2030）：实际增长约<b class="num">4%</b>；Future Fund Oman <b class="num">20亿</b>里亚尔（约52亿美元）</td></tr>
+          <tr><td>沙特</td><td>PIF 2021–2024重点产业投资<b class="num">1,710亿</b>美元，累计实际非油GDP贡献<b class="num">2,430亿</b>美元</td></tr>
+          <tr><td>科威特</td><td><b class="num">18.5万套</b>住房PPP规划，体现国内公共投资需求</td></tr>
+          <tr><td>巴林</td><td>经济复苏计划：逾<b class="num">300亿</b>美元战略项目投资规划</td></tr>
+        </tbody></table>
       </div>
     </div>
     <div class="card" data-a>
-      <h3>GCC主要主权基金资产规模 <small>十亿美元 · 口径与时点不一 · 悬停查看</small></h3>
-      <div id="swfbars" style="margin-top:8px"></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;font-size:12.5px;color:var(--ink-2);line-height:1.55">
-        <div><b style="color:var(--ink)">UAE</b>：ADIA（海外为主）· Mubadala（国内+国际平台）· ADQ（国内产业）· L'IMAD（新设平台 <span class="tag t-tbd">待核实</span>）</div>
-        <div><b style="color:var(--ink)">其他GCC</b>：PIF · QIA（含国内投资职能）· KIA · OIA / Future Fund Oman（国内创投与中小企业）</div>
-      </div>
+      <h3>GCC主要主权投资机构：规模与国内外配置 <small>十亿美元 · 悬停查看</small> <span class="tag t-int">配置比例：CPE内部观察</span></h3>
+      <div class="legend" style="margin-top:8px"><span><i style="background:var(--b1)"></i>国内配置</span><span><i style="background:var(--g3)"></i>海外配置</span><span style="color:var(--g1)">柱高 = 总规模；柱内为配置比例</span></div>
+      <div id="swfcols"></div>
+      <div class="note" style="margin-top:4px">规模口径不一（Global SWF 2025估计 / 2025 AUM / 合并总资产），<b>ICD、ADQ为合并总资产，与AUM不同，不加总</b>；区间取中点绘图（QIA 12.5%、ADQ 72.5%国内）。配置比例为CPE内部市场观察及战略示意，非统一审计口径：OIA公开披露国内发展组合130.9亿/总资产约230亿里亚尔（约57%），Mubadala公开历史口径亦有差异。Mubadala国内平台新增投资能力是合作机会，30%国内配置≠闲置现金。L'IMAD为阿布扎比本土战略资产整合平台，单独说明，避免与旗下机构重复计算。</div>
     </div>
   </div>
-  <div class="foot">来源：ADIA、ICD、Mubadala、ADQ 为2025年末（Global SWF，经 <a href="https://www.khaleejtimes.com/business/uae-adia-icd-mubadala-asset-jump-wealth-fund-next-5-years">Khaleej Times</a>）；KIA 2025年7月（<a href="https://zawya.com/special-coverage/focus-global-wealth-funds/sovereign-giants-pif-adia-kia-thrive-in-trillion-dollar-club-with-surging-aums-xg3avks3">Zawya / Global SWF</a>）；QIA 2026年初、PIF区间（<a href="https://thebusinessyear.com/?p=81702">The Business Year</a>、<a href="https://enterpriseam.com/ksa/?p=103762">Enterprise</a>，口径不一）；OIA为Global SWF 2025（<a href="https://mpra.ub.uni-muenchen.de/129257/1/MPRA_paper_129257.pdf">MPRA转引</a>）。PIF绿债与NIF经 <a href="https://nassersaidi.com/2026/12/07/gcc-economic-diversification-2027-industrial-growth/">Nasser Saidi</a> 转引。正式演示前更新至最新年报口径。</div>
+  <div class="foot">规模来源：<a href="https://mpra.ub.uni-muenchen.de/129257/1/MPRA_paper_129257.pdf">Global SWF历史估计转引</a>；<a href="https://sovereignwealthfunds.com/faq/">2025机构披露汇总</a>；<a href="https://icd.gov.ae/wp-content/uploads/2025/11/ICD-AR2025-Full-Report-2.pdf">ICD年报</a>；<a href="https://www.fm.gov.om/en/46037/">OIA官方数据</a>；<a href="https://www.imf.org/_next/data/QUjzBoI7IlSWld0ujG2VL/en/-/media/files/publications/cr/2025/english/1areea2025002-source-pdf.pdf.json">IMF UAE报告</a>。国家指标：<a href="https://wetheuae.ae/">UAE 2031</a>；<a href="https://www.gco.gov.qa/en/state-of-qatar/qatar-national-vision-2030/economic-development/">Qatar NDS3</a>；<a href="https://www.elibrary.imf.org/view/journals/002/2025/047/article-A001-en.xml">IMF Qatar</a>；<a href="https://www.fm.gov.om/en/35292/">Oman五年计划</a>；<a href="https://www.pif.gov.sa/en/news-and-insights/press-releases/2025/pif-continued-to-drive-the-economic-transformation-of-saudi-arabia-while-shaping-global-economies-in-2024/">PIF 2024</a>；<a href="https://www.elibrary.imf.org/view/journals/002/2026/052/article-A001-en.xml">IMF Kuwait</a>。数据沿用上一轮修订，未重新核验。</div>
 </section>
 
 <!-- ======================= 05 PENSION ======================= -->
 <section class="slide s5" data-title="新兴资本力量：养老金" data-ch="1">
   <header class="hd" data-a><div class="no">05</div><div><div class="eb">Part II · Structural Shifts in Capital</div><h2>新兴资本力量：养老金</h2><div class="en">The Rise of Pension Capital</div></div></header>
-  <div class="thesis" data-a><div class="lb"><svg><use href="#i-star"/></svg>核心观点</div><div>年轻的本国公民人口正在进入缴费高峰，养老金有望成为<b>继主权财富基金之后</b>值得长期关注的机构资本来源。</div></div>
+  <div class="thesis" data-a><div class="lb"><svg><use href="#i-star"/></svg>核心观点</div><div>人口代际增长与<b>退休储蓄覆盖面的扩大</b>，有望使养老金及长期雇员储蓄成为<b>快速增长的机构资本来源</b>。</div></div>
   <div class="body">
     <div class="card" data-a>
       <h3>三代阿拉伯家庭：人口代际增长 <span class="tag t-view">示意图</span></h3>
@@ -567,28 +610,26 @@ ul.pts li b{color:var(--tx)}
         <div><b>资产积累 ↑</b>缴费 &gt; 支付的窗口期仍在</div><span>→</span>
         <div><b>配置需求 ↑</b>长期稳定现金流资产：基建、私募、另类</div>
       </div>
-      <div class="note" style="margin-top:8px"><span class="tag t-tbd">待补充</span> 待补充：各国历史生育率、公民年龄结构、劳动/退休人口比及精算充足度（各国统计局、养老金年报）</div>
+      <div class="policy"><b class="num">3</b><span><b>卡塔尔NDS3：2030年生育率目标</b>每名女性3个孩子——人口政策案例，非GCC实际平均值</span><span class="tag t-fc">政策目标</span></div>
     </div>
     <div class="card" data-a>
       <h3>GCC主要养老金机构资产规模 <small>十亿美元 · OMFIF 2022</small></h3>
       <div id="penbars" style="margin-top:10px"></div>
-      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
-        <div style="font-size:14px;font-weight:800;color:var(--ink)">待核实机构 <span class="tag t-tbd">最新年报</span></div>
-        <ul class="pts" style="margin-top:4px">
-          <li>Abu Dhabi Pension Fund（ADPF）· GPSSA（联邦）</li>
-          <li>Qatar GRSIA · Oman Social Protection Fund（2023年整合成立）</li>
-        </ul>
+      <div class="expand" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+        <h4>覆盖面扩大：UAE离职福利储蓄计划延伸至外籍雇员 <span class="tag t-pub">政府政策</span></h4>
+        <div class="chain3"><div><b>雇主可选加入</b>私营部门雇主自愿参加</div><span>→</span><div><b>按月缴费</b>向投资基金缴纳离职福利</div><span>→</span><div><b>雇员自愿追加</b>形成长期储蓄资本</div></div>
+        <div class="note" style="margin-top:6px">并非所有外籍人员强制参加国家养老金；其他GCC国家也在推进社会保障及退休储蓄制度建设。重点机构：GOSI · PIFSS · ADPF · GPSSA · GRSIA · Oman SPF · Bahrain SIO。</div>
       </div>
-      <div style="font-size:12.5px;color:var(--ink-2);margin-top:12px;line-height:1.55;background:var(--sand-50);padding:10px 12px;border-radius:12px">口径提示：图中为<b>OMFIF 2022年历史基准</b>，非当前AUM；正式演示须更新资产规模、年度缴费与支付数据，<b>不以历史AUM推断当前现金流盈余</b>。</div>
+      <div style="font-size:12.5px;color:var(--ink-2);margin-top:12px;line-height:1.55;background:var(--sand-50);padding:10px 12px;border-radius:12px">口径提示：图中为<b>OMFIF 2022年历史基准</b>，非当前AUM；<b>历史资产规模不代表当前现金流盈余</b>。</div>
     </div>
   </div>
-  <div class="foot">来源：<a href="https://www.omfif.org/wp-content/uploads/2023/01/OMFIF-GPP-2022.pdf">OMFIF Global Public Pensions 2022</a>；青年占比 <a href="https://gulfnews.com/world/gulf/oman/gcc-population-reaches-628-million-in-2025-youth-account-for-382-1.500612976">GCC-Stat 2025</a>；沙特金融职位本地化政策经 <a href="https://nassersaidi.com/2026/11/28/gcc-economic-outlook-2027-saudi-budget-qatar-recovery/">Nasser Saidi</a> 转引。家庭树为概念示意，不代表实际人口比例。</div>
+  <div class="foot">来源：<a href="https://www.omfif.org/wp-content/uploads/2023/01/OMFIF-GPP-2022.pdf">OMFIF Global Public Pensions 2022</a>；青年占比 <a href="https://gulfnews.com/world/gulf/oman/gcc-population-reaches-628-million-in-2025-youth-account-for-382-1.500612976">GCC-Stat 2025</a>；沙特金融职位本地化政策经 <a href="https://nassersaidi.com/2026/11/28/gcc-economic-outlook-2027-saudi-budget-qatar-recovery/">Nasser Saidi</a> 转引；<a href="https://u.ae/en/information-and-services/jobs/employment-in-the-private-sector/end-of-service-benefits-for-employees-in-the-private-sector">UAE政府储蓄计划</a>；<a href="https://www.cm.gov.qa/en/Pages/Third-Qatar-National-Development-Strategy-2024-2030.aspx">Qatar NDS3</a>。家庭树为概念示意，不代表实际人口比例。</div>
 </section>
 
 <!-- ======================= 06 INFRA ======================= -->
 <section class="slide s6" data-title="新一轮大基建投资周期" data-ch="1">
   <header class="hd" data-a><div class="no">06</div><div><div class="eb">Part II · Structural Shifts in Capital</div><h2>新一轮大基建投资周期</h2><div class="en">The Next Infrastructure Investment Supercycle</div></div></header>
-  <div class="thesis" data-a><div class="lb"><svg><use href="#i-star"/></svg>核心观点</div><div>人口增长、经济多元化与产业升级，叠加<b>战后修复与能源通道重建</b>，有望推动新一轮长期基础设施投资周期；<b>融资能力</b>正成为独立竞争优势。</div></div>
+  <div class="thesis" data-a><div class="lb"><svg><use href="#i-star"/></svg>核心观点</div><div><b>人口增长、经济多元化及产业升级</b>，有望共同推动新一轮<b>长期基础设施投资周期</b>；融资能力正成为独立竞争优势。</div></div>
   <div class="body">
     <div class="sectors" data-a>
       <div class="hint">点击板块筛选项目 ▸</div>
@@ -599,20 +640,21 @@ ul.pts li b{color:var(--tx)}
       <button class="sector" data-sec="trans"><span class="ic"><svg><use href="#i-train"/></svg></span><span><b>Transportation</b><span>公路 · 铁路 · 港口 · 机场</span></span><span class="ct"></span></button>
       <button class="sector" data-sec="ai"><span class="ic"><svg><use href="#i-chip"/></svg></span><span><b>Digital &amp; AI</b><span>数据中心 · 算力 · 液冷</span></span><span class="ct"></span></button>
       <div class="note" style="margin-top:4px">开发模式 <b style="color:var(--ink)">PPP / IPP / IWP</b>：以ACWA Power为代表，“开发+融资+运营”一体化正成为中标关键。</div>
+      <div class="note" style="margin-top:2px"><b style="color:var(--ink)">投资方向</b>：沙特发电及输配电扩容、输水管网与淡化设施；阿联酋电力、水务及AI基础设施。<b style="color:var(--ink)">EWEC 2024–2037</b>容量规划为阿布扎比电水投资提供长期需求框架。</div>
     </div>
     <div class="projects" data-a>
       <div class="proj hero" data-sec="gen grid water house trans ai"><div class="cty"><span>GCC整体</span><span class="tag t-fc">规划</span></div><div class="nm">项目储备</div><div class="v num">1.5<small>万亿美元</small></div><div class="d">规划中；其中1.25万亿美元已列入总体预算</div><div class="flip">点击查看口径 ↺</div><div class="more"><b>口径说明</b>2025年1月历史快照，非已承诺投资。来源：Emirates NBD / MEED。</div></div>
       <div class="proj hero" data-sec="gen grid water house trans ai"><div class="cty"><span>沙特</span><span class="tag t-fc">规划</span></div><div class="nm">基础设施投资机会</div><div class="v num">~1<small>万亿美元</small></div><div class="d">未来8–10年；NIF以1:4撬动私人资本</div><div class="flip">点击查看口径 ↺</div><div class="more"><b>口径说明</b>经济与规划部长表态（2026年11月）。2027年预算资本开支1,780亿里亚尔，较2026年降2.1%——财政收紧下更依赖PPP与外部融资。</div></div>
       <div class="proj" data-sec="water"><div class="cty"><span>UAE · 迪拜</span><span class="tag t-pub">授标阶段</span></div><div class="nm">战略污水深隧道（DSST）</div><div class="v num">220<small>亿美元</small></div><div class="d">AED 800亿；75km深隧道、242km管网、250万m³/日</div><div class="flip">点击查看口径 ↺</div><div class="more"><b>口径说明</b>全生命周期项目规模，非单纯建设CAPEX。来源：Dubai Municipality、MEED。</div></div>
+      <div class="proj" data-sec="water"><div class="cty"><span>UAE · 迪拜</span><span class="tag t-fc">项目计划</span></div><div class="nm">Tasreef排水工程</div><div class="v num">82<small>亿美元</small></div><div class="d">AED 300亿；城市排水系统</div><div class="flip">点击查看口径 ↺</div><div class="more"><b>口径说明</b>项目计划规模。来源：2026年11月行业报告（Our Future Water Intelligence）。</div></div>
       <div class="proj" data-sec="water"><div class="cty"><span>科威特</span><span class="tag t-pub">2026.7签约</span></div><div class="nm">North Kabd污水处理厂</div><div class="v num">33<small>亿美元</small></div><div class="d">100万m³/日；中建承建，含10年运维</div><div class="flip">点击查看口径 ↺</div><div class="more"><b>口径说明</b>约人民币230亿元（按7元/美元示意）。来源：MEED、KUNA。</div></div>
-      <div class="proj" data-sec="house"><div class="cty"><span>科威特</span><span class="tag t-fc">PPP规划</span></div><div class="nm">住房建设</div><div class="v num">18.5<small>万套</small></div><div class="d">首期5,000套；逾10.5万户等待分配</div><div class="flip">点击查看口径 ↺</div><div class="more"><b>口径说明</b>并非全部为别墅。来源：IMF 2026年国别报告。</div></div>
+      <div class="proj" data-sec="house"><div class="cty"><span>科威特</span><span class="tag t-fc">情景测算</span></div><div class="nm">住房建设 · 18.5万套PPP规划</div><div class="v num">1,850<small>亿美元</small></div><div class="d">18.5万套 × 假设100万美元/套；首期5,000套；逾10.5万户等待分配</div><div class="flip">点击查看口径 ↺</div><div class="more"><b>口径说明</b>1,850亿美元为情景测算，非官方预算；并非全部为别墅。来源：IMF 2026年国别报告。</div></div>
       <div class="proj" data-sec="gen water"><div class="cty"><span>科威特</span><span class="tag t-pub">2026签约</span></div><div class="nm">Al-Zour North II &amp; III</div><div class="v num">2.7<small>GW+</small></div><div class="d">54.55万m³/日海水淡化；长期购电购水协议</div><div class="flip">点击查看口径 ↺</div><div class="more"><b>口径说明</b>至少2.7GW发电。来源：MEED。</div></div>
       <div class="proj" data-sec="gen water"><div class="cty"><span>沙特 · PIF</span><span class="tag t-pub">在建</span></div><div class="nm">绿债项目组合</div><div class="v num">15<small>GW</small></div><div class="d">7座光伏/风电2027–28年投运；水务分配36.9亿美元</div><div class="flip">点击查看口径 ↺</div><div class="more"><b>口径说明</b>119个项目中27个运营、92个在建；NEOM绿氢9亿美元（最高600吨/日）。</div></div>
-      <div class="proj war" data-sec="gen"><div class="cty"><span>卡塔尔</span><span class="tag t-pub">战后修复</span></div><div class="nm">LNG产能修复与扩张</div><div class="v num">17<small>%</small></div><div class="d">LNG出口产能受损，修复约需3年；North Field East 2027上半年投产</div><div class="flip">点击查看口径 ↺</div><div class="more"><b>口径说明</b>两条受损Ras Laffan列车预计2029年中重启。战后修复构成新的工程与设备需求。</div></div>
-      <div class="proj" data-sec="trans"><div class="cty"><span>马尔代夫</span><span class="tag t-pub">运营</span></div><div class="nm">Velana机场 · GCC资本出海</div><div class="v num">2.17<small>亿美元</small></div><div class="d">沙特发展基金累计融资；设计年客流700万→1,500万</div><div class="flip">点击查看口径 ↺</div><div class="more"><b>口径说明</b>融资额，非项目总造价。来源：SFD。</div></div>
+      <div class="proj" data-sec="trans"><div class="cty"><span>UAE · 迪拜</span><span class="tag t-pub">2024批准扩建</span></div><div class="nm">Al Maktoum国际机场（DWC）</div><div class="v num">349<small>亿美元</small></div><div class="d">AED 1,280亿；远期年客流2.6亿人次、400个登机口、5条跑道</div><div class="flip">点击查看口径 ↺</div><div class="more"><b>口径说明</b>2024年批准新客运航站楼设计并启动建设。来源：Dubai Airports、迪拜政府。</div></div>
     </div>
   </div>
-  <div class="foot">来源：<a href="https://www.emiratesnbdresearch.com/-/media/research/project-spending-gcc-update_jan-2025.pdf">Emirates NBD / MEED</a>；<a href="https://www.dm.gov.ae/flagship-sustainable-infrastructure-projects-at-wetex-2025/">Dubai Municipality</a>；<a href="https://www.meed.com/chinese-firm-signs-33bn-kuwait-wastewater-deal/">MEED</a>；<a href="https://www.kuna.net.kw/en/News?newsId=3318065">KUNA</a>；<a href="https://www.elibrary.imf.org/view/journals/002/2026/052/article-A001-en.xml">IMF</a>；<a href="https://www.sfd.gov.sa/en/n902">SFD</a>；沙特NIF、PIF绿债、卡塔尔LNG经 <a href="https://nassersaidi.com/2026/11/30/gcc-outlook-2027-saudi-investment-uae-reforms/">Nasser Saidi</a> 转引。待补：沙特2030装机/电网、阿联酋机场铁路与AI数据中心、KIA相关AI基建基金（1,000亿美元，<b>待核实</b>）。</div>
+  <div class="foot">来源：<a href="https://www.emiratesnbdresearch.com/-/media/research/project-spending-gcc-update_jan-2025.pdf">Emirates NBD / MEED</a>；<a href="https://www.dm.gov.ae/flagship-sustainable-infrastructure-projects-at-wetex-2025/">Dubai Municipality</a>；<a href="https://www.meed.com/dubai-selects-groups-for-multi-billion-dollar-sewerage-tunnel-deals">MEED（DSST）</a>；<a href="https://ourfuturewaterintelligence.com/reports/water-infrastructure-investment-and-project-pipeline-in-united-arab-emirates">Tasreef行业报告</a>；<a href="https://www.meed.com/chinese-firm-signs-33bn-kuwait-wastewater-deal/">MEED（科威特）</a>；<a href="https://www.kuna.net.kw/en/News?newsId=3318065">KUNA</a>；<a href="https://www.elibrary.imf.org/view/journals/002/2026/052/article-A001-en.xml">IMF</a>；<a href="https://media.dubaiairports.ae/statement-on-phase-two-expansion-of-dwc-al-maktoum-international-airport/">Dubai Airports</a>；<a href="https://ewec.ae/uploads/mediakit/1747641325/Statement%20of%20Future%20Capacity%20Requirements%202024-2037_%20Summary%20Report.pdf">EWEC规划</a>；沙特NIF、PIF绿债经 <a href="https://nassersaidi.com/2026/11/30/gcc-outlook-2027-saudi-investment-uae-reforms/">Nasser Saidi</a> 转引。汇率按1美元≈3.67迪拉姆。</div>
 </section>
 
 <!-- ======================= 07 CO-INVEST ======================= -->
@@ -631,11 +673,11 @@ ul.pts li b{color:var(--tx)}
     </div>
     <div style="display:flex;flex-direction:column;gap:16px;min-height:0">
       <div class="ticket" data-a>
-        <h3 style="font-size:16.5px;color:var(--tx);font-weight:800">Mubadala 潜在单项目投资规模兴趣 <span class="tag t-int">内部交流反馈</span></h3>
+        <h3 style="font-size:16.5px;color:var(--tx);font-weight:800">某中东主权基金 · 潜在单项目投资规模兴趣 <span class="tag t-int">内部交流反馈</span></h3>
         <div class="rng"><span class="v num">1.5亿 – 10亿</span><span style="font-size:17px;font-weight:600;color:var(--ink-2)">美元</span></div>
         <div class="scale"><div class="ax"></div><div class="sel g" style="left:15%;width:85%"></div>
           <span class="tk" style="left:0">0</span><span class="tk" style="left:15%">1.5亿</span><span class="tk" style="left:50%">5亿</span><span class="tk" style="left:97%">10亿</span></div>
-        <div style="font-size:12.5px;color:var(--ink-2);margin-top:8px;line-height:1.5">刘总拜访后多轮沟通所得；<b>非投资承诺</b>，以项目尽调与投委会为准。</div>
+        <div style="font-size:12.5px;color:var(--ink-2);margin-top:8px;line-height:1.5">与该主权基金多轮沟通所得；<b>非投资承诺</b>，以项目尽调与投委会为准。</div>
       </div>
       <div class="card" data-a>
         <h3>重点行业</h3>
@@ -643,26 +685,26 @@ ul.pts li b{color:var(--tx)}
       </div>
       <div class="card" data-a>
         <h3>商业模式</h3>
-        <div class="model"><div><b>管理费</b><span>Co-GP / 项目管理费</span></div><div><b>业绩分成</b><span>Carried Interest（潜在）</span></div></div>
+        <div class="model one"><div><b>管理费</b><span>CPE作为投资管理人收取管理费</span></div></div>
       </div>
     </div>
   </div>
-  <div class="foot">说明：Mubadala投资规模兴趣为内部沟通记录，非公开信息、非承诺；对外分发前请确认披露范围。</div>
+  <div class="foot">说明：投资规模兴趣为与某中东主权基金的内部沟通记录，非公开信息、非承诺；对外分发前请确认披露范围。</div>
 </section>
 
 <!-- ======================= 08 THEMATIC FUND ======================= -->
-<section class="slide s8" data-title="机会二：主题型专项基金" data-ch="2">
-  <header class="hd" data-a><div class="no">08</div><div><div class="eb">Part III · Strategic Opportunities for CPE</div><h2>机会二：主题型专项基金</h2><div class="en">Thematic Infrastructure Investment Funds</div></div></header>
-  <div class="thesis" data-a><div class="lb"><svg><use href="#i-star"/></svg>核心观点</div><div>CPE作为专业投资管理人，将<b>中东长期资本</b>的融资能力与<b>中国产业竞争力</b>结合，提供股权、债权与项目融资一体化方案。</div></div>
+<section class="slide s8" data-title="机会二：基础设施投资基金" data-ch="2">
+  <header class="hd" data-a><div class="no">08</div><div><div class="eb">Part III · Strategic Opportunities for CPE</div><h2>机会二：基础设施投资基金</h2><div class="en">Infrastructure Investment Funds</div></div></header>
+  <div class="thesis" data-a><div class="lb"><svg><use href="#i-star"/></svg>核心观点</div><div>CPE作为专业投资管理人，将<b>中东长期资本</b>的融资能力与<b>中国产业竞争力</b>结合，重点通过<b>Private Credit与项目债权</b>参与具有长期现金流的电力、水务及公用事业项目。</div></div>
   <div class="body">
     <div class="card" data-a>
       <h3>基金结构 <span class="tag t-view">战略设计</span></h3>
       <div class="layers">
         <div class="layer"><div class="lk">LP<br>出资方</div><div class="lrow lp"><div><b>主权基金</b>PIF · QIA · KIA · Mubadala</div><div><b>养老金</b>GOSI · PIFSS · ADPF</div><div><b>大型产业集团</b>本地龙头企业</div></div></div>
         <div class="pipe"><i></i><span></span></div>
-        <div class="layer"><div class="lk">基金<br>管理人</div><div class="lrow fund"><div><b>CPE 主题专项基金</b>中东及全球基础设施 · 电力 · 水务 · 公用事业 · 数字及AI基础设施</div></div></div>
+        <div class="layer"><div class="lk">基金<br>管理人</div><div class="lrow fund"><div><b>CPE 基础设施投资基金</b>中东及全球基础设施 · 电力 · 水务 · 公用事业 · 数字及AI基础设施</div></div></div>
         <div class="pipe"><i></i><span></span></div>
-        <div class="layer"><div class="lk">投资<br>工具</div><div class="lrow"><div><b>股权投资</b>项目公司 / 平台</div><div><b>债权 / 夹层</b>建设期融资</div><div><b>项目融资</b>PPP · IPP · IWP</div></div></div>
+        <div class="layer"><div class="lk">投资<br>工具</div><div class="lrow"><div><b>股权投资</b>项目公司 / 平台</div><div><b>Private Credit</b>项目债权 · 长期现金流</div><div><b>项目融资</b>PPP · IPP · IWP</div></div></div>
         <div class="pipe"><i></i><span></span></div>
         <div class="layer"><div class="lk">产业<br>协同</div><div class="lrow ind"><div><b>中国供应商</b>设备 · 材料</div><div><b>EPC</b>工程总包</div><div><b>运营伙伴</b>O&amp;M · 技术</div></div></div>
       </div>
@@ -679,14 +721,14 @@ ul.pts li b{color:var(--tx)}
       <div class="card" data-a style="flex:1">
         <h3>可投资场景（对应第06页）</h3>
         <ul class="pts">
-          <li>迪拜DSST <b class="num">220亿美元</b>、科威特住房<b class="num">18.5万套</b>PPP——<b>项目总额≠可投资股权规模</b></li>
-          <li>沙特NIF 1:4撬动：主权资本需要<b>合格的共同投资人与管理人</b></li>
+          <li><b>UAE电水需求增长</b>：EWEC 2024–2037容量规划提供长期需求框架，长期购电购水协议支撑<b>可预期现金流</b>，适配Private Credit与项目债权</li>
+          <li>迪拜DSST <b class="num">220亿美元</b>、科威特住房<b class="num">18.5万套</b>PPP——<b>工程合同额≠可投资股权规模</b></li>
           <li>收入：基金管理费 + 潜在业绩分成 + 长期资产管理收入</li>
         </ul>
       </div>
     </div>
   </div>
-  <div class="foot">说明：LP名单为潜在合作对象类型示意，不代表已有意向；费用测算为假设情景。项目数据见第06页来源。</div>
+  <div class="foot">说明：LP名单为潜在合作对象类型示意，不代表已有意向；费用测算为假设情景（5亿/10亿美元 × 1% = 500万/1,000万美元年毛管理费，未扣除Co-GP分成、成本及费用减免）。项目数据见第06页来源；<a href="https://ewec.ae/uploads/mediakit/1747641325/Statement%20of%20Future%20Capacity%20Requirements%202024-2037_%20Summary%20Report.pdf">EWEC 2024–2037容量规划</a>。</div>
 </section>
 
 <!-- ======================= 09 GLOBALIZATION ======================= -->
@@ -715,17 +757,16 @@ ul.pts li b{color:var(--tx)}
         </ul>
       </div>
       <div class="card" data-a style="flex:1">
-        <h3>经营成果 <span class="tag t-tbd">内部数据 · 待核实后填写</span></h3>
-        <div class="kpis">
-          <div class="kpi"><div class="v">— 家</div><div class="l">可服务被投企业</div></div>
-          <div class="kpi"><div class="v">— 国 / — 业</div><div class="l">已覆盖国家与行业</div></div>
-          <div class="kpi"><div class="v">— 个</div><div class="l">有效客户连接</div></div>
-          <div class="kpi"><div class="v">— / —亿</div><div class="l">落地项目数与合同金额</div></div>
+        <h3>已建立的资源基础 <span class="tag t-int">CPE内部统计</span></h3>
+        <div class="res2">
+          <div><div class="v num"><span class="cu" data-to="3000">3,000</span>+</div><div class="l">GCC商业数据库覆盖企业</div></div>
+          <div><div class="v num"><span class="cu" data-to="10000">10,000</span>+</div><div class="l">个人联系人</div></div>
         </div>
+        <div class="rpath"><span>国家</span><i>→</i><span>行业</span><i>→</i><span>机构</span><i>→</i><span class="end">快速识别目标客户并建立联系</span></div>
       </div>
     </div>
   </div>
-  <div class="foot">来源：项目数据见第06页；阿联酋DIFC/ADGM内陆经营新规、沙特本地含量清单经 Nasser Saidi <a href="https://nassersaidi.com/2026/11/30/gcc-outlook-2027-saudi-investment-uae-reforms/">11/30</a>、<a href="https://nassersaidi.com/2026/12/07/gcc-economic-diversification-2027-industrial-growth/">12/07</a> 转引。设备清单为机会识别示意，非已获订单。</div>
+  <div class="foot">来源：项目数据见第06页；阿联酋DIFC/ADGM内陆经营新规、沙特本地含量清单经 Nasser Saidi <a href="https://nassersaidi.com/2026/11/30/gcc-outlook-2027-saudi-investment-uae-reforms/">11/30</a>、<a href="https://nassersaidi.com/2026/12/07/gcc-economic-diversification-2027-industrial-growth/">12/07</a> 转引。设备清单为机会识别示意，非已获订单；企业及联系人数量为CPE内部统计。</div>
 </section>
 
 <!-- ======================= 10 NAVGCC ======================= -->
@@ -743,6 +784,7 @@ ul.pts li b{color:var(--tx)}
       <div class="match"><span class="pulse"></span><span id="matchT">筛选条件：<b>沙特阿拉伯 · 水务 · 政府部门</b> → 中东办公室组织对接</span></div>
     </div>
     <div style="display:flex;flex-direction:column;min-height:0">
+      <div class="pstats" data-a><div><b class="num">3,000+</b>家企业</div><div><b class="num">10,000+</b>名个人联系人</div><span class="tag t-int">内部统计</span></div>
       <div class="steps" data-a>
         <div><span><b>选择国家与行业</b>：查看已有商业信息与产业资源网络</span></div>
         <div><span><b>锁定机构类型</b>：主权基金、养老金、政府部门、产业集团</span></div>
@@ -755,7 +797,7 @@ ul.pts li b{color:var(--tx)}
       </div>
     </div>
   </div>
-  <div class="foot">左侧为平台筛选逻辑交互示意（可点击）；现场演示以网站实时内容为准。</div>
+  <div class="foot">左侧为平台筛选逻辑交互示意（可点击）；企业及联系人数量为CPE内部统计；现场演示以网站实时内容为准。</div>
 </section>
 
 <div id="dock">
@@ -785,12 +827,15 @@ const fiscal=[
   {c:'科威特',ca25:22.7,ca26:18.3,note:'FY2027赤字<b>25.5%</b> GDP（S&amp;P）；计划借款100亿第纳尔',be:'~78–82'},
   {c:'阿曼',ca25:-1.1,ca26:5.0,note:'2026盈余0.8%；债务降至29.9%；Fitch展望上调为正面',be:null},
   {c:'巴林',ca25:5.0,ca26:3.6,note:'IMF点名动用储备；政府债务水平很高',be:'>120'}];
-const swf=[
-  {n:'PIF',s:'沙特',lo:925,hi:1200,note:'口径不一：约9,250亿（2025年中）至1.2万亿美元',k:'区间'},
-  {n:'ADIA',s:'阿布扎比',v:1180,k:'2025年末'},{n:'KIA',s:'科威特',v:1002,k:'2025年7月'},
-  {n:'QIA',s:'卡塔尔',v:580,k:'2026年初'},{n:'ICD',s:'迪拜',v:429,k:'2025年末'},
-  {n:'Mubadala',s:'阿布扎比',v:358,k:'2025年末'},{n:'ADQ',s:'阿布扎比',v:251,k:'2025年末'},
-  {n:'OIA',s:'阿曼',v:55,k:'Global SWF 2025'}];
+const swf=[ // 十亿美元；dom=国内配置比例（中点）；lab=展示口径
+  {n:'ADIA',v:1110,dom:0,lab:'0%',k:'Global SWF 2025估计'},
+  {n:'KIA',v:1030,dom:0,lab:'约0%',k:'Global SWF 2025估计'},
+  {n:'PIF',v:906,dom:82,lab:'82%',k:'2025 AUM'},
+  {n:'QIA',v:557,dom:12.5,lab:'10–15%',k:'Global SWF 2025估计；比例为未来配置方向'},
+  {n:'ICD',v:457,dom:90,lab:'90%',k:'2025合并总资产'},
+  {n:'Mubadala',v:385,dom:30,lab:'30%',k:'2025 AUM'},
+  {n:'ADQ',v:271,dom:72.5,lab:'70–75%',k:'2025合并总资产'},
+  {n:'OIA',v:60,dom:40,lab:'40%',k:'2025总资产；内部配置示意'}];
 const pens=[{n:'PIFSS',s:'科威特',v:134.0},{n:'GOSI',s:'沙特',v:115.4},{n:'SIO',s:'巴林',v:8.5}];
 
 /* ================= cover art ================= */
@@ -843,7 +888,23 @@ function hbars(id,data,max,unit){
     const inner=d.lo?`<i class="g" style="width:${d.lo/max*100}%;--d:${i*70}"></i><i class="range g" style="left:${d.lo/max*100}%;width:${(d.hi-d.lo)/max*100}%;--d:${i*70+300}"></i>`:`<i class="g" style="width:${d.v/max*100}%;--d:${i*70}"></i>`;
     box.appendChild(el(`<div class="hbar" data-tip="${d.n}（${d.s}）：${val} ${unit}${d.note?'｜'+d.note:d.k?'｜'+d.k:''}"><div class="n">${d.n}<small>${d.s}</small></div><div class="t">${inner}</div><div class="val num">${val}${d.k?`<small>${d.k}</small>`:''}</div></div>`))});
 }
-hbars('swfbars',swf,1250,'十亿美元');
+(function swfCols(){
+  const W=720,H=330,L=44,R=8,top=26,bot=272,max=1200,y=v=>bot-v/max*(bot-top),slot=(W-L-R)/swf.length,bw=50;
+  let h=`<svg viewBox="0 0 ${W} ${H}">`;
+  [0,250,500,750,1000].forEach(t=>{h+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="${t?'#E3E5E5':'#ACAEAD'}"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="#76787C" font-family="Inter">${t.toLocaleString()}</text>`});
+  swf.forEach((d,i)=>{const cx=L+slot*i+slot/2,x=cx-bw/2,dv=d.v*d.dom/100,ov=d.v-dv,yt=y(d.v),ym=y(dv),hd=bot-ym,ho=ym-yt;
+    const ov_pct=d.lab.replace(/约?(\d+)(–(\d+))?%/,(m,a,_,b)=>(m.startsWith('约')?'约':'')+(b?`${100-b}–${100-a}`:100-a)+'%');
+    h+=`<g class="gy" style="--d:${i*70}" data-tip="${d.n}：${d.v.toLocaleString()} 十亿美元（${d.k}）｜国内 ${d.lab} · 海外 ${ov_pct}">`;
+    h+=`<rect x="${x}" y="${yt}" width="${bw}" height="${ho}" fill="#C7C9C9"/>`;
+    if(hd>0)h+=`<rect x="${x}" y="${ym}" width="${bw}" height="${hd}" fill="#5E89B4"/>`;
+    if(ho>=18)h+=`<text x="${cx}" y="${yt+ho/2+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#41464B" font-family="Inter">${ov_pct}</text>`;
+    if(hd>=18)h+=`<text x="${cx}" y="${ym+hd/2+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Inter">${d.lab}</text>`;
+    h+=`</g><text x="${cx}" y="${yt-8}" text-anchor="middle" font-size="14" font-weight="800" fill="#5E89B4" font-family="Inter" class="pop" style="--d:${i*70}">${d.v.toLocaleString()}</text>`;
+    h+=`<text x="${cx}" y="${bot+18}" text-anchor="middle" font-size="13" font-weight="800" fill="#41464B">${d.n}</text><text x="${cx}" y="${bot+34}" text-anchor="middle" font-size="11" fill="#5E89B4" font-weight="700">国内 ${d.lab}</text>`;
+    if(/合并/.test(d.k))h+=`<text x="${cx}" y="${bot+48}" text-anchor="middle" font-size="10" fill="#76787C">合并总资产</text>`;
+  });
+  $('#swfcols').innerHTML=h+'</svg>';
+})();
 hbars('penbars',pens,140,'十亿美元（OMFIF 2022）');
 // rings
 $$('svg.ring').forEach(s=>{const p=+s.dataset.p,r=36,C=2*Math.PI*r;
