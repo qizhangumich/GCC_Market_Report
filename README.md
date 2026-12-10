@@ -1,6 +1,6 @@
 # 中东资本的结构性变化与CPE的战略机遇
 
-**2026 Middle East Year-End Review & 2027 Strategic Outlook** — 网页式全屏翻页Slides（10页，中文为主，英文副标题），建议演讲时间20分钟。
+**2026 Middle East Year-End Review & 2027 Strategic Outlook** — 网页式全屏翻页Slides（10页，中文为主，英文副标题）。
 
 ## 使用方式
 
