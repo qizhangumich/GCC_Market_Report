@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>中东资本结构性变化与CPE战略机遇</title>
-<meta name="description" content="2026 Middle East Year-End Review & 2027 Strategic Outlook — 网页式全屏Slides（9页）">
+<meta name="description" content="2026 Middle East Year-End Review & 2027 Strategic Outlook — 网页式全屏Slides（8页）">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -514,6 +514,60 @@ body{font-feature-settings:"kern","liga"}
 .cover .meta b{font-size:16.5px;font-weight:600;letter-spacing:.01em}
 .cover .hint{font-size:12px}
 
+/* ---- merged opportunity slide (A: Co-GP / B: infrastructure fund) ---- */
+.s7 .body{grid-template-columns:1fr 1fr;gap:22px}
+.opt{display:flex;flex-direction:column;min-height:0;padding:16px 20px}
+.opt-h{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--hair)}
+.opt-h .ab{flex:none;width:34px;height:34px;border-radius:2px;background:var(--b1);color:#fff;font:700 17px "Inter";display:flex;align-items:center;justify-content:center}
+.opt-h.b .ab{background:var(--b2)}
+.opt-h .t{flex:1}
+.opt-h .t small{display:block;font-size:10.5px;letter-spacing:.2em;color:var(--b1);font-weight:700}
+.opt-h .t b{display:block;font-size:17px;font-weight:700;color:var(--tx);margin-top:1px}
+.opt-h .rev{font-size:11.5px;color:var(--tx);background:var(--b6);border:1px solid var(--b5);padding:4px 9px;border-radius:2px;white-space:nowrap}
+.opt-h .rev b{color:var(--b1)}
+.s7 .nd{padding:8px 12px;font-size:12px;line-height:1.45}
+.s7 .nd b{font-size:14px}
+.s7 .nd i{top:7px;right:8px}
+.s7 .arr{height:28px}
+.s7 .arr span em{margin-left:70px;font-size:11px}
+.s7 .gpbox{padding:9px 12px}
+.s7 .gpbox .h{margin-bottom:6px}
+.s7 .gpbox .h b{font-size:17px}
+.s7 .gpbox .in div{padding:7px 10px;font-size:12px}
+.s7 .gpbox .in div b{font-size:13.5px}
+.s7 .ticket{padding:10px 14px;box-shadow:none}
+.s7 .ticket .v{font-size:30px;margin-top:2px}
+.s7 .ticket .lbl{font-size:12px;font-weight:700;color:var(--tx);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.s7 .ticket .scale{height:24px;margin-top:4px}
+.s7 .ticket .scale .ax,.s7 .ticket .scale .sel{top:6px;height:5px}
+.s7 .ticket .scale .tk{top:14px;font-size:10px}
+.s7 .ticket .nt{font-size:11px;color:var(--g1);margin-top:2px}
+.s7 .chips{gap:6px;margin-top:8px}
+.s7 .chips span{font-size:12px;padding:4px 9px}
+.s7 .mini-h{font-size:12px;font-weight:700;color:var(--tx);letter-spacing:.02em}
+.s7 .spv{grid-template-rows:auto 26px auto 26px auto;margin-top:10px}
+.s7 .spv .arr{height:auto}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.dgrid div{border:1px solid var(--hair);border-left:3px solid var(--b2);border-radius:2px;padding:6px 9px;font-size:11.5px;line-height:1.35;color:var(--tx)}
+.dgrid div b{display:block;font:700 15px "Inter",var(--sans);color:var(--b1);letter-spacing:-.01em}
+.dgrid div b small{font-size:11px;font-weight:500;color:var(--tx)}
+.dgrid div.na b{color:var(--g1);font-size:13px}
+.s7 .risk{margin-top:8px;padding:7px 12px;font-size:11.5px;line-height:1.5}
+/* fill vertical space evenly */
+.s7 .nd{padding:12px 14px;font-size:12.5px}
+.s7 .nd b{font-size:15px}
+.s7 .arr{height:38px}
+.s7 .gpbox{padding:12px 14px}
+.s7 .gpbox .in div{padding:9px 12px}
+.s7 .nd.tgt{padding:13px 14px}
+.s7 .ticket .v{font-size:34px}
+.s7 .spv{grid-template-rows:auto 36px auto 36px auto;margin-top:16px}
+.s7 .spv .fund{gap:10px}
+.dgrid{gap:8px}
+.dgrid div{padding:9px 11px}
+.s7 .opt .mini-h{margin-top:18px!important}
+.s7 .risk{margin-top:12px;padding:10px 14px}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .slide [data-a]{opacity:1}
@@ -569,7 +623,7 @@ body{font-feature-settings:"kern","liga"}
     <div>报告类型<b>年终战略报告</b></div>
     <div>撰写<b>CPE 中东办公室</b></div>
     <div>数据截至<b class="num">2026年12月9日</b></div>
-    <div>篇幅<b>9页</b></div>
+    <div>篇幅<b>8页</b></div>
   </div>
   <div class="hint"><span class="pulse"></span>按 <kbd>→</kbd> 开始 · <kbd>G</kbd> 查看全部页面 · <kbd>F</kbd> 全屏</div>
 </section>
@@ -747,72 +801,37 @@ body{font-feature-settings:"kern","liga"}
   <div class="foot">来源：<a href="https://www.emiratesnbdresearch.com/-/media/research/project-spending-gcc-update_jan-2025.pdf">Emirates NBD / MEED</a>；<a href="https://www.dm.gov.ae/flagship-sustainable-infrastructure-projects-at-wetex-2025/">Dubai Municipality</a>；<a href="https://www.meed.com/dubai-selects-groups-for-multi-billion-dollar-sewerage-tunnel-deals">MEED（DSST）</a>；<a href="https://ourfuturewaterintelligence.com/reports/water-infrastructure-investment-and-project-pipeline-in-united-arab-emirates">Tasreef行业报告</a>；<a href="https://www.meed.com/chinese-firm-signs-33bn-kuwait-wastewater-deal/">MEED（科威特）</a>；<a href="https://www.kuna.net.kw/en/News?newsId=3318065">KUNA</a>；<a href="https://www.elibrary.imf.org/view/journals/002/2026/052/article-A001-en.xml">IMF</a>；<a href="https://media.dubaiairports.ae/statement-on-phase-two-expansion-of-dwc-al-maktoum-international-airport/">Dubai Airports</a>；<a href="https://ewec.ae/uploads/mediakit/1747641325/Statement%20of%20Future%20Capacity%20Requirements%202024-2037_%20Summary%20Report.pdf">EWEC规划</a>；<a href="https://www.unwaterconferenceuae.com/en/news/press-releases/uae-welcomes-the-world-2026-un-water-conference">UN Water Conference</a>（2026-12-08）；沙特NIF经 <a href="https://nassersaidi.com/2026/11/30/gcc-outlook-2027-saudi-investment-uae-reforms/">Nasser Saidi</a> 转引。汇率按1美元≈3.67迪拉姆。</div>
 </section>
 
-<!-- ======================= 07 CO-GP ======================= -->
-<section class="slide s7" data-title="机会一：Co-GP模式" data-ch="2">
-  <header class="hd" data-a><div class="no">07</div><div><div class="eb">Part III · Strategic Opportunities for CPE</div><h2>机会一：与中东主权资本联合开展产业投资</h2><div class="en">Opportunity I: Co-GP Model</div></div></header>
-  <div class="thesis" data-a><div class="lb"><svg><use href="#i-star"/></svg>核心观点</div><div>CPE与中东主权基金或其指定平台<b>共同担任Co-GP</b>，引入<b>具有全球领先地位的中国龙头企业</b>，在GCC本地开展产业投资。</div></div>
+<!-- ======================= 07 OPPORTUNITY I: TWO OPTIONS ======================= -->
+<section class="slide s7" data-title="机会一：产业联合投资与基础设施基金" data-ch="2">
+  <header class="hd" data-a><div class="no">07</div><div><div class="eb">Part III · Strategic Opportunities for CPE</div><h2>机会一：与中东资本合作的投资与融资平台</h2><div class="en">Opportunity I: Co-GP Model &amp; Infrastructure Investment Fund</div></div></header>
+  <div class="thesis" data-a><div class="lb"><svg><use href="#i-star"/></svg>核心观点</div><div>CPE是<b>资本组织者和专业投资管理人</b>，而非工程建设商：可按项目选择<b>Co-GP产业联合投资</b>或<b>基础设施投资与融资基金</b>，连接中东资本与中国产业。</div></div>
   <div class="body">
-    <div class="card" data-a>
-      <h3>Co-GP结构：资金、产业技术与管理职责分离 <span class="tag t-view">战略设计</span></h3>
+    <!-- Option A -->
+    <div class="card opt" data-a>
+      <div class="opt-h"><span class="ab">A</span><div class="t"><small>OPTION A · CO-GP MODEL</small><b>Co-GP 产业联合投资</b></div><span class="rev">收入：<b>GP管理费</b></span></div>
       <div style="margin-top:12px">
-        <div class="lane"><div class="lk">资金<br>产业技术</div>
-          <div class="two">
-            <div class="nd cap"><i>资金</i><b>中东资本方</b>中东主权基金及大型机构资本<br>提供投资资金</div>
-            <div class="nd ind"><i>产业技术</i><b>中国全球领先龙头企业</b>必须具有全球领先地位的中国大型龙头企业<br>提供技术、产品及产业运营能力</div>
-          </div></div>
-        <div class="lane"><div></div><div class="arr two"><span><em>出资</em></span><span><em>技术 · 产品 · 运营</em></span></div></div>
-        <div class="lane"><div class="lk">管理</div>
-          <div class="gpbox"><div class="h"><b>Co-GP</b><span>共同担任普通合伙人 · 收取GP管理费</span></div>
-            <div class="in"><div><b>CPE</b>筛选、引进、组织和管理中国优质产业资源；参与投资及投后管理</div><div><b>中东主权基金或其指定管理平台</b>与CPE共同担任Co-GP</div></div></div></div>
-        <div class="lane"><div></div><div class="arr"><span><em>投资 · 投后管理</em></span></div></div>
-        <div class="lane"><div class="lk">投资标的</div><div class="nd tgt"><b>本地产业投资项目 / JV / SPV</b>GCC本地落地</div></div>
+        <div class="two">
+          <div class="nd cap"><i>资金</i><b>中东资本方</b>主权基金及大型机构资本<br>提供投资资金</div>
+          <div class="nd ind"><i>产业技术</i><b>中国全球领先龙头企业</b>须具全球领先地位<br>提供技术、产品及产业运营能力</div>
+        </div>
+        <div class="arr two"><span><em>出资</em></span><span><em>技术 · 产品 · 运营</em></span></div>
+        <div class="gpbox"><div class="h"><b>Co-GP</b><span>共同担任普通合伙人</span></div>
+          <div class="in"><div><b>CPE</b>筛选、引进、组织和管理中国优质产业资源；参与投资及投后管理</div><div><b>中东主权基金或其指定平台</b>与CPE共同担任Co-GP</div></div></div>
+        <div class="arr"><span><em>投资 · 投后管理</em></span></div>
+        <div class="nd tgt"><b style="display:inline">本地产业投资项目 / JV / SPV</b> · GCC本地落地</div>
       </div>
-      <div class="roles"><span><i style="background:var(--b3)"></i>资金：中东资本方</span><span><i style="background:var(--b4)"></i>产业技术：中国龙头企业</span><span><i style="background:var(--b1)"></i>管理：Co-GP</span></div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:14px;min-height:0">
-      <div class="ticket" data-a>
-        <h3 style="font-size:16px;color:var(--tx);font-weight:800">潜在单项目投资规模 <span class="tag t-int">某中东主权基金交流反馈</span></h3>
-        <div class="v num">USD 150M – 1BN</div>
-        <div class="scale"><div class="ax"></div><div class="sel g" style="left:15%;width:85%"></div>
-          <span class="tk" style="left:1%">0</span><span class="tk" style="left:15%">150M</span><span class="tk" style="left:50%">500M</span><span class="tk" style="left:96%">1BN</span></div>
-        <div style="font-size:12.5px;color:var(--tx);margin-top:6px;line-height:1.5">不披露机构名称；<b>不代表投资承诺</b>，以项目尽调与投委会为准。</div>
-      </div>
-      <div class="card" data-a>
-        <h3>重点行业</h3>
-        <div class="chips"><span>电力设备</span><span>新能源及储能</span><span>水处理</span><span>AI基础设施</span><span>先进制造</span><span>工业自动化</span><span>医疗健康</span></div>
-      </div>
-      <div class="card" data-a style="flex:1">
-        <h3>收入模式</h3>
-        <div class="fee"><b>GP管理费</b><span>CPE作为Co-GP之一，按基金/项目约定收取管理费</span></div>
+      <div class="two" style="margin-top:12px;align-items:start">
+        <div class="ticket"><div class="lbl">潜在单项目规模 <span class="tag t-int">某主权基金反馈</span></div>
+          <div class="v num">USD 150M – 1BN</div>
+          <div class="scale"><div class="ax"></div><div class="sel g" style="left:15%;width:85%"></div><span class="tk" style="left:2%">0</span><span class="tk" style="left:15%">150M</span><span class="tk" style="left:93%">1BN</span></div>
+          <div class="nt">不披露名称 · 不代表投资承诺</div></div>
+        <div><div class="mini-h">重点行业</div>
+          <div class="chips"><span>电力设备</span><span>新能源及储能</span><span>水处理</span><span>AI基础设施</span><span>先进制造</span><span>工业自动化</span><span>医疗健康</span></div></div>
       </div>
     </div>
-  </div>
-  <div class="foot">说明：投资规模区间来自某中东主权基金交流反馈，不披露名称，非公开信息，不代表投资承诺；对外分发前请确认披露范围。结构图为战略设计示意。</div>
-</section>
-
-<!-- ======================= 08 INFRA FUND ======================= -->
-<section class="slide s8" data-title="机会二：基础设施投资基金" data-ch="2">
-  <header class="hd" data-a><div class="no">08</div><div><div class="eb">Part III · Strategic Opportunities for CPE</div><h2>机会二：基础设施投资与融资基金</h2><div class="en">Opportunity II: Infrastructure Investment Fund</div></div></header>
-  <div class="thesis" data-a><div class="lb"><svg><use href="#i-star"/></svg>核心观点</div><div>CPE是<b>资本组织者和专业投资管理人</b>，而非工程建设商：联合中国大型银行设计<b>优先劣后安排</b>，为中东大型项目提供融资支持。</div></div>
-  <div class="body">
-    <div class="card" data-a>
-      <h3>融资需求：承接第06页 <span class="tag t-pub">前版口径</span></h3>
-      <table class="stab">
-        <thead><tr><th>场景</th><th>代表项目</th><th style="text-align:right">规模</th></tr></thead>
-        <tbody>
-          <tr><td>污水</td><td>迪拜战略污水隧道（DSST）</td><td class="v num">220亿美元</td></tr>
-          <tr><td>住房</td><td>科威特18.5万套 × 100万美元/套</td><td class="v num">1,850亿美元<small>情景测算，非官方预算</small></td></tr>
-          <tr><td>污水</td><td>科威特 North Kabd</td><td class="v num">33亿美元</td></tr>
-          <tr><td>机场</td><td>马克图姆国际机场（DWC）</td><td class="v num">349亿美元</td></tr>
-          <tr><td>电力</td><td>发电 · 电网 · 输配电</td><td class="v" style="color:var(--g1);font-weight:600">—</td></tr>
-          <tr><td>数字基础设施</td><td>IDC · AIDC 及配套设施</td><td class="v" style="color:var(--g1);font-weight:600">—</td></tr>
-          <tr class="tbd"><td>水电增长</td><td colspan="2">阿联酋、科威特水电增长曲线及容量数据 <span class="tag t-tbd">待补充</span></td></tr>
-        </tbody>
-      </table>
-      <div class="note" style="margin-top:8px">项目数字沿用前版报告口径，本次未重新核验；项目总额≠可投资规模。</div>
-    </div>
-    <div class="card" data-a>
-      <h3>Developer模式与融资结构 <small>以ACWA Power为例</small> <span class="tag t-view">结构示意</span></h3>
+    <!-- Option B -->
+    <div class="card opt" data-a>
+      <div class="opt-h b"><span class="ab">B</span><div class="t"><small>OPTION B · INFRASTRUCTURE FUND</small><b>基础设施投资与融资基金</b></div><span class="rev">以 <b>ACWA Power</b> 为例</span></div>
       <div class="spv">
         <div class="fund">
           <div class="fcap">资本结构 · 优先劣后</div>
@@ -820,22 +839,30 @@ body{font-feature-settings:"kern","liga"}
           <div class="nd cpe"><i>劣后 / 夹层</i><b>CPE管理的基础设施基金</b>结构化债权 · 次级债权 · 适当股权</div>
         </div>
         <div class="harr"><em>投资于SPV</em></div>
-        <div class="c3 r1 nd gr" style="text-align:center"><b>业主 / 长期购买协议</b>长期承购安排支撑项目现金流</div>
+        <div class="c3 r1 nd gr" style="text-align:center"><b>业主 / 长期购买协议</b>长期承购支撑项目现金流</div>
         <div class="c3 r2 arr"><span></span></div>
-        <div class="c3 r3 nd dk"><i>Developer</i><b>Developer / Project SPV</b>项目开发 · 资本组织 · 融资 · 长期运营</div>
+        <div class="c3 r3 nd dk"><i>Developer</i><b>Developer / Project SPV</b>开发 · 资本组织 · 融资 · 长期运营</div>
         <div class="c3 r4 arr"><span><em style="margin-left:96px">EPC · 设备采购</em></span></div>
         <div class="c3 r5 nd ind" style="text-align:center"><b>中国大型国央企</b>EPC · 设备供应 · 交付</div>
       </div>
-      <div class="cover-chips"><b>覆盖领域</b><span>水</span><span>电</span><span>住房</span><span>机场</span><span>交通</span><span>IDC</span></div>
-      <div class="risk">Developer并非单纯资金提供方，但<b>融资能力是其重要竞争优势</b>；各资金方投资于SPV，而非默认直接向EPC付款。<b>国央企参与不自动构成信用担保</b>：需审查业主信用、合同、现金流、担保、完工风险及偿付顺序。</div>
+      <div class="mini-h" style="margin-top:12px">融资需求（承接第06页 · 前版口径）</div>
+      <div class="dgrid">
+        <div><b>220<small>亿美元</small></b>污水 · 迪拜DSST</div>
+        <div><b>1,850<small>亿美元</small></b>住房 · 科威特18.5万套（情景测算）</div>
+        <div><b>33<small>亿美元</small></b>污水 · 科威特North Kabd</div>
+        <div><b>349<small>亿美元</small></b>机场 · 马克图姆国际机场</div>
+        <div class="na"><b>发电 · 电网</b>电力 · 输配电</div>
+        <div class="na"><b>IDC · AIDC</b>数字基础设施及配套</div>
+      </div>
+      <div class="risk">各资金方投资于SPV，而非默认直接向EPC付款；<b>国央企参与不自动构成信用担保</b>，需审查业主信用、合同、现金流、担保、完工风险及偿付顺序。</div>
     </div>
   </div>
-  <div class="foot">项目来源见第06页（<a href="https://www.dm.gov.ae/flagship-sustainable-infrastructure-projects-at-wetex-2025/">Dubai Municipality</a>、<a href="https://www.meed.com/chinese-firm-signs-33bn-kuwait-wastewater-deal/">MEED</a>、<a href="https://www.elibrary.imf.org/view/journals/002/2026/052/article-A001-en.xml">IMF</a>、<a href="https://media.dubaiairports.ae/statement-on-phase-two-expansion-of-dwc-al-maktoum-international-airport/">Dubai Airports</a>）；数字沿用前版口径，未重新核验。ACWA Power为Developer模式示例；融资结构为示意，不代表已有安排。</div>
+  <div class="foot">说明：选项A投资规模来自某中东主权基金交流反馈，不披露名称、不代表投资承诺。选项B项目来源见第06页（<a href="https://www.dm.gov.ae/flagship-sustainable-infrastructure-projects-at-wetex-2025/">Dubai Municipality</a>、<a href="https://www.meed.com/chinese-firm-signs-33bn-kuwait-wastewater-deal/">MEED</a>、<a href="https://www.elibrary.imf.org/view/journals/002/2026/052/article-A001-en.xml">IMF</a>、<a href="https://media.dubaiairports.ae/statement-on-phase-two-expansion-of-dwc-al-maktoum-international-airport/">Dubai Airports</a>），数字沿用前版口径、未重新核验；1,850亿美元为情景测算。结构图为示意，不代表已有安排。</div>
 </section>
 
-<!-- ======================= 09 GLOBALIZATION + NAVGCC ======================= -->
-<section class="slide s9" data-title="机会三：赋能被投企业出海" data-ch="2">
-  <header class="hd" data-a><div class="no">09</div><div><div class="eb">Part III · Strategic Opportunities for CPE</div><h2>机会三：赋能被投企业及重点行业企业出海</h2><div class="en">Opportunity III: Portfolio Company Globalization</div></div></header>
+<!-- ======================= 08 GLOBALIZATION + NAVGCC ======================= -->
+<section class="slide s9" data-title="机会二：赋能被投企业出海" data-ch="2">
+  <header class="hd" data-a><div class="no">08</div><div><div class="eb">Part III · Strategic Opportunities for CPE</div><h2>机会二：赋能被投企业及重点行业企业出海</h2><div class="en">Opportunity II: Portfolio Company Globalization</div></div></header>
   <div class="thesis" data-a><div class="lb"><svg><use href="#i-star"/></svg>核心观点</div><div>以<b>系统化的商业情报能力</b>，支持CPE被投企业及重点行业企业出海。</div></div>
   <div class="body">
     <div class="card" data-a>
@@ -884,7 +911,7 @@ body{font-feature-settings:"kern","liga"}
 <div id="dock">
   <button class="ib" id="prevBtn" aria-label="上一页"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div id="dots"></div>
-  <span class="cnt num" id="count">1 / 9</span>
+  <span class="cnt num" id="count">1 / 8</span>
   <button class="ib" id="nextBtn" aria-label="下一页"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <button class="ib" id="ovBtn" aria-label="全部页面" title="全部页面 (G)"><svg viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></g></svg></button>
 </div>
@@ -1000,7 +1027,7 @@ secBtns.forEach(b=>{const n=cards.filter(c=>c.dataset.sec.split(' ').includes(b.
   b.addEventListener('click',()=>{const on=!b.classList.contains('on');secBtns.forEach(x=>x.classList.remove('on'));
     cards.forEach(c=>c.classList.toggle('dim',on&&!c.dataset.sec.split(' ').includes(b.dataset.sec)));if(on)b.classList.add('on')})});
 cards.forEach(c=>c.addEventListener('click',()=>c.classList.toggle('open')));
-// slide 9 facets
+// slide 8 facets
 $$('.facet').forEach(f=>$$('button',f).forEach(b=>b.addEventListener('click',()=>{$$('button',f).forEach(x=>x.classList.remove('on'));b.classList.add('on');
   const s=$$('.facet').map(x=>$('button.on',x).textContent).join(' · ');$('#matchT').innerHTML=`检索：<b>${s}</b> → 关键联系人 → 对接路径`})));
 // tooltip
