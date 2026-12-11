@@ -7,7 +7,7 @@
 <meta name="description" content="2026 Middle East Year-End Review & 2027 Strategic Outlook — 网页式全屏Slides（9页）">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme: light;
@@ -419,6 +419,100 @@ ul.pts li b{color:var(--tx)}
 .bigs>div>span{font-size:14px;color:var(--tx);font-weight:600}
 .who{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
 .who span{font-size:12.5px;font-weight:700;padding:6px 8px;border-radius:3px;background:var(--b5);text-align:center}
+
+/* ================= POLISH LAYER — refined institutional-report finish ================= */
+:root{--r:3px;--hair:#E6E9EB;--shadow-s:0 1px 2px rgba(65,70,75,.05),0 2px 8px rgba(65,70,75,.04)}
+body{font-feature-settings:"kern","liga"}
+.num,.stat .v,.mini .v,.proj .v,.sig .v,.bigs b,.ticket .v,.res2 .v{font-feature-settings:"tnum","lnum";font-family:"Inter",var(--sans)}
+
+/* title bar: lighter, two-tone hairline base */
+.hd{padding:20px 72px 18px;gap:26px;border-bottom:3px solid var(--b2)}
+.hd .no{font-weight:300;font-size:60px;letter-spacing:-.04em;color:#fff;opacity:.92;padding-right:26px;border-right:1px solid rgba(255,255,255,.32)}
+.hd .eb{font-size:10.5px;letter-spacing:.26em;font-weight:600;color:var(--b5);opacity:.95}
+.hd h2{font-size:31px;font-weight:700;letter-spacing:.01em;margin-top:4px}
+.hd .en{font-size:14px;font-style:normal;font-weight:400;color:var(--b5);letter-spacing:.02em;margin-top:3px}
+
+/* chapter tabs: understated underline tabs */
+#chapters{top:46px;gap:26px}
+#chapters button{border:none;background:none;padding:6px 0;border-radius:0;font-size:13px;font-weight:500;color:rgba(255,255,255,.72);border-bottom:2px solid transparent;letter-spacing:.02em}
+#chapters button i{font-family:"Inter";font-weight:300;opacity:1;font-size:12px}
+#chapters button:hover{background:none;color:#fff}
+#chapters button.on{background:none;color:#fff;border-bottom-color:#fff;font-weight:700}
+
+/* key message: hairline-ruled statement */
+.thesis{margin-top:24px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:14px 4px 14px 0;background:none;border:none;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);border-radius:0;font-size:20px;line-height:1.55;font-weight:400}
+.thesis .lb{width:auto;height:auto;background:none;color:var(--b1);flex-direction:row;gap:10px;font-size:10.5px;letter-spacing:.22em;font-weight:700;padding-right:22px;border-right:1px solid var(--hair);align-self:stretch;border-radius:0}
+.thesis .lb svg{display:none}
+.thesis .lb::before{content:"";width:22px;height:2px;background:var(--b1)}
+.thesis b{font-weight:700}
+
+/* cards: blue top rule, hairline frame, soft depth */
+.body{margin-top:22px;gap:22px}
+.card{border:1px solid var(--hair);border-top:2px solid var(--b1);border-radius:var(--r);box-shadow:var(--shadow-s);padding:18px 22px}
+.card h3{font-size:15.5px;font-weight:700;letter-spacing:.01em;padding-bottom:10px;border-bottom:1px solid var(--hair);gap:9px}
+.card h3 small{font-size:12px;font-weight:400}
+.card h3 .ic{width:26px;height:26px;border-radius:2px;background:var(--b6)}
+.card h3 .ic svg{width:16px;height:16px}
+.insight{border:1px solid var(--hair);border-top:2px solid var(--b1);border-radius:var(--r);background:#fff;box-shadow:var(--shadow-s)}
+.insight h3{border-bottom-color:var(--hair);color:var(--tx)}
+.ticket{background:#fff;border:1px solid var(--hair);border-top:2px solid var(--b1);border-left:1px solid var(--hair);box-shadow:var(--shadow-s)}
+
+/* tags: crisp micro-labels */
+.tag{font-size:10.5px;font-weight:600;letter-spacing:.04em;padding:2px 7px 2px 6px;border-radius:2px}
+
+/* numerals: lighter, tighter */
+.stat .v{font-weight:700;font-size:40px;letter-spacing:-.035em}
+.stat .v small,.mini .v small,.proj .v small{font-weight:500}
+.mini .v,.proj .v,.sig div .v{font-weight:700;letter-spacing:-.03em}
+.mini,.sig div{background:#fff;border:1px solid var(--hair);border-left:3px solid var(--b2)}
+.stack .stat{border-bottom-color:var(--hair)}
+
+/* tables */
+.ftable th,.stab th{font-weight:600;letter-spacing:.08em;font-size:11px}
+.ftable td,.stab td,.mtable td{border-bottom-color:var(--hair)}
+
+/* infra project cards */
+.proj{border:1px solid var(--hair);box-shadow:var(--shadow-s);border-radius:var(--r)}
+.proj::before{width:3px}
+.proj:hover{box-shadow:0 2px 4px rgba(65,70,75,.06),0 10px 24px rgba(65,70,75,.08)}
+.proj .cty{font-size:10.5px;letter-spacing:.12em;font-weight:700}
+.proj .nm{font-weight:700}
+.sector{border-color:var(--hair);box-shadow:var(--shadow-s)}
+.sector .ic{border-radius:2px;background:var(--b6)}
+
+/* structure nodes */
+.nd,.gpbox,.flowbox,.lrow div,.dir div,.who span,.chips span,.facet button{border-radius:2px}
+.nd i{border-radius:1px;font-weight:600}
+
+/* footer & dock */
+.foot{font-size:10.5px;border-top-color:var(--hair);padding-top:7px;bottom:22px}
+.foot .pg{font-weight:700;letter-spacing:.04em}
+#dock{border:1px solid var(--hair);box-shadow:var(--shadow-s);border-radius:3px;padding:4px 6px;bottom:18px}
+#dots button{height:6px;width:6px;border-radius:1px}
+#dots button.on{width:22px}
+#progress{height:2px}
+
+/* ---------- cover ---------- */
+.cover .cv-top{height:88px}
+.cover .cv-brand{font-size:12px;letter-spacing:.28em;font-weight:700}
+.cover .cv-date{font-size:12px;letter-spacing:.12em}
+.cover .band{top:128px;height:372px;padding:60px 110px 0;border-bottom:4px solid var(--b2)}
+.cover .star{opacity:.75}
+.cover .eyebrow{font-size:12.5px;letter-spacing:.34em;font-weight:600}
+.cover h1{font-size:64px;font-weight:700;line-height:1.24;letter-spacing:.02em;margin-top:30px}
+.cover h1 em{box-shadow:inset 0 -10px 0 rgba(255,255,255,.18)}
+.cover .sub{font-size:19px;font-style:normal;font-weight:300;letter-spacing:.02em;color:var(--b5)}
+.journey{top:552px;grid-template-columns:1fr 28px 1fr 28px 1fr 28px 1fr}
+.journey button{background:#fff!important;border:1px solid var(--hair);border-top:3px solid var(--b2);border-radius:var(--r);padding:16px 18px 15px;box-shadow:var(--shadow-s)}
+.journey button:nth-of-type(1){border-top-color:var(--b1)} .journey button:nth-of-type(2){border-top-color:var(--b2)}
+.journey button:nth-of-type(3){border-top-color:var(--b3)} .journey button:nth-of-type(4){border-top-color:var(--b4)}
+.journey button small{font-size:10.5px;letter-spacing:.2em;font-weight:600;color:var(--b1);margin-bottom:6px}
+.journey button span{font-size:15.5px;font-weight:600}
+.journey .ar{color:var(--g3);font-weight:300}
+.cover .meta{top:690px;border-top-color:var(--hair);gap:72px}
+.cover .meta>div{font-size:11.5px;letter-spacing:.14em}
+.cover .meta b{font-size:16.5px;font-weight:600;letter-spacing:.01em}
+.cover .hint{font-size:12px}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
